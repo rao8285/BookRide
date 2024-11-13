@@ -1,0 +1,35 @@
+import {Platform, ViewStyle} from 'react-native';
+import {DIMENSIONS} from '../../../constants';
+
+const ShadowStyle = {
+  shadowColor: 'grey',
+  ...Platform.select({
+    ios: {
+      //shadowColor: '#000000',
+      shadowOffset: {width: 0, height: 2},
+      shadowOpacity: 0.2,
+      shadowRadius: 4,
+    },
+    android: {
+      elevation: 3,
+    },
+  }),
+};
+
+const FlexCenter: ViewStyle = {
+  flex: 1,
+  justifyContent: 'center',
+  alignItems: 'center',
+};
+
+const rowStyle:ViewStyle = {
+  flexDirection: 'row',
+  alignItems: 'center',
+};
+
+const screenContainer: ViewStyle = {
+  flex: 1,
+  padding: 10,
+};
+
+export {FlexCenter, ShadowStyle, rowStyle, screenContainer};
