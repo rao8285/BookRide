@@ -1,6 +1,13 @@
-import {ColorValue, StyleSheet, Text, TextProps, TextStyle, View} from 'react-native';
+import {
+  ColorValue,
+  StyleSheet,
+  Text,
+  TextProps,
+  TextStyle,
+  View,
+} from 'react-native';
 import React, {FC, ReactNode} from 'react';
-import { COLORS } from '../../constants';
+import {COLORS} from '../../constants';
 
 export type AppTextProps = TextProps & {
   customStyle?: TextStyle;
@@ -22,7 +29,8 @@ export type AppTextProps = TextProps & {
   textDecorationLine?: 'line-through' | 'underline';
   onPress?: Function;
   children?: ReactNode;
-  marginTop?:number;
+  marginTop?: number;
+  marginBottom?: number;
 };
 
 const AppText: FC<AppTextProps> = ({
@@ -45,13 +53,14 @@ const AppText: FC<AppTextProps> = ({
   onPress,
   children,
   marginHorizontal,
-  marginTop
+  marginTop,
+  marginBottom,
 }) => {
   const getTypeStyle = () => {
     switch (type) {
       case 'Heading':
         return {
-        //   fontFamily: fontFamily || Fonts.HELVETICA_BOLD,
+          //   fontFamily: fontFamily || Fonts.HELVETICA_BOLD,
           fontSize: fontSize || 24,
           fontWeight: fontWeight || '600',
           lineHeight: lineHeight || 32,
@@ -64,11 +73,12 @@ const AppText: FC<AppTextProps> = ({
           fontStyle,
           width: w ?? 'auto',
           textDecorationLine,
-          marginTop:marginTop
+          marginTop: marginTop,
+          marginBottom: marginBottom,
         };
       case 'SubHeading':
         return {
-        //   fontFamily: fontFamily || Fonts.MONTSERRAT_MEDIUM,
+          //   fontFamily: fontFamily || Fonts.MONTSERRAT_MEDIUM,
           fontSize: fontSize || 16,
           fontWeight: fontWeight || '600',
           lineHeight: lineHeight || 24,
@@ -81,11 +91,12 @@ const AppText: FC<AppTextProps> = ({
           fontStyle,
           width: w ?? 'auto',
           textDecorationLine,
-          marginTop:marginTop
+          marginTop: marginTop,
+          marginBottom: marginBottom,
         };
       case 'normal':
         return {
-        //   fontFamily: fontFamily || Fonts.HELVETICA_REGULAR,
+          //   fontFamily: fontFamily || Fonts.HELVETICA_REGULAR,
           fontSize: fontSize || 14,
           fontWeight: fontWeight || '600',
           lineHeight: lineHeight || 20,
@@ -98,7 +109,8 @@ const AppText: FC<AppTextProps> = ({
           fontStyle,
           width: w ?? 'auto',
           textDecorationLine,
-          marginTop:marginTop
+          marginTop: marginTop,
+          marginBottom: marginBottom,
         };
       default:
         return {};

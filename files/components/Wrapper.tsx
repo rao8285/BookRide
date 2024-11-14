@@ -6,6 +6,7 @@ import {
   ViewStyle,
   StatusBar,
   ColorValue,
+  StatusBarStyle,
 } from 'react-native';
 import React, {ReactNode} from 'react';
 import useAppTheme from './Hooks/useAppTheme';
@@ -16,25 +17,26 @@ type Props = {
   wrapperStyle?: ViewStyle;
   translucent?: boolean;
   statusBackground?: ColorValue;
+  barStyle?: StatusBarStyle
 };
 const Wrapper = ({
   children,
   wrapperStyle,
   translucent,
   statusBackground,
+  barStyle
 }: Props) => {
   const {BACKGROUND_THEME, STATUSBAR_THEME} = useAppTheme();
   return (
     <SafeAreaView
       style={[
-        {
+        wrapperStyle ?? {
           backgroundColor: BACKGROUND_THEME,
+          ...screenContainer,
         },
-        screenContainer,
-        wrapperStyle,
       ]}>
       <StatusBar
-        barStyle={STATUSBAR_THEME ?? 'default'}
+        barStyle={barStyle ?? STATUSBAR_THEME ?? 'default'}
         translucent={translucent}
         backgroundColor={statusBackground}
       />

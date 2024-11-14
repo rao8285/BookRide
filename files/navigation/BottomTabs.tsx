@@ -2,16 +2,62 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Home from '../screens/Home/Home';
 import Activity from '../screens/Activity/Activity';
 import Account from '../screens/Account/Account';
+import AppIcon from '../components/Utilities/AppIcon';
+import useAppTheme from '../components/Hooks/useAppTheme';
+import {COLORS} from '../constants';
+import AppText from '../components/Utilities/AppText';
 
 const BottomTabs = () => {
   const Tab = createBottomTabNavigator();
+  const {APP_THEME} = useAppTheme();
+  // Reusable function to generate screen options
+  const getScreenOptions = (iconName: string, iconType: any) => ({
+    tabBarLabelStyle: {color: APP_THEME},
+    tabBarIcon: ({focused, size}: any) => (
+      <AppIcon
+        name={iconName}
+        size={size}
+        type={iconType}
+        color={focused ? APP_THEME : COLORS.LIGHT_GREY}
+        style={{marginTop: -5}}
+      />
+    ),
+  });
+
   return (
-    <Tab.Navigator>
-      <Tab.Screen name="Home" component={Home} />
-      <Tab.Screen name="Activity" component={Activity} />
-      <Tab.Screen name="Account" component={Account} />
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarLabel({children, color, focused}) {
+          return (
+            <AppText
+              type="normal"
+              value={children}
+              color={focused ? APP_THEME : COLORS.LIGHT_GREY}
+              fontSize={12}
+              marginTop={-5}
+            />
+          );
+        },
+        animation: 'shift',
+      }}>
+      <Tab.Screen
+        name="Home"
+        component={Home}
+        options={getScreenOptions('home', 'fontAwesome5')}
+      />
+      <Tab.Screen
+        name="Activity"
+        component={Activity}
+        options={getScreenOptions('filetext1', 'AntDesign')}
+      />
+      <Tab.Screen
+        name="Account"
+        component={Account}
+        options={getScreenOptions('user', 'AntDesign')}
+      />
     </Tab.Navigator>
   );
 };
 
-export default BottomTabs
+export default BottomTabs;

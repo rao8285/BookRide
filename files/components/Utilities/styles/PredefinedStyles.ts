@@ -22,6 +22,11 @@ const FlexCenter: ViewStyle = {
   alignItems: 'center',
 };
 
+const NormalCenter: ViewStyle = {
+  justifyContent: 'center',
+  alignItems: 'center',
+};
+
 const rowStyle:ViewStyle = {
   flexDirection: 'row',
   alignItems: 'center',
@@ -32,4 +37,4 @@ const screenContainer: ViewStyle = {
   padding: 10,
 };
 
-export {FlexCenter, ShadowStyle, rowStyle, screenContainer};
+export {FlexCenter, ShadowStyle, rowStyle, screenContainer, NormalCenter};

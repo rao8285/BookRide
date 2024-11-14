@@ -7,7 +7,7 @@ const useAppTheme = () => {
 
   const BACKGROUND_THEME = isBlackTheme ? COLORS.BLACK : COLORS.WHITE;
   const TEXT_THEME = isBlackTheme ? COLORS.BLACK : COLORS.WHITE;
-  const APP_THEME = '#0fc25f';
+  const APP_THEME = COLORS.GREEN;
   const STATUSBAR_THEME: StatusBarStyle = isBlackTheme
     ? 'dark-content'
     : 'light-content';

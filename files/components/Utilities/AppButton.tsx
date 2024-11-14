@@ -1,69 +1,91 @@
 import {
   ColorValue,
+  DimensionValue,
+  FlexStyle,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import React from 'react';
+import React, {ReactNode} from 'react';
 import {COLORS, DIMENSIONS} from '../../constants';
 import {rowStyle, ShadowStyle} from './styles/PredefinedStyles';
 import AppText, {AppTextProps} from './AppText';
 import useAppTheme from '../Hooks/useAppTheme';
+import AppIcon, {AppIconTypes} from './AppIcon';
 
-type Props = {
+export type ButtonProps = {
   bgColor?: ColorValue;
   bColor?: ColorValue;
   textColor?: ColorValue;
   bR?: number;
   bW?: number;
-  w?: 'half' | 'full' | '2/3';
+  w?: 'half' | 'full' | 'contain' | DimensionValue;
   mV?: number;
   mH?: number;
-  padding?: number;
+  padV?: number;
   titleText: AppTextProps | string;
   shadow?: boolean;
+  onPress: () => void;
+  IconLeft?: AppIconTypes;
+  IconLComp?: ReactNode;
+  iconW?: DimensionValue;
+  justifyContent?: FlexStyle['justifyContent'];
+  padH?: number
 };
 
 const AppButton = ({
   w = 'full',
   bgColor,
   bColor = COLORS.GREY,
-  bR = 20,
+  bR = 30,
   bW = 0,
   mH = 5,
   mV = 5,
   titleText = '',
   shadow = false,
   textColor = COLORS.WHITE,
-  padding = 10
-}: Props) => {
+  padV = 10,
+  padH = 10,
+  onPress,
+  IconLComp,
+  IconLeft,
+  iconW,
+  justifyContent,
+}: ButtonProps) => {
   const {APP_THEME} = useAppTheme();
   return (
     <TouchableOpacity
+      onPress={onPress}
       style={[
         {
           width:
-            w === 'full'
-              ? DIMENSIONS.SCREEN_WIDTH * 0.95
+            w === 'contain'
+              ? '85%'
               : w === 'half'
-              ? DIMENSIONS.SCREEN_WIDTH * 0.4
-              : w === '2/3'
-              ? DIMENSIONS.SCREEN_WIDTH * 0.7
-              : DIMENSIONS.SCREEN_WIDTH * 0.9,
+              ? '50%'
+              : w === 'full'
+              ? '100%'
+              : w,
           marginVertical: mV,
           marginHorizontal: mH,
           borderRadius: bR,
           borderColor: bColor,
           borderWidth: bW,
           backgroundColor: bgColor ?? APP_THEME,
-          justifyContent: 'center',
-          padding: padding,
+          justifyContent: justifyContent ?? 'center',
+          paddingVertical: padV,
+          paddingHorizontal: padH,
         },
         shadow && ShadowStyle,
         rowStyle,
         styles.container,
       ]}>
+      {(IconLeft || IconLComp) && (
+        <View style={{width: iconW ?? '10%'}}>
+          {IconLeft ? <AppIcon {...(IconLeft as AppIconTypes)} /> : IconLComp}
+        </View>
+      )}
       {typeof titleText == 'string' ? (
         <AppText type="SubHeading" value={titleText} color={textColor} />
       ) : (

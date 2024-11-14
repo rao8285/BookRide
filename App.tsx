@@ -1,12 +1,12 @@
 import React from 'react';
-import SignUp from './files/screens/Onboarding/SignUp';
 import {NavigationContainer} from '@react-navigation/native';
 import {NavigationRef} from './files/constants/DIMENSIONS';
+import Router from './files/navigation/Router';
 
 const App = () => {
   return (
     <NavigationContainer ref={NavigationRef}>
-      <SignUp />
+      <Router />
     </NavigationContainer>
   );
 };

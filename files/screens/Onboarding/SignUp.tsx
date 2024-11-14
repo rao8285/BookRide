@@ -9,21 +9,14 @@ import AppCheckBox from '../../components/Utilities/AppCheckBox';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import {rowStyle} from '../../components/Utilities/styles/PredefinedStyles';
 import AppButton from '../../components/Utilities/AppButton';
-import { useLocation } from '../../components/Hooks/useLocation';
 
-const SignUp = () => {
+const SignUp = ({navigation}: any) => {
   const [currentCountry, setCurrentCountry] = useState('+91');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [checked, setChecked] = useState(false);
   const {APP_THEME} = useAppTheme();
 
-  const {askLocationPermission, checkLocationPermission} = useLocation();
-useEffect(() => {
-  checkLocationPermission().then(res => {
-    console.log("TESK",res)
-    askLocationPermission()
-  })
-},[])
+
 
   const onCountryChange = (item: CountryCodesType) => {
     setCurrentCountry(item.dial_code);
@@ -92,6 +85,7 @@ useEffect(() => {
         textAlign="center"
       />
       <AppButton
+      onPress={() => navigation.navigate('BottomTabs')}
         titleText={'Signup'}
         bgColor={
           checked && phoneNumber.length == 10 ? COLORS.DARK_GREEN : APP_THEME
