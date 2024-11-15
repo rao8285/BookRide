@@ -10,6 +10,7 @@ import {
   TextStyle,
   StyleProp,
   useColorScheme,
+  DimensionValue,
 } from 'react-native';
 import {COLORS, DIMENSIONS} from '../../constants';
 import AppText, {AppTextProps} from './AppText';
@@ -35,7 +36,8 @@ export type Props = TextInputProps & {
   bColor?: string;
   bR?: number;
   bW?: number;
-  w?: 'half' | 'full' | '2/3';
+  w?: 'half' | 'full' | '2/3' | DimensionValue;
+  iconW?: DimensionValue
   country?: boolean;
   currentCountry?: string;
   countryDropdown?: AppDropdownProps<any>;
@@ -60,6 +62,7 @@ const AppInput: FC<Props> = ({
   currentCountry = 'IN',
   countryDropdown,
   shadow,
+  iconW,
   ...props
 }) => {
   const Country = () => {
@@ -105,7 +108,7 @@ const AppInput: FC<Props> = ({
         ]}>
         {country && <Country />}
         {(IconLeft || IconLComp) && (
-          <View style={{width: '10%'}}>
+          <View style={{width:iconW ?? '10%'}}>
             {IconLeft ? <AppIcon {...(IconLeft as AppIconTypes)} /> : IconLComp}
           </View>
         )}

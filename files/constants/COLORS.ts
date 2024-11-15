@@ -1,5 +1,5 @@
 export const COLORS = {
-  RED: '#941000',
+  RED: '#f64639',
   FBBUTTON: '#4267B2',
   WHITE: '#ffffff',
   BLACK: '#000000',
@@ -8,5 +8,6 @@ export const COLORS = {
   GREEN: '#0fc25f',
   LIGHT_GREY: '#a8a8a8',
   GREY: '#fafafa',
-  MODAL_BACKGROUND: '#00000099'
+  MODAL_BACKGROUND: '#00000099',
+  PLACEHOLDER: '#a4a4a4',
 };

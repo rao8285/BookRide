@@ -1,4 +1,11 @@
-import {DimensionValue, StyleSheet, Text, View, ViewStyle} from 'react-native';
+import {
+  DimensionValue,
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from 'react-native';
 import React from 'react';
 import AppButton, {ButtonProps} from './AppButton';
 
@@ -21,13 +28,20 @@ const AppButtonGroup = ({
         containerStyle ?? {
           padding: containerPadding,
           width: containerW,
-          flexDirection: 'row'
+          flexDirection: 'row',
         }
       }>
-      {data &&
-        data.map((item: any, index: number) => (
-          <AppButton key={index} {...item} />
-        ))}
+      {data && (
+        <FlatList
+          data={data}
+          keyExtractor={item => item.id.toString()}
+          showsHorizontalScrollIndicator={false}
+          renderItem={({item, index}: any) => (
+            <AppButton key={index} {...item} />
+          )}
+          horizontal
+        />
+      )}
     </View>
   );
 };

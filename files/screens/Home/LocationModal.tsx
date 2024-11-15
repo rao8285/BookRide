@@ -13,15 +13,16 @@ import AppButton from '../../components/Utilities/AppButton';
 import {useLocation} from '../../components/Hooks/useLocation';
 import {openSettings} from 'react-native-permissions';
 import getCurrentRoute from '../../components/Utilities/Functions/getCurrentRoute';
+import {dispatch, reduxSelector} from '../../constants/DIMENSIONS';
+import ACTIONS from '../../redux/actions';
 
 const LocationModal = () => {
   const {APP_THEME} = useAppTheme();
   const [open, setOpen] = useState(true);
+  const {askLocationPermission, checkLocationPermission} = useLocation();
+  const appState = useRef(AppState.currentState);
 
   const closeModal = () => setOpen(false);
-  const {askLocationPermission, checkLocationPermission} = useLocation();
-
-  const appState = useRef(AppState.currentState);
 
   useEffect(() => {
     modalOpenFunction();
@@ -43,16 +44,19 @@ const LocationModal = () => {
 
   const modalOpenFunction = async () => {
     const permission = await checkLocationPermission();
-    permission == 'granted' ? setOpen(false) : setOpen(true);
+    if (permission == 'granted') {
+      setOpen(false);
+      dispatch(ACTIONS.setHasLocation(true));
+    } else setOpen(true);
   };
 
   const grantButton = async () => {
     const permission = await askLocationPermission();
-    permission == 'granted'
-      ? setOpen(false)
-      : permission == 'denied'
-      ? openSettings()
-      : setOpen(true);
+    if (permission == 'granted') {
+      setOpen(false);
+      dispatch(ACTIONS.setHasLocation(true));
+    } else if (permission == 'denied') openSettings();
+    else setOpen(true);
   };
 
   return (

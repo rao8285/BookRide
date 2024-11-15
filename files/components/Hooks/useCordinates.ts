@@ -1,0 +1,110 @@
+import {useEffect, useState} from 'react';
+import {DIMENSIONS, reduxSelector} from '../../constants/DIMENSIONS';
+import Geolocation from '@react-native-community/geolocation';
+import {RequestAPI} from '../../api/RequestAPI';
+import API from '../../api/API';
+
+const ASPECT_RATIO = DIMENSIONS.SCREEN_WIDTH / DIMENSIONS.SCREEN_HEIGHT;
+const LATITUDE_DELTA = 2.5 / 111;
+const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
+
+const DEFAULT_COORDS = {
+  latitude: 28.499816772220655,
+  longitude: 77.08359847301288,
+  latitudeDelta: LATITUDE_DELTA,
+  longitudeDelta: LONGITUDE_DELTA,
+};
+
+export interface Coords {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+}
+
+interface Props {
+  destAddress?: string;
+}
+const useCordinates = ({destAddress}: Props) => {
+  const hasLocation = reduxSelector('hasLocation');
+  const [currentCoordinates, setCurrentCoordinates] =
+    useState<Coords>(DEFAULT_COORDS);
+  const [destCoordinates, setDestCoordinates] =
+    useState<Coords>(DEFAULT_COORDS);
+  const [region, setRegion] = useState<Coords>(DEFAULT_COORDS);
+
+  useEffect(() => {
+    if (currentCoordinates && destCoordinates) {
+      setRegion(getBoundingRegion(currentCoordinates, destCoordinates));
+    }
+  }, [currentCoordinates, destCoordinates]);
+
+  useEffect(() => {
+    if (hasLocation && currentCoordinates.latitude == DEFAULT_COORDS.latitude)
+      getCoordinates();
+    if (destAddress) getAddressCoordinates();
+  }, [hasLocation, destAddress, currentCoordinates]);
+
+  const getBoundingRegion = (current: Coords, dest: Coords) => {
+    const latMin = Math.min(current.latitude, dest.latitude);
+    const latMax = Math.max(current.latitude, dest.latitude);
+    const lngMin = Math.min(current.longitude, dest.longitude);
+    const lngMax = Math.max(current.longitude, dest.longitude);
+
+    const latitudeDelta = (latMax - latMin) * 1.5; // Adding a buffer to ensure both points are visible
+    const longitudeDelta = (lngMax - lngMin) * 1.5;
+
+    const centerLatitude = (latMax + latMin) / 2;
+    const centerLongitude = (lngMax + lngMin) / 2;
+
+    return {
+      latitude: centerLatitude,
+      longitude: centerLongitude,
+      latitudeDelta,
+      longitudeDelta,
+    };
+  };
+
+  const getAddressCoordinates = () => {
+    RequestAPI.makeRequest(
+      'GET',
+      API.GEO_CODE,
+      {
+        place_id: destAddress,
+      },
+      ({data, errors, status, message}) => {
+        if (status) {
+          // console.log(data?.results[0]?.geometry?.location,"ADDER COOR");
+          const {lat, lng} = data?.results[0]?.geometry?.location;
+          setDestCoordinates({
+            latitude: lat,
+            longitude: lng,
+            latitudeDelta: LATITUDE_DELTA,
+            longitudeDelta: LONGITUDE_DELTA,
+          });
+        } else {
+          setDestCoordinates(destCoordinates);
+        }
+      },
+    );
+  };
+
+  const getCoordinates = () =>
+    Geolocation.getCurrentPosition(
+      position => {
+        const {latitude, longitude} = position.coords;
+        setCurrentCoordinates({
+          latitude,
+          longitude,
+          latitudeDelta: LATITUDE_DELTA,
+          longitudeDelta: LONGITUDE_DELTA,
+        });
+      },
+      error => console.log(error),
+      {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000},
+    );
+
+  return {currentCoordinates, destCoordinates, region};
+};
+
+export default useCordinates;

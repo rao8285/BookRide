@@ -4,6 +4,7 @@ export const initialState = {
   userLoginData: [],
   isAuthorized: false,
   isBlackTheme: false,
+  hasLocation: false,
 };
 
 const rootReducer = (
@@ -17,6 +18,8 @@ const rootReducer = (
       return {...state, isAuthorized: action.payload};
     case types.THEME:
       return {...state, isBlackTheme: action.payload};
+    case types.HAS_LOCATION:
+      return {...state, hasLocation: action.payload};
     default:
       return state;
   }
