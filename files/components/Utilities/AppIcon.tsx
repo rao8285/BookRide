@@ -1,4 +1,4 @@
-import {TextStyle, View} from 'react-native';
+import {ColorValue, TextStyle, View} from 'react-native';
 import React, {FC} from 'react';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -6,7 +6,11 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 
 export type AppIconTypes = {
-  type: 'MaterialCommunityIcons' | 'AntDesign' | 'MaterialIcons' | 'FontAwesome5';
+  type:
+    | 'MaterialCommunityIcons'
+    | 'AntDesign'
+    | 'MaterialIcons'
+    | 'FontAwesome5';
   color?: string;
   size: number;
   onPress?: () => void;
@@ -14,6 +18,10 @@ export type AppIconTypes = {
   mL?: number;
   mR?: number;
   style?: TextStyle;
+  roundIcon?: boolean;
+  bR?: number;
+  bC?: ColorValue;
+  bW?: number;
 };
 
 const AppIcon: FC<AppIconTypes> = ({
@@ -25,9 +33,21 @@ const AppIcon: FC<AppIconTypes> = ({
   mR,
   mL,
   style,
+  bC,
+  bR,
+  bW,
+  roundIcon = false,
 }) => {
   return (
-    <View>
+    <View
+      style={[
+        roundIcon && {
+          padding: 10,
+          borderRadius: bR ?? 100,
+          borderWidth: bW ?? 1,
+          borderColor: bC ?? color,
+        },
+      ]}>
       {type == 'AntDesign' ? (
         <AntDesign
           name={name}
@@ -44,7 +64,7 @@ const AppIcon: FC<AppIconTypes> = ({
           color={color}
           style={[style ? style : {marginLeft: mL ?? 0, marginRight: mR ?? 0}]}
         />
-      ) : type == 'MaterialCommunityIcons'? (
+      ) : type == 'MaterialCommunityIcons' ? (
         <MaterialCommunityIcons
           name={name}
           size={size}
@@ -52,7 +72,7 @@ const AppIcon: FC<AppIconTypes> = ({
           color={color}
           style={[style ? style : {marginLeft: mL ?? 0, marginRight: mR ?? 0}]}
         />
-      ): (
+      ) : (
         <FontAwesome5
           name={name}
           size={size}

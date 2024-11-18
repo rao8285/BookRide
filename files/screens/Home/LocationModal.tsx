@@ -1,10 +1,5 @@
 import {AppState, Modal, StyleSheet, Text, View} from 'react-native';
 import React, {useEffect, useRef, useState} from 'react';
-import {
-  FlexCenter,
-  NormalCenter,
-  screenContainer,
-} from '../../components/Utilities/styles/PredefinedStyles';
 import {COLORS, DIMENSIONS} from '../../constants';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import AppIcon from '../../components/Utilities/AppIcon';
@@ -15,6 +10,7 @@ import {openSettings} from 'react-native-permissions';
 import getCurrentRoute from '../../components/Utilities/Functions/getCurrentRoute';
 import {dispatch, reduxSelector} from '../../constants/DIMENSIONS';
 import ACTIONS from '../../redux/actions';
+import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 
 const LocationModal = () => {
   const {APP_THEME} = useAppTheme();
@@ -61,10 +57,10 @@ const LocationModal = () => {
 
   return (
     <Modal visible={open} onRequestClose={closeModal} transparent>
-      <View style={[FlexCenter, {backgroundColor: COLORS.MODAL_BACKGROUND}]}>
+      <View style={[PredefinedStyles.FlexCenter, {backgroundColor: COLORS.MODAL_BACKGROUND}]}>
         <View
           style={[
-            NormalCenter,
+            PredefinedStyles.NormalCenter,
             {
               borderRadius: 10,
               backgroundColor: COLORS.WHITE,
@@ -79,7 +75,7 @@ const LocationModal = () => {
               width: 45,
               height: 45,
               marginBottom: 10,
-              ...NormalCenter,
+              ...PredefinedStyles.NormalCenter,
             }}>
             <AppIcon
               name="location-pin"

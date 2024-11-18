@@ -1,6 +1,7 @@
 import React from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
 import SignUp from '../screens/Onboarding/SignUp';
+import BookRide from '../screens/BookRide';
 import BottomTabs from './BottomTabs';
 
 const Router = () => {
@@ -12,6 +13,7 @@ const Router = () => {
       }}>
       <Stack.Screen name="SignUp" component={SignUp} />
       <Stack.Screen name="BottomTabs" component={BottomTabs} />
+      <Stack.Screen name="BookRide" component={BookRide} />
     </Stack.Navigator>
   );
 };

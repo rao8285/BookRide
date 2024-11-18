@@ -15,12 +15,8 @@ import {
 import {COLORS, DIMENSIONS} from '../../constants';
 import AppText, {AppTextProps} from './AppText';
 import AppIcon, {AppIconTypes} from './AppIcon';
-import {
-  rowStyle,
-  screenContainer,
-  ShadowStyle,
-} from './styles/PredefinedStyles';
 import AppDropdown, {AppDropdownProps} from './AppDropdown';
+import PredefinedStyles from './styles/PredefinedStyles';
 
 export type Props = TextInputProps & {
   mV?: number;
@@ -102,8 +98,8 @@ const AppInput: FC<Props> = ({
             borderWidth: bW,
             backgroundColor: bgColor,
           },
-          shadow && ShadowStyle,
-          rowStyle,
+          shadow && PredefinedStyles.ShadowStyle,
+          PredefinedStyles.rowStyle,
           styles.container,
         ]}>
         {country && <Country />}

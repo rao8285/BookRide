@@ -9,10 +9,6 @@ import {
 } from 'react-native';
 import React, {SetStateAction, useEffect, useState} from 'react';
 import useAppTheme from '../../components/Hooks/useAppTheme';
-import {
-  NormalCenter,
-  rowStyle,
-} from '../../components/Utilities/styles/PredefinedStyles';
 import AppIcon from '../../components/Utilities/AppIcon';
 import AppText from '../../components/Utilities/AppText';
 import {COLORS} from '../../constants';
@@ -22,14 +18,16 @@ import AppButton from '../../components/Utilities/AppButton';
 import {RequestAPI} from '../../api/RequestAPI';
 import API from '../../api/API';
 import RowView from '../../components/RowView';
+import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
+import {useNavigation} from '@react-navigation/native';
 
 type WhereProps = {
   openWhere: boolean;
   setOpenWhere: Function;
-  setDestAdress: Function;
 };
 
-const Where = ({openWhere, setOpenWhere, setDestAdress}: WhereProps) => {
+const Where = ({openWhere, setOpenWhere}: WhereProps) => {
+  const navigation: any = useNavigation();
   const {APP_THEME} = useAppTheme();
   const [currentLocation, setCurrentLocation] = useState('Current Location');
   const [locations, setLocations] = useState([{id: 1, value: ''}]);
@@ -117,7 +115,7 @@ const Where = ({openWhere, setOpenWhere, setDestAdress}: WhereProps) => {
             padding: 10,
           },
         ]}>
-        <View style={[rowStyle, {padding: 5}]}>
+        <View style={[PredefinedStyles.rowStyle, {padding: 5}]}>
           <AppIcon
             name="close"
             size={25}
@@ -150,7 +148,11 @@ const Where = ({openWhere, setOpenWhere, setDestAdress}: WhereProps) => {
           <View style={[styles.inputContainer, {padding: 0}]} />
 
           <View style={styles.container}>
-            <View style={{justifyContent: 'space-between', ...rowStyle}}>
+            <View
+              style={{
+                justifyContent: 'space-between',
+                ...PredefinedStyles.rowStyle,
+              }}>
               <AppInput
                 errors={undefined}
                 touched
@@ -205,7 +207,7 @@ const Where = ({openWhere, setOpenWhere, setDestAdress}: WhereProps) => {
                 );
               })}
             </View>
-            {placesData.length == 0 && (
+            {placesData?.length == 0 && (
               <GroupButtonManager setOpenWhere={setOpenWhere} fromWhere />
             )}
           </View>
@@ -232,14 +234,14 @@ const Where = ({openWhere, setOpenWhere, setDestAdress}: WhereProps) => {
           />
         </View> */}
         <ScrollView showsVerticalScrollIndicator={false}>
-          {placesData.length > 0 &&
-            placesData.map((item: any, index) => (
+          {placesData?.length > 0 &&
+            placesData?.map((item: any, index) => (
               //
               // item?.description
               <RowView
                 onPress={() => {
-                  setDestAdress(item);
                   setOpenWhere(false);
+                  navigation?.navigate('BookRide', {destDetails: item});
                 }}
                 key={index}
                 mainText={item?.structured_formatting?.main_text}

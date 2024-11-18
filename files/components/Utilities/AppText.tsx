@@ -55,6 +55,7 @@ const AppText: FC<AppTextProps> = ({
   marginHorizontal,
   marginTop,
   marginBottom,
+  ...Props
 }) => {
   const getTypeStyle = () => {
     switch (type) {
@@ -118,7 +119,7 @@ const AppText: FC<AppTextProps> = ({
   };
   return (
     <>
-      <Text onPress={onPress} style={[getTypeStyle(), customStyle]}>
+      <Text onPress={onPress} style={[getTypeStyle(), customStyle]} {...Props}>
         {value}
         {children}
       </Text>

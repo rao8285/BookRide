@@ -1,5 +1,4 @@
 import {Platform, ViewStyle} from 'react-native';
-import {DIMENSIONS} from '../../../constants';
 
 const ShadowStyle = {
   shadowColor: 'grey',
@@ -37,4 +36,6 @@ const screenContainer: ViewStyle = {
   padding: 10,
 };
 
-export {FlexCenter, ShadowStyle, rowStyle, screenContainer, NormalCenter};
+const PredefinedStyles = {FlexCenter, ShadowStyle, rowStyle, screenContainer, NormalCenter};
+
+export default PredefinedStyles

@@ -1,23 +1,30 @@
 import {
+  ColorValue,
   DimensionValue,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
+  ViewStyle,
 } from 'react-native';
 import React, {ReactNode} from 'react';
-import {NormalCenter, rowStyle} from './Utilities/styles/PredefinedStyles';
 import {COLORS} from '../constants';
 import AppIcon, {AppIconTypes} from './Utilities/AppIcon';
 import AppText from './Utilities/AppText';
+import PredefinedStyles from './Utilities/styles/PredefinedStyles';
 
 type RowViewProps = {
   mainText: string;
-  secondText: string;
-  LeftIconDetails: AppIconTypes;
+  secondText?: string;
+  bottomTextC?: ReactNode;
+  LeftIconDetails?: AppIconTypes;
+  LeftComponent?: ReactNode;
   onPress: () => void;
   textContainerW?: DimensionValue;
   RightComponent?: ReactNode;
+  bgColor?: ColorValue
+  bColor?: ColorValue
+  containerStyle?: ViewStyle
 };
 
 const RowView = ({
@@ -25,18 +32,25 @@ const RowView = ({
   mainText,
   secondText,
   onPress,
+  LeftComponent,
   RightComponent,
   textContainerW,
+  bottomTextC,
+  bgColor,
+  bColor,
+  containerStyle
 }: RowViewProps) => {
   return (
     <TouchableOpacity
       onPress={onPress}
       style={{
-        ...rowStyle,
+        ...PredefinedStyles.rowStyle,
         justifyContent: 'space-between',
         borderBottomWidth: 0.5,
         padding: 5,
-        borderColor: COLORS.LIGHT_GREY,
+        borderColor:bColor ?? COLORS.LIGHT_GREY,
+        backgroundColor: bgColor ?? COLORS.WHITE,
+        ...containerStyle
       }}>
       <View
         style={{
@@ -45,15 +59,16 @@ const RowView = ({
           width: 45,
           height: 45,
           marginVertical: 10,
+          marginRight: 10,
           borderWidth: 1,
           borderColor: COLORS.LIGHT_GREY,
-          ...NormalCenter,
+          ...PredefinedStyles.NormalCenter,
         }}>
-        <AppIcon {...LeftIconDetails} />
+        {LeftComponent ?? <AppIcon {...(LeftIconDetails as AppIconTypes)} />}
       </View>
       <View style={{width: textContainerW ?? '80%'}}>
         <AppText type="SubHeading" value={mainText} fontSize={18} />
-        <AppText type="normal" value={secondText} />
+        {bottomTextC ?? <AppText type="normal" value={secondText ?? ''} />}
       </View>
       {RightComponent}
     </TouchableOpacity>

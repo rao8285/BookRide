@@ -6,15 +6,17 @@ import {
   Text,
   TouchableOpacity,
   View,
+  ViewStyle,
 } from 'react-native';
 import React, {ReactNode} from 'react';
 import {COLORS, DIMENSIONS} from '../../constants';
-import {rowStyle, ShadowStyle} from './styles/PredefinedStyles';
 import AppText, {AppTextProps} from './AppText';
 import useAppTheme from '../Hooks/useAppTheme';
 import AppIcon, {AppIconTypes} from './AppIcon';
+import PredefinedStyles from './styles/PredefinedStyles';
 
 export type ButtonProps = {
+  id?: number;
   bgColor?: ColorValue;
   bColor?: ColorValue;
   textColor?: ColorValue;
@@ -31,7 +33,8 @@ export type ButtonProps = {
   IconLComp?: ReactNode;
   iconW?: DimensionValue;
   justifyContent?: FlexStyle['justifyContent'];
-  padH?: number
+  padH?: number;
+  style?: ViewStyle;
 };
 
 const AppButton = ({
@@ -52,6 +55,7 @@ const AppButton = ({
   IconLeft,
   iconW,
   justifyContent,
+  style,
 }: ButtonProps) => {
   const {APP_THEME} = useAppTheme();
   return (
@@ -77,9 +81,10 @@ const AppButton = ({
           paddingVertical: padV,
           paddingHorizontal: padH,
         },
-        shadow && ShadowStyle,
-        rowStyle,
+        shadow && PredefinedStyles.ShadowStyle,
+        PredefinedStyles.rowStyle,
         styles.container,
+        style,
       ]}>
       {(IconLeft || IconLComp) && (
         <View style={{width: iconW ?? '10%'}}>

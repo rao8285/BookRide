@@ -1,14 +1,14 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import {DIMENSIONS, reduxSelector} from '../../constants/DIMENSIONS';
 import Geolocation from '@react-native-community/geolocation';
 import {RequestAPI} from '../../api/RequestAPI';
 import API from '../../api/API';
 
 const ASPECT_RATIO = DIMENSIONS.SCREEN_WIDTH / DIMENSIONS.SCREEN_HEIGHT;
-const LATITUDE_DELTA = 2.5 / 111;
-const LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
+let LATITUDE_DELTA = 2.5 / 111;
+let LONGITUDE_DELTA = LATITUDE_DELTA * ASPECT_RATIO;
 
-const DEFAULT_COORDS = {
+export const DEFAULT_COORDS = {
   latitude: 28.499816772220655,
   longitude: 77.08359847301288,
   latitudeDelta: LATITUDE_DELTA,
@@ -35,9 +35,16 @@ const useCordinates = ({destAddress}: Props) => {
 
   useEffect(() => {
     if (currentCoordinates && destCoordinates) {
-      setRegion(getBoundingRegion(currentCoordinates, destCoordinates));
+      const res = getBoundingRegion(currentCoordinates, destCoordinates);
+      setRegion(res);
+      setCurrentCoordinates({
+        latitude: currentCoordinates.latitude,
+        longitude: currentCoordinates.longitude,
+        latitudeDelta: region.latitudeDelta,
+        longitudeDelta: region.longitudeDelta,
+      });
     }
-  }, [currentCoordinates, destCoordinates]);
+  }, [destCoordinates]);
 
   useEffect(() => {
     if (hasLocation && currentCoordinates.latitude == DEFAULT_COORDS.latitude)
@@ -45,17 +52,19 @@ const useCordinates = ({destAddress}: Props) => {
     if (destAddress) getAddressCoordinates();
   }, [hasLocation, destAddress, currentCoordinates]);
 
-  const getBoundingRegion = (current: Coords, dest: Coords) => {
+  const getBoundingRegion = useCallback((current: Coords, dest: Coords) => {
     const latMin = Math.min(current.latitude, dest.latitude);
     const latMax = Math.max(current.latitude, dest.latitude);
     const lngMin = Math.min(current.longitude, dest.longitude);
     const lngMax = Math.max(current.longitude, dest.longitude);
 
-    const latitudeDelta = (latMax - latMin) * 1.5; // Adding a buffer to ensure both points are visible
+    const latitudeDelta = (latMax - latMin) * 1.5;
     const longitudeDelta = (lngMax - lngMin) * 1.5;
 
     const centerLatitude = (latMax + latMin) / 2;
     const centerLongitude = (lngMax + lngMin) / 2;
+    LATITUDE_DELTA = latitudeDelta;
+    LONGITUDE_DELTA = longitudeDelta;
 
     return {
       latitude: centerLatitude,
@@ -63,7 +72,7 @@ const useCordinates = ({destAddress}: Props) => {
       latitudeDelta,
       longitudeDelta,
     };
-  };
+  }, []);
 
   const getAddressCoordinates = () => {
     RequestAPI.makeRequest(

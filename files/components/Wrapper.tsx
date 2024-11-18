@@ -22,7 +22,7 @@ type Props = {
 const Wrapper = ({
   children,
   wrapperStyle,
-  translucent,
+  translucent = false,
   statusBackground,
   barStyle
 }: Props) => {

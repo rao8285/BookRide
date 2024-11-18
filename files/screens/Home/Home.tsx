@@ -1,25 +1,20 @@
-import {StyleSheet, View} from 'react-native';
-import React, {useState} from 'react';
+import {ScrollView, StyleSheet, View} from 'react-native';
+import React, {useEffect, useRef, useState} from 'react';
 import Wrapper from '../../components/Wrapper';
 import AppText from '../../components/Utilities/AppText';
 import LocationModal from './LocationModal';
 import Map from './Map';
 import {COLORS, DIMENSIONS} from '../../constants';
-import {ShadowStyle} from '../../components/Utilities/styles/PredefinedStyles';
 import AppButton from '../../components/Utilities/AppButton';
 import Where from './Where';
 import GroupButtonManager from './GroupButtonManager';
 import useCordinates from '../../components/Hooks/useCordinates';
-import RowView from '../../components/RowView';
+import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 
 const Home = () => {
   const [open, setOpen] = useState(false);
-  const [destAddress, setDestAdress] = useState<any>({});
-  const destName = destAddress?.structured_formatting?.main_text;
 
-  const {currentCoordinates, destCoordinates, region} = useCordinates({
-    destAddress: destAddress?.place_id,
-  });
+  const {currentCoordinates, destCoordinates, region} = useCordinates({});
 
   return (
     <>
@@ -30,7 +25,7 @@ const Home = () => {
         wrapperStyle={{backgroundColor: COLORS.GREY}}>
         <View
           style={{
-            height: DIMENSIONS.SCREEN_HEIGHT * 0.7,
+            height: DIMENSIONS.SCREEN_HEIGHT * 0.65,
             width: DIMENSIONS.SCREEN_WIDTH,
             // backgroundColor: 'lightblue',
           }}>
@@ -40,65 +35,30 @@ const Home = () => {
             region={region}
           />
         </View>
-        <View
-          style={[
-            {
-              borderTopLeftRadius: 20,
-              borderTopRightRadius: 20,
-              backgroundColor: COLORS.WHITE,
-              height: DIMENSIONS.SCREEN_HEIGHT * 0.3,
-              padding: 10,
-            },
-            ShadowStyle,
-          ]}>
-          <AppText
-            type="Heading"
-            value={destName ? 'Set pick location' : 'Where to ?'}
+        <View style={[styles.bottom, PredefinedStyles.ShadowStyle]}>
+          <AppText type="Heading" value={'Where to ?'} />
+
+          <AppButton
+            onPress={() => setOpen(true)}
+            titleText={'Enter location'}
+            bR={5}
+            mV={15}
+            IconLeft={{
+              name: 'location-pin',
+              size: 20,
+              type: 'MaterialIcons',
+              mL: 15,
+            }}
+            justifyContent="flex-start"
+            iconW={'15%'}
+            textColor={COLORS.LIGHT_GREY}
+            bgColor={COLORS.GREY}
           />
-          {destName ? (
-            <View>
-              <View style={styles.border} />
-              <RowView
-                onPress={() => {}}
-                mainText={destAddress?.structured_formatting?.main_text}
-                secondText={destAddress?.description}
-                LeftIconDetails={{
-                  name: 'location-pin',
-                  type: 'MaterialIcons',
-                  size: 25,
-                  color: COLORS.BLACK,
-                }}
-              />
-            </View>
-          ) : (
-            <>
-              <AppButton
-                onPress={() => setOpen(true)}
-                titleText={destName ?? 'Enter location'}
-                bR={5}
-                mV={15}
-                IconLeft={{
-                  name: 'location-pin',
-                  size: 20,
-                  type: 'MaterialIcons',
-                  mL: 15,
-                }}
-                justifyContent="flex-start"
-                iconW={'15%'}
-                textColor={destName ? COLORS.BLACK : COLORS.LIGHT_GREY}
-                bgColor={COLORS.GREY}
-              />
-              <GroupButtonManager />
-            </>
-          )}
+          <GroupButtonManager />
         </View>
       </Wrapper>
       <LocationModal />
-      <Where
-        setDestAdress={setDestAdress}
-        openWhere={open}
-        setOpenWhere={setOpen}
-      />
+      <Where openWhere={open} setOpenWhere={setOpen} />
     </>
   );
 };
@@ -111,5 +71,12 @@ const styles = StyleSheet.create({
     borderWidth: 0.3,
     borderColor: COLORS.LIGHT_GREY,
     marginVertical: 10,
+  },
+  bottom: {
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    backgroundColor: COLORS.WHITE,
+    height: DIMENSIONS.SCREEN_HEIGHT * 0.35,
+    padding: 10,
   },
 });

@@ -7,10 +7,10 @@ import {
 } from 'react-native';
 import React from 'react';
 import AppText, {AppTextProps} from './AppText';
-import {rowStyle} from './styles/PredefinedStyles';
 import AppIcon from './AppIcon';
 import useAppTheme from '../Hooks/useAppTheme';
 import {COLORS} from '../../constants';
+import PredefinedStyles from './styles/PredefinedStyles';
 
 type Props = {
   text: AppTextProps;
@@ -31,7 +31,7 @@ const AppCheckBox = ({
 }: Props) => {
   const {APP_THEME} = useAppTheme();
   return (
-    <View style={[rowStyle, {marginVertical: mV}]}>
+    <View style={[PredefinedStyles.rowStyle, {marginVertical: mV}]}>
       <TouchableOpacity
         onPress={setChecked}
         style={[

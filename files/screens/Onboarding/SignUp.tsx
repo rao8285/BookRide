@@ -7,8 +7,8 @@ import AppInput from '../../components/Utilities/AppInput';
 import CountryCodes, {CountryCodesType} from '../../constants/CountryCodes';
 import AppCheckBox from '../../components/Utilities/AppCheckBox';
 import useAppTheme from '../../components/Hooks/useAppTheme';
-import {rowStyle} from '../../components/Utilities/styles/PredefinedStyles';
 import AppButton from '../../components/Utilities/AppButton';
+import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 
 const SignUp = ({navigation}: any) => {
   const [currentCountry, setCurrentCountry] = useState('+91');
@@ -55,7 +55,7 @@ const SignUp = ({navigation}: any) => {
         }}
         country
       />
-      <View style={{marginVertical: 10, ...rowStyle}}>
+      <View style={{marginVertical: 10, ...PredefinedStyles.rowStyle}}>
         <AppCheckBox
           checked={checked}
           setChecked={() => setChecked(!checked)}
