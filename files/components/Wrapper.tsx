@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import React, {ReactNode} from 'react';
 import useAppTheme from './Hooks/useAppTheme';
-import {screenContainer} from './Utilities/styles/PredefinedStyles';
+import PredefinedStyles from './Utilities/styles/PredefinedStyles';
 
 type Props = {
   children: ReactNode;
@@ -32,7 +32,7 @@ const Wrapper = ({
       style={[
         wrapperStyle ?? {
           backgroundColor: BACKGROUND_THEME,
-          ...screenContainer,
+          ...PredefinedStyles.screenContainer,
         },
       ]}>
       <StatusBar

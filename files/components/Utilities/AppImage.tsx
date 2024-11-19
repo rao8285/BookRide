@@ -21,7 +21,7 @@ type AppImageProps = ImageProps & {
 
 const AppImage = ({
   source,
-  resizeMode,
+  resizeMode = 'contain',
   customStyle,
   h,
   w,
@@ -36,7 +36,7 @@ const AppImage = ({
         {
           width: w ?? 50,
           height: h ?? 50,
-          backgroundColor: 'red',
+          // backgroundColor: 'red',
         },
       ]}
       {...Props}

@@ -11,22 +11,9 @@ import Wrapper from '../../components/Wrapper';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import useCordinates, { DEFAULT_COORDS } from '../../components/Hooks/useCordinates';
 import Map from '../Home/Map';
+import AllData, { Type } from '../Activity/AllData';
 
-type Type = {
-  id: number;
-  name: string;
-  time: number;
-  Passengers: number;
-  price: number;
-};
-const RideTypes: Array<Type> = [
-  {id: 1, name: 'Hatchback', time: 4, Passengers: 4, price: 500},
-  {id: 2, name: 'Sedan', time: 5, Passengers: 4, price: 600},
-  {id: 3, name: 'SUV', time: 10, Passengers: 7, price: 900},
-  {id: 4, name: 'Auto', time: 2, Passengers: 3, price: 200},
-  {id: 5, name: 'Bike', time: 1, Passengers: 1, price: 100},
-];
-
+const {RideTypes} = AllData;
 const BookRide = ({navigation, route}: any) => {
   const {destDetails} = route?.params;
   const [pickup, setPickup] = useState(false);

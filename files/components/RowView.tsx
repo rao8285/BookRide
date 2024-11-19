@@ -22,9 +22,10 @@ type RowViewProps = {
   onPress: () => void;
   textContainerW?: DimensionValue;
   RightComponent?: ReactNode;
-  bgColor?: ColorValue
-  bColor?: ColorValue
-  containerStyle?: ViewStyle
+  bgColor?: ColorValue;
+  bColor?: ColorValue;
+  containerStyle?: ViewStyle;
+  roundIcon?: boolean;
 };
 
 const RowView = ({
@@ -38,7 +39,8 @@ const RowView = ({
   bottomTextC,
   bgColor,
   bColor,
-  containerStyle
+  containerStyle,
+  roundIcon = false,
 }: RowViewProps) => {
   return (
     <TouchableOpacity
@@ -48,22 +50,24 @@ const RowView = ({
         justifyContent: 'space-between',
         borderBottomWidth: 0.5,
         padding: 5,
-        borderColor:bColor ?? COLORS.LIGHT_GREY,
+        borderColor: bColor ?? COLORS.LIGHT_GREY,
         backgroundColor: bgColor ?? COLORS.WHITE,
-        ...containerStyle
+        ...containerStyle,
       }}>
       <View
-        style={{
-          backgroundColor: COLORS.WHITE,
-          borderRadius: 50,
-          width: 45,
-          height: 45,
-          marginVertical: 10,
-          marginRight: 10,
-          borderWidth: 1,
-          borderColor: COLORS.LIGHT_GREY,
-          ...PredefinedStyles.NormalCenter,
-        }}>
+        style={[
+          roundIcon && {
+            backgroundColor: COLORS.WHITE,
+            borderRadius: 50,
+            width: 45,
+            height: 45,
+            marginVertical: 10,
+            marginRight: 10,
+            borderWidth: 1,
+            borderColor: COLORS.LIGHT_GREY,
+          },
+          PredefinedStyles.NormalCenter,
+        ]}>
         {LeftComponent ?? <AppIcon {...(LeftIconDetails as AppIconTypes)} />}
       </View>
       <View style={{width: textContainerW ?? '80%'}}>

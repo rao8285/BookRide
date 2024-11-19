@@ -1,6 +1,7 @@
 import {
   DimensionValue,
   FlatList,
+  ListRenderItem,
   StyleSheet,
   Text,
   View,
@@ -14,6 +15,7 @@ interface Props {
   containerPadding?: number;
   containerStyle?: ViewStyle;
   data: Array<ButtonProps | any>;
+  renderItem?: ListRenderItem<any>
 }
 
 const AppButtonGroup = ({
@@ -21,6 +23,7 @@ const AppButtonGroup = ({
   containerStyle,
   containerW = '100%',
   data,
+  renderItem
 }: Props) => {
   return (
     <View
@@ -36,7 +39,7 @@ const AppButtonGroup = ({
           data={data}
           keyExtractor={item => item.id.toString()}
           showsHorizontalScrollIndicator={false}
-          renderItem={({item, index}: any) => (
+          renderItem={renderItem ?renderItem:({item, index}: any) => (
             <AppButton key={index} {...item} />
           )}
           horizontal

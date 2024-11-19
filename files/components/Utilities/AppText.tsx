@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import React, {FC, ReactNode} from 'react';
 import {COLORS} from '../../constants';
+import useAppTheme from '../Hooks/useAppTheme';
 
 export type AppTextProps = TextProps & {
   customStyle?: TextStyle;
@@ -57,6 +58,7 @@ const AppText: FC<AppTextProps> = ({
   marginBottom,
   ...Props
 }) => {
+  const {TEXT_THEME} = useAppTheme()
   const getTypeStyle = () => {
     switch (type) {
       case 'Heading':
@@ -65,7 +67,7 @@ const AppText: FC<AppTextProps> = ({
           fontSize: fontSize || 24,
           fontWeight: fontWeight || '600',
           lineHeight: lineHeight || 32,
-          color: color || (errorType ? COLORS.RED : '#333333'),
+          color: color || (errorType ? COLORS.RED : TEXT_THEME),
           textAlign: textAlign || 'auto',
           textTransform: textTransform || 'none',
           letterSpacing: letterSpacing || 0,
@@ -83,7 +85,7 @@ const AppText: FC<AppTextProps> = ({
           fontSize: fontSize || 16,
           fontWeight: fontWeight || '600',
           lineHeight: lineHeight || 24,
-          color: color || (errorType ? COLORS.RED : '#1E1E1E'),
+          color: color || (errorType ? COLORS.RED : TEXT_THEME),
           textAlign: textAlign || 'auto',
           textTransform: textTransform || 'none',
           letterSpacing: letterSpacing || 0,
@@ -101,7 +103,7 @@ const AppText: FC<AppTextProps> = ({
           fontSize: fontSize || 14,
           fontWeight: fontWeight || '600',
           lineHeight: lineHeight || 20,
-          color: color || (errorType ? COLORS.RED : COLORS.LIGHT_GREY),
+          color: color || (errorType ? COLORS.RED : TEXT_THEME),
           textAlign: textAlign || 'auto',
           textTransform: textTransform || 'none',
           letterSpacing: letterSpacing || 0,
