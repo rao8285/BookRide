@@ -12,6 +12,7 @@ import {VoucherSVG} from '../../assets/SVGs/VoucherSVG';
 import IMAGES from '../../components/IMAGES';
 import AppImage from '../../components/Utilities/AppImage';
 import LocationView from '../../components/LocationView';
+import AppButton from '../../components/Utilities/AppButton';
 
 const {RideTypes} = AllData;
 
@@ -58,7 +59,7 @@ const RideDetail = ({navigation, route}: any) => {
 
   return (
     <Wrapper
-      wrapperStyle={{backgroundColor: COLORS.GREY, flex: 1, padding: 10}}>
+      wrapperStyle={{backgroundColor: BACKGROUND_THEME, flex: 1, padding: 10,paddingHorizontal: 15}}>
       <View
         style={[
           PredefinedStyles.rowStyle,
@@ -115,68 +116,101 @@ const RideDetail = ({navigation, route}: any) => {
             </View>
           </View>
         )}
-        <RowView
-          bgColor={COLORS.WHITE}
-          bColor={COLORS.LIGHT_GREY}
-          mainText={selectedCar.name}
-          onPress={() => {}}
-          textContainerW={'65%'}
-          LeftComponent={<AppImage source={selectedCar.image} />}
-          RightComponent={
-            <AppText type="SubHeading" value={'Rs. ' + selectedCar.price} />
-          }
-          bottomTextC={
-            <View
-              style={{
-                ...PredefinedStyles.rowStyle,
-                // justifyContent: 'space-between',
-                marginTop: 10,
-              }}>
-              <View style={[PredefinedStyles.rowStyle, {marginRight: 10}]}>
-                <AppIcon
-                  name="clockcircleo"
-                  size={10}
-                  type="AntDesign"
-                  color={COLORS.LIGHT_GREY}
-                  mR={5}
-                />
-                <AppText
-                  type="normal"
-                  color={COLORS.LIGHT_GREY}
-                  value={selectedCar.time + ' mins'}
-                />
+        {TOPUP && (
+          <View
+            style={[
+              styles.whiteContainer,
+              {alignItems: 'center', marginVertical: 20},
+            ]}>
+            <AppIcon
+              name="plus"
+              size={40}
+              type="AntDesign"
+              color={APP_THEME}
+              bC={COLORS.LIGHT_BLACK}
+              roundIcon
+            />
+            <AppText
+              type="Heading"
+              value={'Rs ' + `${Math.floor(Math.random() * 1000)}.00`}
+              marginVertical={10}
+            />
+            <AppText type="SubHeading" value="GoRide Wallet" />
+            <AppText
+              type="normal"
+              value={'From ' + rideDetails.paymentType}
+              color={COLORS.LIGHT_BLACK}
+              marginVertical={10}
+            />
+          </View>
+        )}
+        {!TOPUP && (
+          <RowView
+            bgColor={COLORS.WHITE}
+            bColor={COLORS.LIGHT_GREY}
+            mainText={selectedCar.name}
+            onPress={() => {}}
+            textContainerW={'65%'}
+            LeftComponent={<AppImage source={selectedCar.image} />}
+            RightComponent={
+              <AppText type="SubHeading" value={'Rs. ' + selectedCar.price} />
+            }
+            bottomTextC={
+              <View
+                style={{
+                  ...PredefinedStyles.rowStyle,
+                  // justifyContent: 'space-between',
+                  marginTop: 10,
+                }}>
+                <View style={[PredefinedStyles.rowStyle, {marginRight: 10}]}>
+                  <AppIcon
+                    name="clockcircleo"
+                    size={10}
+                    type="AntDesign"
+                    color={COLORS.LIGHT_GREY}
+                    mR={5}
+                  />
+                  <AppText
+                    type="normal"
+                    color={COLORS.LIGHT_GREY}
+                    value={selectedCar.time + ' mins'}
+                  />
+                </View>
+                <View style={PredefinedStyles.rowStyle}>
+                  <AppIcon
+                    name="person"
+                    size={12}
+                    type="MaterialIcons"
+                    color={COLORS.LIGHT_GREY}
+                    mR={5}
+                  />
+                  <AppText
+                    type="normal"
+                    color={COLORS.LIGHT_GREY}
+                    value={selectedCar.Passengers + ' Passengers'}
+                  />
+                </View>
               </View>
-              <View style={PredefinedStyles.rowStyle}>
-                <AppIcon
-                  name="person"
-                  size={12}
-                  type="MaterialIcons"
-                  color={COLORS.LIGHT_GREY}
-                  mR={5}
-                />
-                <AppText
-                  type="normal"
-                  color={COLORS.LIGHT_GREY}
-                  value={selectedCar.Passengers + ' Passengers'}
-                />
-              </View>
-            </View>
-          }
-          containerStyle={{
-            borderWidth: 0.5,
-            marginVertical: 20,
-            padding: 8,
-            borderRadius: 5,
-            borderColor: COLORS.LIGHT_GREY,
-          }}
-        />
-        <LocationView
-          currentName="Home"
-          destinationName={rideDetails.name}
-          containerStyle={{marginVertical: 20}}
-        />
+            }
+            containerStyle={{
+              borderWidth: 0.5,
+              marginVertical: 20,
+              padding: 8,
+              borderRadius: 5,
+              borderColor: COLORS.LIGHT_GREY,
+            }}
+          />
+        )}
+        {!TOPUP && (
+          <LocationView
+            currentName="Home"
+            destinationName={rideDetails.name}
+            containerStyle={{marginBottom: 20}}
+          />
+        )}
         {COMPLETED && (
           <RowView
+            disabled
             mainText="Zoro"
             bgColor={COLORS.WHITE}
             bColor={COLORS.LIGHT_GREY}
@@ -211,32 +245,90 @@ const RideDetail = ({navigation, route}: any) => {
           style={[
             styles.whiteContainer,
             PredefinedStyles.rowStyle,
-            {justifyContent: 'space-between'},
+            {justifyContent: 'space-between', marginVertical: 20},
           ]}>
           <View>
-            {dataStatus.map((val: string, index: number) => (
-              <AppText
-                key={index}
-                type="normal"
-                value={val}
-                color={COLORS.LIGHT_GREY}
-                marginVertical={5}
-              />
-            ))}
+            {dataStatus.map((val: string, index: number) => {
+              if (index == dataStatus.length - 1 && TOPUP) return;
+              return (
+                <AppText
+                  key={index}
+                  type="normal"
+                  value={val}
+                  color={COLORS.LIGHT_GREY}
+                  marginVertical={5}
+                />
+              );
+            })}
           </View>
           <View>
             {dataResult.map((val: any, index: number) => {
-              if(index == 0)
-              return(
-              <AppText
-                key={index}
-                type="normal"
-                value={val}
-                marginVertical={5}
-              />
-            )})}
+              if (index == 0) {
+                const Color = SCHEDULED
+                  ? COLORS.LIGHT_BLUE
+                  : COMPLETED || TOPUP
+                  ? APP_THEME
+                  : COLORS.RED;
+                return (
+                  <View
+                    style={{
+                      borderRadius: 10,
+                      borderWidth: 1,
+                      borderColor: Color,
+                      padding: 5,
+                    }}>
+                    <AppText
+                      type="normal"
+                      value={val}
+                      marginVertical={5}
+                      color={Color}
+                    />
+                  </View>
+                );
+              }
+              if (index == dataResult.length - 1 && TOPUP) return;
+              return (
+                <AppText
+                  key={index}
+                  type="normal"
+                  value={val}
+                  marginVertical={5}
+                  textAlign="right"
+                />
+              );
+            })}
           </View>
         </View>
+
+        {!TOPUP && (
+          <View
+            style={[
+              styles.whiteContainer,
+              PredefinedStyles.rowStyle,
+              {justifyContent: 'space-between', marginVertical: 20},
+            ]}>
+            <AppText type="normal" value="Trip Fare" />
+            <AppText type="normal" value={'Rs ' + rideDetails.price} />
+          </View>
+        )}
+        <AppButton
+          onPress={() => {}}
+          titleText="Share Recipt"
+          bColor={APP_THEME}
+          textColor={APP_THEME}
+          bgColor={COLORS.GREY}
+          bW={1}
+        />
+        {SCHEDULED && (
+          <AppButton
+            onPress={() => {}}
+            titleText="Cancel Trip"
+            bColor={COLORS.RED}
+            textColor={COLORS.RED}
+            bgColor={COLORS.GREY}
+            bW={1}
+          />
+        )}
       </ScrollView>
     </Wrapper>
   );

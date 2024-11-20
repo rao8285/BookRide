@@ -10,5 +10,6 @@ export const COLORS = {
   GREY: '#fafafa',
   MODAL_BACKGROUND: '#00000099',
   PLACEHOLDER: '#a4a4a4',
-  LIGHT_BLACK: '#b3b3b3'
+  LIGHT_BLACK: '#b3b3b3',
+  LIGHT_BLUE: '#bcdffc'
 };

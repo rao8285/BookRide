@@ -10,9 +10,11 @@ import Where from './Where';
 import GroupButtonManager from './GroupButtonManager';
 import useCordinates from '../../components/Hooks/useCordinates';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
+import useAppTheme from '../../components/Hooks/useAppTheme';
 
 const Home = () => {
   const [open, setOpen] = useState(false);
+  const {BACKGROUND_THEME} = useAppTheme()
 
   const {currentCoordinates, destCoordinates, region} = useCordinates({});
 
@@ -22,7 +24,7 @@ const Home = () => {
         translucent={true}
         statusBackground={'transparent'}
         barStyle="dark-content"
-        wrapperStyle={{backgroundColor: COLORS.GREY}}>
+        wrapperStyle={{backgroundColor: BACKGROUND_THEME}}>
         <View
           style={{
             height: DIMENSIONS.SCREEN_HEIGHT * 0.65,

@@ -10,7 +10,7 @@ import {
 import React, {ReactNode} from 'react';
 import {COLORS} from '../constants';
 import AppIcon, {AppIconTypes} from './Utilities/AppIcon';
-import AppText from './Utilities/AppText';
+import AppText, {AppTextProps} from './Utilities/AppText';
 import PredefinedStyles from './Utilities/styles/PredefinedStyles';
 
 type RowViewProps = {
@@ -26,6 +26,10 @@ type RowViewProps = {
   bColor?: ColorValue;
   containerStyle?: ViewStyle;
   roundIcon?: boolean;
+  disabled?: boolean;
+  shadow?: boolean;
+  bW?: number;
+  mainTextDetails?: Partial<AppTextProps>;
 };
 
 const RowView = ({
@@ -39,21 +43,29 @@ const RowView = ({
   bottomTextC,
   bgColor,
   bColor,
+  bW,
   containerStyle,
   roundIcon = false,
+  disabled = false,
+  shadow = false,
+  mainTextDetails,
 }: RowViewProps) => {
   return (
     <TouchableOpacity
+      disabled={disabled}
       onPress={onPress}
-      style={{
-        ...PredefinedStyles.rowStyle,
-        justifyContent: 'space-between',
-        borderBottomWidth: 0.5,
-        padding: 5,
-        borderColor: bColor ?? COLORS.LIGHT_GREY,
-        backgroundColor: bgColor ?? COLORS.WHITE,
-        ...containerStyle,
-      }}>
+      style={[
+        shadow && PredefinedStyles.ShadowStyle,
+        containerStyle,
+        {
+          ...PredefinedStyles.rowStyle,
+          justifyContent: 'space-between',
+          borderBottomWidth: bW ?? 0.5,
+          padding: 5,
+          borderColor: bColor ?? COLORS.LIGHT_GREY,
+          backgroundColor: bgColor ?? COLORS.WHITE,
+        },
+      ]}>
       <View
         style={[
           roundIcon && {
@@ -70,10 +82,25 @@ const RowView = ({
         ]}>
         {LeftComponent ?? <AppIcon {...(LeftIconDetails as AppIconTypes)} />}
       </View>
-      <View style={{width: textContainerW ?? '80%'}}>
-        <AppText type="SubHeading" value={mainText} fontSize={18} />
-        {bottomTextC ?? <AppText type="normal" value={secondText ?? ''} />}
-      </View>
+      {bottomTextC || secondText ? (
+        <View style={{width: textContainerW ?? '80%'}}>
+          <AppText
+            type="SubHeading"
+            value={mainText}
+            fontSize={18}
+            {...mainTextDetails}
+          />
+          {bottomTextC ?? <AppText type="normal" value={secondText ?? ''} />}
+        </View>
+      ) : (
+        <AppText
+          type="SubHeading"
+          value={mainText}
+          fontSize={18}
+          w={textContainerW ?? '80%'}
+          {...mainTextDetails}
+        />
+      )}
       {RightComponent}
     </TouchableOpacity>
   );

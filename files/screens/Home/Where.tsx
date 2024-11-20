@@ -14,7 +14,6 @@ import AppText from '../../components/Utilities/AppText';
 import {COLORS} from '../../constants';
 import AppInput from '../../components/Utilities/AppInput';
 import GroupButtonManager from './GroupButtonManager';
-import AppButton from '../../components/Utilities/AppButton';
 import {RequestAPI} from '../../api/RequestAPI';
 import API from '../../api/API';
 import RowView from '../../components/RowView';

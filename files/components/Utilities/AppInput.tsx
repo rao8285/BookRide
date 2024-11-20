@@ -1,4 +1,4 @@
-import React, {FC, memo, ReactNode, useEffect, useRef, useState} from 'react';
+import React, {FC, memo, ReactNode,useState} from 'react';
 import {
   View,
   Text,
@@ -6,17 +6,15 @@ import {
   StyleSheet,
   TextInputProps,
   TouchableOpacity,
-  Image,
-  TextStyle,
-  StyleProp,
-  useColorScheme,
   DimensionValue,
+  TextStyle,
 } from 'react-native';
 import {COLORS, DIMENSIONS} from '../../constants';
 import AppText, {AppTextProps} from './AppText';
 import AppIcon, {AppIconTypes} from './AppIcon';
 import AppDropdown, {AppDropdownProps} from './AppDropdown';
 import PredefinedStyles from './styles/PredefinedStyles';
+import useAppTheme from '../Hooks/useAppTheme';
 
 export type Props = TextInputProps & {
   mV?: number;
@@ -28,7 +26,7 @@ export type Props = TextInputProps & {
   labelText?: AppTextProps;
   errors: any | undefined;
   touched: boolean;
-  bgColor: string;
+  bgColor?: string;
   bColor?: string;
   bR?: number;
   bW?: number;
@@ -38,6 +36,7 @@ export type Props = TextInputProps & {
   currentCountry?: string;
   countryDropdown?: AppDropdownProps<any>;
   shadow?: boolean;
+  textInputStyle?: TextStyle
 };
 const AppInput: FC<Props> = ({
   labelText,
@@ -59,8 +58,11 @@ const AppInput: FC<Props> = ({
   countryDropdown,
   shadow,
   iconW,
+  textInputStyle,
   ...props
 }) => {
+  const {APP_THEME, TEXT_THEME} = useAppTheme();
+
   const Country = () => {
     const [open, setOpen] = useState(false);
     return (
@@ -108,7 +110,7 @@ const AppInput: FC<Props> = ({
             {IconLeft ? <AppIcon {...(IconLeft as AppIconTypes)} /> : IconLComp}
           </View>
         )}
-        <TextInput {...props} style={{flex: 1}} />
+        <TextInput {...props} style={[textInputStyle,{flex: 1}]} />
         {(IconRight || IconRComp) && (
           <View style={{width: '10%'}}>
             {IconRight ? (

@@ -4,6 +4,8 @@ import SignUp from '../screens/Onboarding/SignUp';
 import BookRide from '../screens/BookRide';
 import BottomTabs from './BottomTabs';
 import RideDetail from '../screens/RideDetails/RideDetail';
+import TopUp from '../screens/TopUp/TopUp';
+import { createStaticNavigation } from '@react-navigation/native';
 
 const Router = () => {
   const Stack = createStackNavigator();
@@ -16,6 +18,7 @@ const Router = () => {
       <Stack.Screen name="BottomTabs" component={BottomTabs} />
       <Stack.Screen name="BookRide" component={BookRide} />
       <Stack.Screen name="RideDetail" component={RideDetail} />
+      <Stack.Screen name="TopUp" component={TopUp} />
     </Stack.Navigator>
   );
 };
