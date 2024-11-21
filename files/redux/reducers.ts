@@ -1,10 +1,14 @@
+import { THEME_TYPES } from '../components/Hooks/useDefaultTheme';
+import { LANGUAGE_TYPE } from '../language/LANGUAGE_TYPE';
 import types from './constants';
 
 export const initialState = {
   userLoginData: [],
   isAuthorized: false,
-  isBlackTheme: false,
+  appTheme: THEME_TYPES.SYSTEM,
   hasLocation: false,
+  walletAmount: 0,
+  language: LANGUAGE_TYPE.EN
 };
 
 const rootReducer = (
@@ -17,9 +21,13 @@ const rootReducer = (
     case types.IS_AUTHORIZED:
       return {...state, isAuthorized: action.payload};
     case types.THEME:
-      return {...state, isBlackTheme: action.payload};
+      return {...state, appTheme: action.payload};
     case types.HAS_LOCATION:
       return {...state, hasLocation: action.payload};
+    case types.WALLET_AMOUNT:
+      return {...state, walletAmount: action.payload};
+    case types.LANGUAGE:
+      return {...state, language: action.payload};
     default:
       return state;
   }

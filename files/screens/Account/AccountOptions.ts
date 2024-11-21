@@ -22,14 +22,14 @@ export const AccountOptions: Array<Options> = [
     iconName: 'wallet',
     iconType: 'MaterialCommunityIcons',
     title: 'Payment Methods',
-    navigateTo: 'Payment'
+    navigateTo: 'PaymentMethod'
   },
   {
     id: 3,
     iconName: 'eyeo',
     iconType: 'AntDesign',
     title: 'App Appearance',
-    navigateTo: 'Theme'
+    navigateTo: 'Appearance'
   },
   {
     id: 4,

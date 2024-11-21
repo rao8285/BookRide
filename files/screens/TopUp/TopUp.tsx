@@ -13,7 +13,8 @@ const Amount = [5, 10, 20, 50, 75, 100, 200, 500, 1000];
 
 const TopUp = ({navigation, route}: any) => {
   const {available} = route?.params;
-  const {APP_THEME, BACKGROUND_THEME} = useAppTheme();
+  const {APP_THEME, BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
+    useAppTheme();
   const [input, setInput] = useState(100);
 
   return (
@@ -33,7 +34,7 @@ const TopUp = ({navigation, route}: any) => {
           name="left"
           size={20}
           type="AntDesign"
-          color={COLORS.BLACK}
+          color={TEXT_THEME}
           onPress={() => {
             navigation.goBack();
           }}
@@ -44,7 +45,11 @@ const TopUp = ({navigation, route}: any) => {
         style={[
           PredefinedStyles.NormalCenter,
           styles.whiteContainer,
-          {justifyContent: 'center', marginVertical: 20},
+          {
+            justifyContent: 'center',
+            marginVertical: 20,
+            backgroundColor: BACKGROUND_THEME,
+          },
         ]}>
         <View style={[PredefinedStyles.rowStyle, {justifyContent: 'center'}]}>
           <AppText type="Heading" value="Rs " />
@@ -53,7 +58,7 @@ const TopUp = ({navigation, route}: any) => {
             value={input + ''}
             onChangeText={(t: string) => setInput(parseInt(t))}
             w={'half'}
-            bgColor={COLORS.WHITE}
+            bgColor={BACKGROUND_THEME}
             style={{fontSize: 50}}
             textInputStyle={{fontSize: 40}}
             keyboardType="number-pad"
@@ -73,17 +78,19 @@ const TopUp = ({navigation, route}: any) => {
               titleText={'Rs ' + item}
               w={DIMENSIONS.SCREEN_WIDTH / 3.5}
               bColor={COLORS.LIGHT_GREY}
-              bgColor={COLORS.WHITE}
+              bgColor={BACKGROUND_THEME}
               padH={20}
               mV={7}
               bW={1}
-              textColor={COLORS.BLACK}
+              textColor={TEXT_THEME}
             />
           )}
         />
       </View>
       <AppButton
-        onPress={() => navigation.navigate('')}
+        onPress={() =>
+          navigation.navigate('Payment', {amount: input, screen: 'TopUp'})
+        }
         titleText="Continue"
         mV={20}
       />
@@ -97,7 +104,6 @@ const styles = StyleSheet.create({
   whiteContainer: {
     padding: 10,
     borderRadius: 10,
-    backgroundColor: COLORS.WHITE,
     borderWidth: 0.5,
     borderColor: COLORS.LIGHT_BLACK,
   },

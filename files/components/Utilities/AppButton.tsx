@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  TouchableWithoutFeedbackProps,
   View,
   ViewStyle,
 } from 'react-native';
@@ -15,7 +16,7 @@ import useAppTheme from '../Hooks/useAppTheme';
 import AppIcon, {AppIconTypes} from './AppIcon';
 import PredefinedStyles from './styles/PredefinedStyles';
 
-export type ButtonProps = {
+export type ButtonProps = TouchableWithoutFeedbackProps & {
   id?: number;
   bgColor?: ColorValue;
   bColor?: ColorValue;
@@ -47,8 +48,8 @@ const AppButton = ({
   mV = 5,
   titleText = '',
   shadow = false,
-  textColor = COLORS.WHITE,
-  padV = 10,
+  textColor,
+  padV = 12,
   padH = 10,
   onPress,
   IconLComp,
@@ -57,7 +58,7 @@ const AppButton = ({
   justifyContent,
   style,
 }: ButtonProps) => {
-  const {APP_THEME} = useAppTheme();
+  const {APP_THEME, TEXT_THEME} = useAppTheme();
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -92,7 +93,11 @@ const AppButton = ({
         </View>
       )}
       {typeof titleText == 'string' ? (
-        <AppText type="SubHeading" value={titleText} color={textColor} />
+        <AppText
+          type="SubHeading"
+          value={titleText}
+          color={textColor ?? TEXT_THEME}
+        />
       ) : (
         <AppText {...(titleText as AppTextProps)} />
       )}

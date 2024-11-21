@@ -32,7 +32,6 @@ const SignUp = ({navigation}: any) => {
       <AppInput
         errors={undefined}
         touched={false}
-        bgColor={COLORS.GREY}
         placeholder="Phone Number"
         placeholderTextColor={'#b0b0b0'}
         labelText={{

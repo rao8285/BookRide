@@ -17,20 +17,21 @@ type Props = {
   wrapperStyle?: ViewStyle;
   translucent?: boolean;
   statusBackground?: ColorValue;
-  barStyle?: StatusBarStyle
+  barStyle?: StatusBarStyle;
 };
 const Wrapper = ({
   children,
   wrapperStyle,
   translucent = false,
   statusBackground,
-  barStyle
+  barStyle,
 }: Props) => {
   const {BACKGROUND_THEME, STATUSBAR_THEME} = useAppTheme();
   return (
     <SafeAreaView
       style={[
-        wrapperStyle ?? {
+        wrapperStyle,
+        {
           backgroundColor: BACKGROUND_THEME,
           ...PredefinedStyles.screenContainer,
         },
@@ -38,7 +39,7 @@ const Wrapper = ({
       <StatusBar
         barStyle={barStyle ?? STATUSBAR_THEME ?? 'default'}
         translucent={translucent}
-        backgroundColor={statusBackground}
+        backgroundColor={statusBackground ?? BACKGROUND_THEME}
       />
       {children}
     </SafeAreaView>

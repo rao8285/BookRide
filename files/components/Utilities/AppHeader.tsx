@@ -40,7 +40,7 @@ const AppHeader = ({
           name="left"
           size={20}
           type="AntDesign"
-          color={COLORS.BLACK}
+          color={TEXT_THEME}
           style={{position: 'absolute', top: 10}}
           {...LeftIconCustom}
           onPress={() => {
@@ -56,7 +56,7 @@ const AppHeader = ({
           name="left"
           size={20}
           type="AntDesign"
-          color={COLORS.BLACK}
+          color={TEXT_THEME}
           style={{position: 'absolute', right: 10, bottom: 10}}
           {...RightIconCustom}
         />

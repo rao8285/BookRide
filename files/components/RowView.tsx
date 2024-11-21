@@ -12,6 +12,7 @@ import {COLORS} from '../constants';
 import AppIcon, {AppIconTypes} from './Utilities/AppIcon';
 import AppText, {AppTextProps} from './Utilities/AppText';
 import PredefinedStyles from './Utilities/styles/PredefinedStyles';
+import useAppTheme from './Hooks/useAppTheme';
 
 type RowViewProps = {
   mainText: string;
@@ -50,6 +51,7 @@ const RowView = ({
   shadow = false,
   mainTextDetails,
 }: RowViewProps) => {
+  const {APP_THEME,TEXT_THEME, BACKGROUND_THEME,SECONDARY_BACKGROUND_THEME} = useAppTheme();
   return (
     <TouchableOpacity
       disabled={disabled}
@@ -63,13 +65,13 @@ const RowView = ({
           borderBottomWidth: bW ?? 0.5,
           padding: 5,
           borderColor: bColor ?? COLORS.LIGHT_GREY,
-          backgroundColor: bgColor ?? COLORS.WHITE,
+          backgroundColor: bgColor ?? BACKGROUND_THEME,
         },
       ]}>
       <View
         style={[
           roundIcon && {
-            backgroundColor: COLORS.WHITE,
+            backgroundColor: BACKGROUND_THEME,
             borderRadius: 50,
             width: 45,
             height: 45,

@@ -11,22 +11,23 @@ type datyType = {
   onPress?: () => void;
   titleText: AppTextProps;
 };
+const GroupButtonManager = ({fromWhere,setOpenWhere}: any) => {
+  const {APP_THEME,BACKGROUND_THEME,TEXT_THEME} = useAppTheme();
+
 const Common = {
   w: 'auto',
-  bgColor: COLORS.WHITE,
+  bgColor: BACKGROUND_THEME,
   bColor: COLORS.LIGHT_GREY,
-  bW: 1,
+  bW: 0.5,
   padH: 20,
 };
-const GroupButtonManager = ({fromWhere,setOpenWhere}: any) => {
-  const {APP_THEME} = useAppTheme();
   const groupData: Array<datyType | ButtonProps> = [
     {
       id: 2,
       titleText: {
         value: 'Home',
         type: 'normal',
-        color: COLORS.BLACK,
+        color: TEXT_THEME,
       },
       ...Common,
     },
@@ -35,7 +36,7 @@ const GroupButtonManager = ({fromWhere,setOpenWhere}: any) => {
       titleText: {
         value: 'Office',
         type: 'normal',
-        color: COLORS.BLACK,
+        color: TEXT_THEME,
       },
       ...Common,
     },
@@ -44,7 +45,7 @@ const GroupButtonManager = ({fromWhere,setOpenWhere}: any) => {
       titleText: {
         value: 'Appartment',
         type: 'normal',
-        color: COLORS.BLACK,
+        color: TEXT_THEME,
       },
       ...Common,
     },
@@ -53,7 +54,7 @@ const GroupButtonManager = ({fromWhere,setOpenWhere}: any) => {
       titleText: {
         value: 'Faltu',
         type: 'normal',
-        color: COLORS.BLACK,
+        color: TEXT_THEME,
       },
       ...Common,
     },
@@ -62,7 +63,7 @@ const GroupButtonManager = ({fromWhere,setOpenWhere}: any) => {
       titleText: {
         value: 'Faltu2',
         type: 'normal',
-        color: COLORS.BLACK,
+        color: TEXT_THEME,
       },
       ...Common,
     },
@@ -73,7 +74,7 @@ const GroupButtonManager = ({fromWhere,setOpenWhere}: any) => {
       titleText: {
         value: 'Select From Map',
         type: 'normal',
-        color: COLORS.BLACK,
+        color: TEXT_THEME,
       },
       IconLeft: {
         name: 'map-outline',

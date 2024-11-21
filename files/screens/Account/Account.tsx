@@ -10,37 +10,29 @@ import AppImage from '../../components/Utilities/AppImage';
 import IMAGES from '../../components/IMAGES';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import {AccountOptions, Options} from './AccountOptions';
+import {reduxSelector} from '../../constants/DIMENSIONS';
 
 const Account = ({navigation}: any) => {
-  const {APP_THEME, BACKGROUND_THEME} = useAppTheme();
+  const {APP_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
+
+  const {walletAmount} = reduxSelector(['walletAmount']);
+
+  const navigateTO = (name: string) => {
+    navigation.navigate(name, {screen: 'Account'});
+  };
 
   return (
     <Wrapper
       wrapperStyle={{
-        backgroundColor: COLORS.GREY,
         flex: 1,
         padding: 10,
         paddingHorizontal: 15,
       }}>
-      <View
-        style={[
-          PredefinedStyles.rowStyle,
-          {width: '60%', justifyContent: 'space-between', marginVertical: 10},
-        ]}>
-        <AppIcon
-          name="left"
-          size={20}
-          type="AntDesign"
-          color={COLORS.BLACK}
-          onPress={() => {
-            navigation.goBack();
-          }}
-        />
-        <AppText type="Heading" value="Account" textAlign="center" />
-      </View>
+      <AppText type="Heading" value="Account" textAlign="center" />
+
       <ScrollView showsVerticalScrollIndicator={false}>
         <RowView
-          bgColor={COLORS.WHITE}
+          bgColor={SECONDARY_BACKGROUND_THEME}
           bColor={COLORS.LIGHT_GREY}
           mainText={'Cyber Vision Infotech'}
           onPress={() => {}}
@@ -82,10 +74,12 @@ const Account = ({navigation}: any) => {
         />
         <RowView
           bW={0}
-          bgColor={COLORS.WHITE}
+          bgColor={SECONDARY_BACKGROUND_THEME}
           bColor={COLORS.LIGHT_GREY}
-          mainText={'Rs 50,000'}
-          onPress={() => navigation.navigate('TopUp',{available: 50000})}
+          mainText={'Rs ' + walletAmount}
+          onPress={() =>
+            navigation.navigate('TopUp', {available: walletAmount})
+          }
           textContainerW={'55%'}
           LeftComponent={
             <AppIcon
@@ -127,20 +121,23 @@ const Account = ({navigation}: any) => {
             borderTopRightRadius: 0,
           }}
         />
-        <View style={[styles.whiteContainer]}>
+        <View
+          style={[
+            styles.whiteContainer,
+            {backgroundColor: SECONDARY_BACKGROUND_THEME},
+          ]}>
           {AccountOptions.map((item: Options, index: number) => (
             <RowView
               key={index}
               bW={0}
               bColor={COLORS.LIGHT_GREY}
+              bgColor={SECONDARY_BACKGROUND_THEME}
               mainText={item.title}
-              onPress={() => {}}
+              onPress={() => navigateTO(item.navigateTo)}
               textContainerW={'70%'}
               mainTextDetails={{
                 color:
-                  index == AccountOptions.length - 1
-                    ? COLORS.RED
-                    : COLORS.BLACK,
+                  index == AccountOptions.length - 1 ? COLORS.RED : TEXT_THEME,
               }}
               LeftComponent={
                 <AppIcon
@@ -148,9 +145,7 @@ const Account = ({navigation}: any) => {
                   size={25}
                   type={item.iconType}
                   color={
-                    index == AccountOptions.length - 1
-                      ? COLORS.RED
-                      : COLORS.BLACK
+                    index == AccountOptions.length - 1 ? COLORS.RED : TEXT_THEME
                   }
                 />
               }

@@ -9,7 +9,7 @@ import AppText from '../components/Utilities/AppText';
 
 const BottomTabs = () => {
   const Tab = createBottomTabNavigator();
-  const {APP_THEME} = useAppTheme();
+  const {APP_THEME, BACKGROUND_THEME} = useAppTheme();
   // Reusable function to generate screen options
   const getScreenOptions = (iconName: string, iconType: any) => ({
     tabBarLabelStyle: {color: APP_THEME},
@@ -28,6 +28,7 @@ const BottomTabs = () => {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
+        tabBarStyle: {backgroundColor: BACKGROUND_THEME},
         tabBarLabel({children, color, focused}) {
           return (
             <AppText

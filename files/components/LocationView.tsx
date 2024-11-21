@@ -18,7 +18,7 @@ const LocationView = ({
   destinationName,
   containerStyle,
 }: LocationViewTypes) => {
-  const {APP_THEME} = useAppTheme();
+  const {APP_THEME,BACKGROUND_THEME,TEXT_THEME} = useAppTheme();
   return (
     <View
       style={[
@@ -28,7 +28,7 @@ const LocationView = ({
           borderColor: COLORS.LIGHT_GREY,
           padding: 10,
           borderRadius: 10,
-          backgroundColor: COLORS.WHITE,
+          backgroundColor: BACKGROUND_THEME,
         },
       ]}>
       <View style={{...PredefinedStyles.rowStyle}}>

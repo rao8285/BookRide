@@ -14,7 +14,7 @@ import useAppTheme from '../../components/Hooks/useAppTheme';
 
 const Home = () => {
   const [open, setOpen] = useState(false);
-  const {BACKGROUND_THEME} = useAppTheme()
+  const {BACKGROUND_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme()
 
   const {currentCoordinates, destCoordinates, region} = useCordinates({});
 
@@ -37,7 +37,7 @@ const Home = () => {
             region={region}
           />
         </View>
-        <View style={[styles.bottom, PredefinedStyles.ShadowStyle]}>
+        <View style={[styles.bottom, PredefinedStyles.ShadowStyle,{backgroundColor: BACKGROUND_THEME,}]}>
           <AppText type="Heading" value={'Where to ?'} />
 
           <AppButton
@@ -54,7 +54,7 @@ const Home = () => {
             justifyContent="flex-start"
             iconW={'15%'}
             textColor={COLORS.LIGHT_GREY}
-            bgColor={COLORS.GREY}
+            bgColor={SECONDARY_BACKGROUND_THEME}
           />
           <GroupButtonManager />
         </View>
@@ -77,7 +77,6 @@ const styles = StyleSheet.create({
   bottom: {
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    backgroundColor: COLORS.WHITE,
     height: DIMENSIONS.SCREEN_HEIGHT * 0.35,
     padding: 10,
   },

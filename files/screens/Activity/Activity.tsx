@@ -18,15 +18,13 @@ import AllData, {ScheduleType} from './AllData';
 const {DATA, Scheduled} = AllData;
 
 const Activity = ({navigation}: any) => {
-  const {APP_THEME, BACKGROUND_THEME} = useAppTheme();
+  const {APP_THEME,TEXT_THEME, BACKGROUND_THEME,SECONDARY_BACKGROUND_THEME} = useAppTheme();
 
   const [currentItem, setCurrentItem] = useState('Ongoing');
   const today = moment().format('llll');
 
   return (
     <Wrapper
-      barStyle="dark-content"
-      statusBackground={COLORS.WHITE}
       wrapperStyle={{backgroundColor: BACKGROUND_THEME, flex: 1, padding: 10}}>
       <View
         style={[
@@ -47,8 +45,8 @@ const Activity = ({navigation}: any) => {
               {...item}
               key={index}
               onPress={() => setCurrentItem(item.titleText)}
-              bgColor={!selected ? COLORS.WHITE : APP_THEME}
-              textColor={!selected ? COLORS.BLACK : COLORS.WHITE}
+              bgColor={!selected ? SECONDARY_BACKGROUND_THEME : APP_THEME}
+              textColor={!selected ? TEXT_THEME : COLORS.WHITE}
               bColor={!selected ? COLORS.LIGHT_GREY : APP_THEME}
               bW={1}
             />
@@ -92,10 +90,11 @@ const Activity = ({navigation}: any) => {
             onPress={() => {}}
             titleText={'Track Route'}
             bR={20}
-            bgColor={COLORS.WHITE}
+            bgColor={BACKGROUND_THEME}
             bColor={APP_THEME}
             textColor={APP_THEME}
             bW={1}
+            padV={10}
             mV={20}
           />
         </>
@@ -113,7 +112,7 @@ const Activity = ({navigation}: any) => {
             }
             LeftIconDetails={{
               ...item.iconDetails,
-              color: item.type == 'Cancelled' ? COLORS.BLACK : APP_THEME,
+              color: item.type == 'Cancelled' ? TEXT_THEME : APP_THEME,
             }}
             bottomTextC={
               <AppText

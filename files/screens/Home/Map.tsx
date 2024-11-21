@@ -11,6 +11,7 @@ import {Coords} from '../../components/Hooks/useCordinates';
 import {COLORS, DIMENSIONS} from '../../constants';
 import AppIcon from '../../components/Utilities/AppIcon';
 import AppInput from '../../components/Utilities/AppInput';
+import useAppTheme from '../../components/Hooks/useAppTheme';
 
 interface MapProps {
   current: Coords;
@@ -31,6 +32,7 @@ const Map = ({
   showBack = false,
   handleBack,
 }: MapProps) => {
+  const {BACKGROUND_THEME, TEXT_THEME} = useAppTheme();
   const [coords, setCoords] = useState<Coords>(current);
   const [origin, setOrigin] = useState<any>('');
   const [destination, setDestination] = useState<any>('');
@@ -117,7 +119,7 @@ const Map = ({
             name="left"
             size={15}
             type="AntDesign"
-            color={COLORS.BLACK}
+            color={TEXT_THEME}
             onPress={handleBack}
           />
         </View>

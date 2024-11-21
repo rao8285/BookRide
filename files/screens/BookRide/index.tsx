@@ -21,7 +21,7 @@ const BookRide = ({navigation, route}: any) => {
   const [openRide, setOpenRide] = useState(false);
   const [destAddress, setDestAdress] = useState<any>();
 
-  const {APP_THEME} = useAppTheme();
+  const {APP_THEME, BACKGROUND_THEME, TEXT_THEME} = useAppTheme();
 
   const {currentCoordinates, destCoordinates, region} = useCordinates({
     destAddress: destAddress?.place_id,
@@ -65,7 +65,7 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
             name: 'location-pin',
             type: 'MaterialIcons',
             size: 25,
-            color: COLORS.BLACK,
+            color: TEXT_THEME,
           }}
           RightComponent={
             <AppIcon
@@ -180,12 +180,12 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
               PredefinedStyles.rowStyle,
               {marginVertical: 10, justifyContent: 'space-between'},
             ]}>
-            <AppText type="normal" value="Wallet" color={COLORS.BLACK} />
+            <AppText type="normal" value="Wallet" color={TEXT_THEME} />
             <AppIcon
               name="right"
               size={15}
               type="AntDesign"
-              color={COLORS.BLACK}
+              color={TEXT_THEME}
             />
           </View>
         </View>
@@ -199,7 +199,7 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
             name="right"
             size={15}
             type="AntDesign"
-            color={COLORS.BLACK}
+            color={TEXT_THEME}
           />
         </View>
         <View style={styles.border} />

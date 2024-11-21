@@ -20,6 +20,7 @@ import {
 import { COLORS, DIMENSIONS } from '../../constants';
 import AppText from './AppText';
 import AppIcon from './AppIcon';
+import useAppTheme from '../Hooks/useAppTheme';
   
 export  type AppDropdownProps<T> = {
     data: Array<T>;
@@ -117,6 +118,8 @@ export  type AppDropdownProps<T> = {
     multiSelect = false,
     showLabelsOnMultiSelect = false, // New prop
   }: AppDropdownProps<T>) => {
+    const {APP_THEME, TEXT_THEME} = useAppTheme();
+    
     const width = containerWidth ?? '90%';
     const floatingTextPosX = useSharedValue(0);
     const floatingTextPosY = useSharedValue(0);
@@ -216,7 +219,7 @@ export  type AppDropdownProps<T> = {
             {
               position: 'absolute',
               bottom: floatingTextAnimation ? 10 : viewHeight - padding + 2.5,
-              color: COLORS.BLACK,
+              color: TEXT_THEME,
               left: padding - 10 > 10 ? padding - 10 : 10,
               backgroundColor: COLORS.WHITE,
               padding: 5,
@@ -236,7 +239,7 @@ export  type AppDropdownProps<T> = {
                 type="SubHeading"
                 value={floatingTextAnimation ? '' : selectedText}
                 fontSize={14}
-                color={COLORS.BLACK}
+                color={TEXT_THEME}
               />
             </View>
             {CustomArrow ? (
@@ -246,7 +249,7 @@ export  type AppDropdownProps<T> = {
                 name={open ? 'up' : 'down'}
                 size={12}
                 type="AntDesign"
-                color={COLORS.BLACK}
+                color={TEXT_THEME}
               />
             )}
           </View>

@@ -1,4 +1,4 @@
-import React, {FC, memo, ReactNode,useState} from 'react';
+import React, {FC, memo, ReactNode, useState} from 'react';
 import {
   View,
   Text,
@@ -31,12 +31,12 @@ export type Props = TextInputProps & {
   bR?: number;
   bW?: number;
   w?: 'half' | 'full' | '2/3' | DimensionValue;
-  iconW?: DimensionValue
+  iconW?: DimensionValue;
   country?: boolean;
   currentCountry?: string;
   countryDropdown?: AppDropdownProps<any>;
   shadow?: boolean;
-  textInputStyle?: TextStyle
+  textInputStyle?: TextStyle;
 };
 const AppInput: FC<Props> = ({
   labelText,
@@ -45,7 +45,7 @@ const AppInput: FC<Props> = ({
   IconLComp,
   IconRComp,
   w = 'full',
-  bgColor = COLORS.GREY,
+  bgColor,
   errors,
   touched,
   bColor = COLORS.GREY,
@@ -61,7 +61,8 @@ const AppInput: FC<Props> = ({
   textInputStyle,
   ...props
 }) => {
-  const {APP_THEME, TEXT_THEME} = useAppTheme();
+  const {APP_THEME, TEXT_THEME, BACKGROUND_THEME, SECONDARY_BACKGROUND_THEME} =
+    useAppTheme();
 
   const Country = () => {
     const [open, setOpen] = useState(false);
@@ -98,7 +99,7 @@ const AppInput: FC<Props> = ({
             borderRadius: bR,
             borderColor: bColor,
             borderWidth: bW,
-            backgroundColor: bgColor,
+            backgroundColor: bgColor ?? SECONDARY_BACKGROUND_THEME,
           },
           shadow && PredefinedStyles.ShadowStyle,
           PredefinedStyles.rowStyle,
@@ -106,11 +107,14 @@ const AppInput: FC<Props> = ({
         ]}>
         {country && <Country />}
         {(IconLeft || IconLComp) && (
-          <View style={{width:iconW ?? '10%'}}>
+          <View style={{width: iconW ?? '10%'}}>
             {IconLeft ? <AppIcon {...(IconLeft as AppIconTypes)} /> : IconLComp}
           </View>
         )}
-        <TextInput {...props} style={[textInputStyle,{flex: 1}]} />
+        <TextInput
+          {...props}
+          style={[textInputStyle, {flex: 1, color: TEXT_THEME}]}
+        />
         {(IconRight || IconRComp) && (
           <View style={{width: '10%'}}>
             {IconRight ? (

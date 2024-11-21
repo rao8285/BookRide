@@ -29,7 +29,7 @@ const AppCheckBox = ({
   mV = 5,
   bW = 1
 }: Props) => {
-  const {APP_THEME} = useAppTheme();
+  const {APP_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
   return (
     <View style={[PredefinedStyles.rowStyle, {marginVertical: mV}]}>
       <TouchableOpacity
@@ -39,10 +39,10 @@ const AppCheckBox = ({
             borderRadius: 5,
             borderColor: APP_THEME,
             borderWidth: bW,
-            backgroundColor: checked ? APP_THEME : COLORS.WHITE,
+            backgroundColor: checked ? APP_THEME : SECONDARY_BACKGROUND_THEME,
             width: 20,
             height: 20,
-            marginRight: 5
+            marginRight: 15
           },
           checkStyle,
         ]}>

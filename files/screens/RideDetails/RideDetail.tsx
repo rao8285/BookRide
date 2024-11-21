@@ -18,7 +18,7 @@ const {RideTypes} = AllData;
 
 const RideDetail = ({navigation, route}: any) => {
   const rideDetails: ScheduleType = route?.params?.rideDetails;
-  const {APP_THEME, BACKGROUND_THEME} = useAppTheme();
+  const {APP_THEME, BACKGROUND_THEME,TEXT_THEME} = useAppTheme();
 
   const COMPLETED = rideDetails.type == 'Completed';
   const CANCELLED = rideDetails.type == 'Cancelled';
@@ -69,7 +69,7 @@ const RideDetail = ({navigation, route}: any) => {
           name="left"
           size={20}
           type="AntDesign"
-          color={COLORS.BLACK}
+          color={TEXT_THEME}
           onPress={() => {
             navigation.goBack();
           }}

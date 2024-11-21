@@ -35,7 +35,10 @@ const screenContainer: ViewStyle = {
   flex: 1,
   padding: 10,
 };
-
-const PredefinedStyles = {FlexCenter, ShadowStyle, rowStyle, screenContainer, NormalCenter};
+const whiteContainer:ViewStyle = {
+  padding: 10,
+  borderRadius: 10,
+}
+const PredefinedStyles = {FlexCenter, ShadowStyle, rowStyle, screenContainer, NormalCenter,whiteContainer};
 
 export default PredefinedStyles

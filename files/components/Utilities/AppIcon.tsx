@@ -4,6 +4,8 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import {COLORS} from '../../constants';
+import useAppTheme from '../Hooks/useAppTheme';
 
 export type AppIconTypes = {
   type:
@@ -21,6 +23,7 @@ export type AppIconTypes = {
   roundIcon?: boolean;
   bR?: number;
   bC?: ColorValue;
+  roundBackground?: ColorValue;
   bW?: number;
 };
 
@@ -37,7 +40,9 @@ const AppIcon: FC<AppIconTypes> = ({
   bR,
   bW,
   roundIcon = false,
+  roundBackground,
 }) => {
+  const {TEXT_THEME} = useAppTheme();
   return (
     <View
       style={[
@@ -46,6 +51,7 @@ const AppIcon: FC<AppIconTypes> = ({
           borderRadius: bR ?? 100,
           borderWidth: bW ?? 1,
           borderColor: bC ?? color,
+          backgroundColor: roundBackground ?? COLORS.WHITE,
         },
       ]}>
       {type == 'AntDesign' ? (
@@ -53,7 +59,7 @@ const AppIcon: FC<AppIconTypes> = ({
           name={name}
           size={size}
           onPress={onPress}
-          color={color}
+          color={color ?? TEXT_THEME}
           style={[style ? style : {marginLeft: mL ?? 0, marginRight: mR ?? 0}]}
         />
       ) : type == 'MaterialIcons' ? (
@@ -61,7 +67,7 @@ const AppIcon: FC<AppIconTypes> = ({
           name={name}
           size={size}
           onPress={onPress}
-          color={color}
+          color={color ?? TEXT_THEME}
           style={[style ? style : {marginLeft: mL ?? 0, marginRight: mR ?? 0}]}
         />
       ) : type == 'MaterialCommunityIcons' ? (
@@ -69,7 +75,7 @@ const AppIcon: FC<AppIconTypes> = ({
           name={name}
           size={size}
           onPress={onPress}
-          color={color}
+          color={color ?? TEXT_THEME}
           style={[style ? style : {marginLeft: mL ?? 0, marginRight: mR ?? 0}]}
         />
       ) : (
@@ -77,7 +83,7 @@ const AppIcon: FC<AppIconTypes> = ({
           name={name}
           size={size}
           onPress={onPress}
-          color={color}
+          color={color ?? TEXT_THEME}
           style={[style ? style : {marginLeft: mL ?? 0, marginRight: mR ?? 0}]}
         />
       )}

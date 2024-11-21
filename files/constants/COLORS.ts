@@ -11,5 +11,7 @@ export const COLORS = {
   MODAL_BACKGROUND: '#00000099',
   PLACEHOLDER: '#a4a4a4',
   LIGHT_BLACK: '#b3b3b3',
-  LIGHT_BLUE: '#bcdffc'
+  LIGHT_BLUE: '#bcdffc',
+  DARK_THEME_BLACK: '#181a21',
+  DARK_THEME_BLACK2: '#20222a',
 };

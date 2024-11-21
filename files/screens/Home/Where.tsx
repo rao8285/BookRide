@@ -27,7 +27,7 @@ type WhereProps = {
 
 const Where = ({openWhere, setOpenWhere}: WhereProps) => {
   const navigation: any = useNavigation();
-  const {APP_THEME} = useAppTheme();
+  const {APP_THEME,BACKGROUND_THEME,TEXT_THEME} = useAppTheme();
   const [currentLocation, setCurrentLocation] = useState('Current Location');
   const [locations, setLocations] = useState([{id: 1, value: ''}]);
   const [placesData, setPlacesData] = useState([]);
@@ -119,7 +119,7 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
             name="close"
             size={25}
             type="AntDesign"
-            color={COLORS.BLACK}
+            color={TEXT_THEME}
             mR={20}
             onPress={closeModal}
           />
@@ -218,7 +218,7 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
             titleText="Recent"
             bR={5}
             bgColor={isRecent ? APP_THEME : COLORS.GREY}
-            textColor={isRecent ? COLORS.WHITE : COLORS.BLACK}
+            textColor={isRecent ? COLORS.WHITE : TEXT_THEME}
             w={'half'}
             mH={0}
           />
@@ -227,7 +227,7 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
             titleText="Suggested"
             bR={5}
             bgColor={!isRecent ? APP_THEME : COLORS.GREY}
-            textColor={!isRecent ? COLORS.WHITE : COLORS.BLACK}
+            textColor={!isRecent ? COLORS.WHITE : TEXT_THEME}
             mH={0}
             w={'half'}
           />
@@ -249,7 +249,7 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
                   name: 'location-pin',
                   type: 'MaterialIcons',
                   size: 25,
-                  color: COLORS.BLACK,
+                  color: TEXT_THEME,
                 }}
               />
             ))}
@@ -278,7 +278,7 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
                   name="location-pin"
                   type="MaterialIcons"
                   size={25}
-                  color={COLORS.BLACK}
+                  color={TEXT_THEME}
                 />
               </View>
               <View style={{width: '80%'}}>
