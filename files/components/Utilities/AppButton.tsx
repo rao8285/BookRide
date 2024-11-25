@@ -3,20 +3,20 @@ import {
   DimensionValue,
   FlexStyle,
   StyleSheet,
-  Text,
+  
   TouchableOpacity,
-  TouchableWithoutFeedbackProps,
+  TouchableOpacityProps,
   View,
   ViewStyle,
 } from 'react-native';
 import React, {ReactNode} from 'react';
-import {COLORS, DIMENSIONS} from '../../constants';
+import {COLORS, } from '../../constants';
 import AppText, {AppTextProps} from './AppText';
 import useAppTheme from '../Hooks/useAppTheme';
 import AppIcon, {AppIconTypes} from './AppIcon';
 import PredefinedStyles from './styles/PredefinedStyles';
 
-export type ButtonProps = TouchableWithoutFeedbackProps & {
+export type ButtonProps = {
   id?: number;
   bgColor?: ColorValue;
   bColor?: ColorValue;
@@ -36,6 +36,7 @@ export type ButtonProps = TouchableWithoutFeedbackProps & {
   justifyContent?: FlexStyle['justifyContent'];
   padH?: number;
   style?: ViewStyle;
+  buttonProps?: TouchableOpacityProps
 };
 
 const AppButton = ({
@@ -57,6 +58,7 @@ const AppButton = ({
   iconW,
   justifyContent,
   style,
+  buttonProps
 }: ButtonProps) => {
   const {APP_THEME, TEXT_THEME} = useAppTheme();
   return (
@@ -86,7 +88,8 @@ const AppButton = ({
         PredefinedStyles.rowStyle,
         styles.container,
         style,
-      ]}>
+      ]}
+      {...buttonProps}>
       {(IconLeft || IconLComp) && (
         <View style={{width: iconW ?? '10%'}}>
           {IconLeft ? <AppIcon {...(IconLeft as AppIconTypes)} /> : IconLComp}

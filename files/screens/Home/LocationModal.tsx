@@ -8,12 +8,12 @@ import AppButton from '../../components/Utilities/AppButton';
 import {useLocation} from '../../components/Hooks/useLocation';
 import {openSettings} from 'react-native-permissions';
 import getCurrentRoute from '../../components/Utilities/Functions/getCurrentRoute';
-import {dispatch, reduxSelector} from '../../constants/DIMENSIONS';
+import {dispatch,} from '../../constants/DIMENSIONS';
 import ACTIONS from '../../redux/actions';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 
 const LocationModal = () => {
-  const {APP_THEME} = useAppTheme();
+  const {APP_THEME,BACKGROUND_THEME} = useAppTheme();
   const [open, setOpen] = useState(true);
   const {askLocationPermission, checkLocationPermission} = useLocation();
   const appState = useRef(AppState.currentState);
@@ -63,7 +63,7 @@ const LocationModal = () => {
             PredefinedStyles.NormalCenter,
             {
               borderRadius: 10,
-              backgroundColor: COLORS.WHITE,
+              backgroundColor: BACKGROUND_THEME,
               width: DIMENSIONS.SCREEN_WIDTH * 0.8,
               padding: 15,
             },

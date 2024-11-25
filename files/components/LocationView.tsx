@@ -31,7 +31,7 @@ const LocationView = ({
           backgroundColor: BACKGROUND_THEME,
         },
       ]}>
-      <View style={{...PredefinedStyles.rowStyle}}>
+      <View style={PredefinedStyles.rowStyle}>
         <AppIcon
           name="location-pin"
           type="MaterialIcons"
@@ -50,7 +50,7 @@ const LocationView = ({
           value="---"
           type="normal"
           customStyle={{transform: [{rotate: '90deg'}]}}
-          marginVertical={10}
+          marginVertical={5}
           marginHorizontal={2}
           color={COLORS.LIGHT_GREY}
         />

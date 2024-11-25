@@ -10,12 +10,12 @@ import AppImage from '../../components/Utilities/AppImage';
 import IMAGES from '../../components/IMAGES';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import {AccountOptions, Options} from './AccountOptions';
-import {reduxSelector} from '../../constants/DIMENSIONS';
+import { useSelector } from 'react-redux';
 
 const Account = ({navigation}: any) => {
   const {APP_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
 
-  const {walletAmount} = reduxSelector(['walletAmount']);
+  const walletAmount = useSelector((state: any) => state.walletAmount);
 
   const navigateTO = (name: string) => {
     navigation.navigate(name, {screen: 'Account'});

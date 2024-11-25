@@ -56,7 +56,9 @@ const TopUp = ({navigation, route}: any) => {
           <AppInput
             errors={undefined}
             value={input + ''}
-            onChangeText={(t: string) => setInput(parseInt(t))}
+            onChangeText={(t: string) =>
+              setInput(parseInt(t.length == 0 ? '0' : t))
+            }
             w={'half'}
             bgColor={BACKGROUND_THEME}
             style={{fontSize: 50}}

@@ -8,6 +8,7 @@ import TopUp from '../screens/TopUp/TopUp';
 import Payment from '../screens/Payment/Payment';
 import PaymentMethod from '../screens/Payment/PaymentMethod';
 import Appearance from '../screens/Appearance/Appearance';
+import SavedAddress from '../screens/SavedAddress/SavedAddress';
 
 const Router = () => {
   const Stack = createStackNavigator();
@@ -24,6 +25,7 @@ const Router = () => {
       <Stack.Screen name="Payment" component={Payment} />
       <Stack.Screen name="PaymentMethod" component={PaymentMethod} />
       <Stack.Screen name="Appearance" component={Appearance} />
+      <Stack.Screen name="SavedAddress" component={SavedAddress} />
     </Stack.Navigator>
   );
 };

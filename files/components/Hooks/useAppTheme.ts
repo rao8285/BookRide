@@ -1,11 +1,9 @@
 import {COLORS} from '../../constants';
 import {Appearance, StatusBarStyle} from 'react-native';
-import {reduxSelector} from '../../constants/DIMENSIONS';
 import {THEME_TYPES} from './useDefaultTheme';
 import { useSelector } from 'react-redux';
 
 const useAppTheme = () => {
-  // const appTheme = reduxSelector('appTheme');
   const appTheme = useSelector((state: any) =>state.appTheme)
   const curentSystem = Appearance.getColorScheme();
 

@@ -10,7 +10,7 @@ import React, {ReactNode} from 'react';
 import PredefinedStyles from './Utilities/styles/PredefinedStyles';
 import {COLORS, DIMENSIONS} from '../constants';
 import AppIcon from './Utilities/AppIcon';
-import AppText from './Utilities/AppText';
+import AppText, { AppTextProps } from './Utilities/AppText';
 import useAppTheme from './Hooks/useAppTheme';
 
 type ModalContainerProps = {
@@ -24,6 +24,7 @@ type ModalContainerProps = {
   heading?: string;
   children: ReactNode;
   position?: 'top' | 'center' | 'bottom';
+  headerTextDetails?: Partial<AppTextProps>
 };
 
 const ModalContainer = ({
@@ -37,6 +38,7 @@ const ModalContainer = ({
   heading = '',
   position = 'center',
   children,
+  headerTextDetails,
 }: ModalContainerProps) => {
   const {BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
     useAppTheme();
@@ -67,7 +69,7 @@ const ModalContainer = ({
             {
               width: DIMENSIONS.SCREEN_WIDTH * 0.8,
               height: DIMENSIONS.SCREEN_WIDTH * 0.8,
-              backgroundColor: SECONDARY_BACKGROUND_THEME,
+              backgroundColor: BACKGROUND_THEME,
             },
             mainViewStyle,
           ]}>
@@ -78,7 +80,7 @@ const ModalContainer = ({
               headerContainerStyle
             ]}>
             <View style={{width: 20}} />
-            <AppText type="Heading" value={heading} />
+            <AppText type="Heading" value={heading} {...headerTextDetails} />
             {closeButton ? (
               <AppIcon
                 name="close"

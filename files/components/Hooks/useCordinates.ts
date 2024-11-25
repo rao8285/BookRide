@@ -1,8 +1,9 @@
 import {useCallback, useEffect, useState} from 'react';
-import {DIMENSIONS, reduxSelector} from '../../constants/DIMENSIONS';
+import {DIMENSIONS} from '../../constants/DIMENSIONS';
 import Geolocation from '@react-native-community/geolocation';
 import {RequestAPI} from '../../api/RequestAPI';
 import API from '../../api/API';
+import {useSelector} from 'react-redux';
 
 const ASPECT_RATIO = DIMENSIONS.SCREEN_WIDTH / DIMENSIONS.SCREEN_HEIGHT;
 let LATITUDE_DELTA = 2.5 / 111;
@@ -26,32 +27,83 @@ interface Props {
   destAddress?: string;
 }
 const useCordinates = ({destAddress}: Props) => {
-  const hasLocation = reduxSelector('hasLocation');
+  const hasLocation = useSelector((state: any) => state.hasLocation);
   const [currentCoordinates, setCurrentCoordinates] =
     useState<Coords>(DEFAULT_COORDS);
   const [destCoordinates, setDestCoordinates] =
     useState<Coords>(DEFAULT_COORDS);
   const [region, setRegion] = useState<Coords>(DEFAULT_COORDS);
 
-  useEffect(() => {
-    if (currentCoordinates && destCoordinates) {
-      const res = getBoundingRegion(currentCoordinates, destCoordinates);
-      setRegion(res);
-      setCurrentCoordinates({
-        latitude: currentCoordinates.latitude,
-        longitude: currentCoordinates.longitude,
-        latitudeDelta: region.latitudeDelta,
-        longitudeDelta: region.longitudeDelta,
-      });
-    }
-  }, [destCoordinates]);
+  console.log('DESTINATION', destAddress, destCoordinates);
 
   useEffect(() => {
-    if (hasLocation && currentCoordinates.latitude == DEFAULT_COORDS.latitude)
+    if (hasLocation && currentCoordinates) {
       getCoordinates();
+    }
     if (destAddress) getAddressCoordinates();
-  }, [hasLocation, destAddress, currentCoordinates]);
+  }, [hasLocation, destAddress]);
 
+  const getAddressCoordinates = () => {
+    //   setDestCoordinates(destCoordinates);
+    const {lat, lng} = {lat: 28.505984939311542, lng: 77.09613019103396};
+    const cord = {
+      ...region,
+      latitude: lat,
+      longitude: lng,
+    };
+    const res = getBoundingRegion(currentCoordinates, cord);
+    setRegion(res);
+    setDestCoordinates({
+      latitude: lat,
+      longitude: lng,
+      latitudeDelta: res.latitudeDelta,
+      longitudeDelta: res.longitudeDelta,
+    });
+    setCurrentCoordinates({
+      latitude: currentCoordinates.latitude,
+      longitude: currentCoordinates.longitude,
+      latitudeDelta: res.latitudeDelta,
+      longitudeDelta: res.longitudeDelta,
+    });
+    // RequestAPI.makeRequest(
+    //   'GET',
+    //   API.GEO_CODE,
+    //   {
+    //     place_id: destAddress,
+    //   },
+    //   ({data, errors, status, message}) => {
+    //     if (status) {
+    //       console.log(data?.results[0]?.geometry?.location, 'ADDER COOR');
+    //       const {lat, lng} = {lat: 19.0759837, lng: 72.8776559};
+    //       // data?.results[0]?.geometry?.location;
+
+    //       const res = getBoundingRegion(currentCoordinates, {
+    //         latitude: lat,
+    //         longitude: lng,
+    //         latitudeDelta: LATITUDE_DELTA,
+    //         longitudeDelta: LONGITUDE_DELTA,
+    //       });
+    //       setRegion(res);
+    //       setCurrentCoordinates({
+    //         latitude: currentCoordinates.latitude,
+    //         longitude: currentCoordinates.longitude,
+    //         latitudeDelta: res.latitudeDelta,
+    //         longitudeDelta: res.longitudeDelta,
+    //       });
+    //       setDestCoordinates({
+    //         latitude: lat,
+    //         longitude: lng,
+    //         latitudeDelta: res.latitudeDelta,
+    //         longitudeDelta: res.longitudeDelta,
+    //       });
+    //     } else {
+    //       //   setDestCoordinates(destCoordinates);
+    //       const {lat, lng} = {lat: 19.0759837, lng: 72.8776559};
+    //       console.log(lat, lng);
+    //     }
+    //   },
+    // );
+  };
   const getBoundingRegion = useCallback((current: Coords, dest: Coords) => {
     const latMin = Math.min(current.latitude, dest.latitude);
     const latMax = Math.max(current.latitude, dest.latitude);
@@ -73,41 +125,18 @@ const useCordinates = ({destAddress}: Props) => {
       longitudeDelta,
     };
   }, []);
-
-  const getAddressCoordinates = () => {
-    RequestAPI.makeRequest(
-      'GET',
-      API.GEO_CODE,
-      {
-        place_id: destAddress,
-      },
-      ({data, errors, status, message}) => {
-        if (status) {
-          // console.log(data?.results[0]?.geometry?.location,"ADDER COOR");
-          const {lat, lng} = data?.results[0]?.geometry?.location;
-          setDestCoordinates({
-            latitude: lat,
-            longitude: lng,
-            latitudeDelta: LATITUDE_DELTA,
-            longitudeDelta: LONGITUDE_DELTA,
-          });
-        } else {
-          setDestCoordinates(destCoordinates);
-        }
-      },
-    );
-  };
-
   const getCoordinates = () =>
     Geolocation.getCurrentPosition(
       position => {
         const {latitude, longitude} = position.coords;
-        setCurrentCoordinates({
+        const coords = {
           latitude,
           longitude,
           latitudeDelta: LATITUDE_DELTA,
           longitudeDelta: LONGITUDE_DELTA,
-        });
+        };
+        setCurrentCoordinates(coords);
+        setRegion(coords);
       },
       error => console.log(error),
       {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000},

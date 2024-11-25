@@ -42,7 +42,7 @@ const AppIcon: FC<AppIconTypes> = ({
   roundIcon = false,
   roundBackground,
 }) => {
-  const {TEXT_THEME} = useAppTheme();
+  const {TEXT_THEME,BACKGROUND_THEME} = useAppTheme();
   return (
     <View
       style={[
@@ -51,7 +51,7 @@ const AppIcon: FC<AppIconTypes> = ({
           borderRadius: bR ?? 100,
           borderWidth: bW ?? 1,
           borderColor: bC ?? color,
-          backgroundColor: roundBackground ?? COLORS.WHITE,
+          backgroundColor: roundBackground ?? BACKGROUND_THEME,
         },
       ]}>
       {type == 'AntDesign' ? (

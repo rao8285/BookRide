@@ -9,6 +9,9 @@ const setIsAuthorized = (data: boolean) => {
 const setAppTheme = (data: string) => {
   return {type: types.THEME, payload: data};
 };
+const setIsSystemTheme = (data: boolean) => {
+  return {type: types.SYSTEM_THEME, payload: data};
+};
 const setHasLocation = (data: boolean) => {
   return {type: types.HAS_LOCATION, payload: data};
 };
@@ -18,14 +21,19 @@ const setWalletAmount = (data: number) => {
 const setLanguage = (data: string) => {
   return {type: types.LANGUAGE, payload: data};
 };
+const setSavedLocation = (data: Array<any>) => {
+  return {type: types.SAVED_LOCATION, payload: data};
+};
 
 const ACTIONS = {
   setAppTheme,
+  setIsSystemTheme,
   setHasLocation,
   setIsAuthorized,
   setUserLoginDATA,
   setWalletAmount,
   setLanguage,
+  setSavedLocation
 };
 
 export default ACTIONS;

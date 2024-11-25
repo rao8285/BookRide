@@ -17,8 +17,9 @@ import IMAGES from '../../components/IMAGES';
 import AppImage from '../../components/Utilities/AppImage';
 import AppButton from '../../components/Utilities/AppButton';
 import ModalContainer from '../../components/ModalContainer';
-import {dispatch, reduxSelector} from '../../constants/DIMENSIONS';
+import {dispatch} from '../../constants/DIMENSIONS';
 import ACTIONS from '../../redux/actions';
+import {useSelector} from 'react-redux';
 
 type TypesType = {
   id: number;
@@ -52,7 +53,7 @@ const Types: Array<TypesType> = [
 const Payment = ({navigation, route}: any) => {
   const {amount, screen} = route?.params;
   const {APP_THEME, SECONDARY_BACKGROUND_THEME, TEXT_THEME} = useAppTheme();
-  const {walletAmount} = reduxSelector(['walletAmount']);
+  const walletAmount = useSelector((state: any) => state.walletAmount);
   const [selected, setSelected] = useState(-1);
   const [open, setOpen] = useState(false);
 
@@ -111,7 +112,9 @@ const Payment = ({navigation, route}: any) => {
       })}
 
       <AppButton
-        disabled={selected == -1}
+        buttonProps={{
+          disabled: selected == -1,
+        }}
         onPress={() => setOpen(true)}
         titleText={
           'Confirm ' +

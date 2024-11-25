@@ -4,6 +4,7 @@ export default {
     Sedan: require('../assets/Sedan.png'),
     SUV: require('../assets/SUV.png'),
     Scooty: require('../assets/Scooty.png'),
+    Auto: require('../assets/Auto.png'),
     ScootyAdv: require('../assets/ScootyAdv.png'),
     Apple_Pay: require('../assets/Apple_Pay.png'),
     CREDIT_CARD: require('../assets/CREDIT_CARD.jpeg'),

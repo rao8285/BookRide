@@ -6,7 +6,7 @@ import AppIcon from '../../components/Utilities/AppIcon';
 import {COLORS} from '../../constants';
 import AppText from '../../components/Utilities/AppText';
 import useAppTheme from '../../components/Hooks/useAppTheme';
-import {DIMENSIONS, dispatch, reduxSelector} from '../../constants/DIMENSIONS';
+import {DIMENSIONS, dispatch} from '../../constants/DIMENSIONS';
 import ModalContainer from '../../components/ModalContainer';
 import {LANGUAGE_TYPE} from '../../language/LANGUAGE_TYPE';
 import ACTIONS from '../../redux/actions';
@@ -14,6 +14,7 @@ import useDefaultTheme, {
   THEME_TYPES,
 } from '../../components/Hooks/useDefaultTheme';
 import AppButton from '../../components/Utilities/AppButton';
+import {useSelector} from 'react-redux';
 
 const mainData = ['Theme', 'Language'];
 
@@ -56,20 +57,30 @@ const languageData = [
 const Appearance = ({navigation}: any) => {
   const {SECONDARY_BACKGROUND_THEME, APP_THEME, TEXT_THEME, BACKGROUND_THEME} =
     useAppTheme();
-  const {appTheme, language} = reduxSelector(['appTheme', 'language']);
+  const appTheme = useSelector((state: any) => state.appTheme);
+  const language = useSelector((state: any) => state.language);
+  const isSystemTheme = useSelector((state: any) => state.isSystemTheme);
   const [openModal, setOpenModal] = useState(0);
-  const [themeSelected, setThemeSelectecd] = useState(appTheme);
+  const [themeSelected, setThemeSelectecd] = useState(
+    isSystemTheme ? THEME_TYPES.SYSTEM : appTheme,
+  );
   const [languageSelected, setLanguageSelected] = useState(language);
   const [selected, setSelected] = useState('');
   const [defaultSelected, setDefaultSelectecd] = useState(false);
 
-   useDefaultTheme({systemDefault: defaultSelected});
+  useDefaultTheme();
 
   useEffect(() => {
-    setSelected(openModal == 1 ? appTheme : language);
+    setSelected(
+      openModal == 1
+        ? isSystemTheme
+          ? THEME_TYPES.SYSTEM
+          : appTheme
+        : language,
+    );
   }, [openModal]);
 
-  const {setAppTheme, setLanguage} = ACTIONS;
+  const {setAppTheme, setLanguage, setIsSystemTheme} = ACTIONS;
 
   const closeModal = () => setOpenModal(0);
   // Get theme name by value
@@ -86,8 +97,11 @@ const Appearance = ({navigation}: any) => {
 
   const changeFunction = () => {
     if (openModal == 1) {
-      if (selected == THEME_TYPES.SYSTEM) setDefaultSelectecd(true);
-      else dispatch(setAppTheme(selected));
+      if (selected == THEME_TYPES.SYSTEM) dispatch(setIsSystemTheme(true));
+      else {
+        dispatch(setAppTheme(selected));
+        dispatch(setIsSystemTheme(false));
+      }
       setThemeSelectecd(selected);
     } else {
       dispatch(setLanguage(selected));

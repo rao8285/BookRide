@@ -5,10 +5,12 @@ import types from './constants';
 export const initialState = {
   userLoginData: [],
   isAuthorized: false,
-  appTheme: THEME_TYPES.SYSTEM,
+  appTheme: THEME_TYPES.DARK,
+  isSystemTheme: false,
   hasLocation: false,
   walletAmount: 0,
-  language: LANGUAGE_TYPE.EN
+  language: LANGUAGE_TYPE.EN,
+  savedLocation: []
 };
 
 const rootReducer = (
@@ -22,12 +24,16 @@ const rootReducer = (
       return {...state, isAuthorized: action.payload};
     case types.THEME:
       return {...state, appTheme: action.payload};
+    case types.SYSTEM_THEME:
+      return {...state, isSystemTheme: action.payload};
     case types.HAS_LOCATION:
       return {...state, hasLocation: action.payload};
     case types.WALLET_AMOUNT:
       return {...state, walletAmount: action.payload};
     case types.LANGUAGE:
       return {...state, language: action.payload};
+    case types.SAVED_LOCATION:
+      return {...state, savedLocation: action.payload};
     default:
       return state;
   }

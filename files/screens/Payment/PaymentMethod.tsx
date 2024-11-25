@@ -16,9 +16,7 @@ import useAppTheme from '../../components/Hooks/useAppTheme';
 import IMAGES from '../../components/IMAGES';
 import AppImage from '../../components/Utilities/AppImage';
 import AppButton from '../../components/Utilities/AppButton';
-import ModalContainer from '../../components/ModalContainer';
-import {dispatch, reduxSelector} from '../../constants/DIMENSIONS';
-import ACTIONS from '../../redux/actions';
+import {useSelector} from 'react-redux';
 
 type TypesType = {
   id: number;
@@ -52,7 +50,7 @@ const Types: Array<TypesType> = [
 const PaymentMethod = ({navigation, route}: any) => {
   const {screen} = route?.params;
   const {APP_THEME, SECONDARY_BACKGROUND_THEME, TEXT_THEME} = useAppTheme();
-  const {walletAmount} = reduxSelector(['walletAmount']);
+  const walletAmount = useSelector((state: any) => state.walletAmount);
   const [selected, setSelected] = useState(-1);
 
   return (
@@ -65,7 +63,10 @@ const PaymentMethod = ({navigation, route}: any) => {
       <View
         style={[
           PredefinedStyles.rowStyle,
-          {width: '80%', justifyContent: 'space-between', marginVertical: 10},
+          {
+            justifyContent: 'space-between',
+            marginVertical: 10,
+          },
         ]}>
         <AppIcon
           name="left"
@@ -78,8 +79,16 @@ const PaymentMethod = ({navigation, route}: any) => {
         />
         <AppText
           type="Heading"
-          value={screen == 'TopUp' ? 'Choose Top Up Method' : 'Method Method'}
+          value={
+            screen == 'BookRide' ? 'Choose Payment Method' : 'Payment Methods'
+          }
           textAlign="center"
+        />
+        <AppIcon
+          name={'plus'}
+          size={20}
+          type={'AntDesign'}
+          color={TEXT_THEME}
         />
       </View>
       {Types.map((item: TypesType, index: number) => {
@@ -110,15 +119,15 @@ const PaymentMethod = ({navigation, route}: any) => {
       })}
 
       <AppButton
-        onPress={() => {}}
+        onPress={() => (screen == 'BookRide' ? navigation.goBack() : {})}
         IconLeft={{
           name: 'plus',
           size: 15,
           type: 'AntDesign',
-          color: COLORS.WHITE,
+          color: screen == 'BookRide' ? APP_THEME : COLORS.WHITE,
         }}
         textColor={COLORS.WHITE}
-        titleText="Add New Payment"
+        titleText={screen == 'BookRide' ? 'OK' : 'Add New Payment'}
         style={{bottom: 10, position: 'absolute'}}
       />
     </Wrapper>
