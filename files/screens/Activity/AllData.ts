@@ -49,15 +49,15 @@ const RideTypes: Array<Type> = [
     time: 2,
     Passengers: 3,
     price: 200,
-    image: IMAGES.Scooty,
+    image: IMAGES.Auto,
   },
   {
     id: 5,
-    name: 'Bike',
+    name: 'Scooty',
     time: 1,
     Passengers: 1,
     price: 100,
-    image: IMAGES.ScootyAdv,
+    image: IMAGES.Scooty,
   },
 ];
 
@@ -71,9 +71,8 @@ export type ScheduleType = {
   paymentType: 'UPI' | 'GoRideWallet' | 'Card';
   iconDetails: AppIconTypes;
   type: 'TopUp' | 'Scheduled' | 'Completed' | 'Cancelled';
-  transactionID: number,
-  bookingID: number,
-
+  transactionID: number;
+  bookingID: number;
 };
 
 const Scheduled: Array<ScheduleType> = [
@@ -92,7 +91,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'TopUp',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 2,
@@ -109,7 +108,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Completed',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 3,
@@ -126,7 +125,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Completed',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 4,
@@ -143,7 +142,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Completed',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 5,
@@ -160,7 +159,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Completed',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 6,
@@ -177,7 +176,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Scheduled',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 7,
@@ -194,7 +193,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Completed',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 8,
@@ -211,7 +210,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Scheduled',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 9,
@@ -228,7 +227,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Completed',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 10,
@@ -245,7 +244,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Cancelled',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 11,
@@ -262,7 +261,7 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Scheduled',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
   {
     id: 12,
@@ -279,9 +278,10 @@ const Scheduled: Array<ScheduleType> = [
     },
     type: 'Cancelled',
     transactionID: 123456,
-    bookingID: 123
+    bookingID: 123,
   },
 ];
 
+const Riders = ['HatchBack', 'Sedan', 'SUV', 'Auto', 'Scooty'];
 
-export default {DATA, Scheduled, RideTypes};
+export default {DATA, Scheduled, RideTypes, Riders};

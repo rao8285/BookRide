@@ -8,15 +8,13 @@ import {COLORS, DIMENSIONS} from '../../constants';
 import AppButton from '../../components/Utilities/AppButton';
 import Where from './Where';
 import GroupButtonManager from './GroupButtonManager';
-import useCordinates from '../../components/Hooks/useCordinates';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 
 const Home = () => {
   const [open, setOpen] = useState(false);
-  const {BACKGROUND_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme()
-
-  const {currentCoordinates, destCoordinates, region} = useCordinates({});
+  const [currentAddress, setCurrentAddress] = useState('');
+  const {BACKGROUND_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
 
   return (
     <>
@@ -31,13 +29,14 @@ const Home = () => {
             width: DIMENSIONS.SCREEN_WIDTH,
             // backgroundColor: 'lightblue',
           }}>
-          <Map
-            dest={destCoordinates}
-            current={currentCoordinates}
-            region={region}
-          />
+          <Map setCurrentAddress={setCurrentAddress} />
         </View>
-        <View style={[styles.bottom, PredefinedStyles.ShadowStyle,{backgroundColor: BACKGROUND_THEME,}]}>
+        <View
+          style={[
+            styles.bottom,
+            PredefinedStyles.ShadowStyle,
+            {backgroundColor: BACKGROUND_THEME},
+          ]}>
           <AppText type="Heading" value={'Where to ?'} />
 
           <AppButton
@@ -60,7 +59,11 @@ const Home = () => {
         </View>
       </Wrapper>
       <LocationModal />
-      <Where openWhere={open} setOpenWhere={setOpen} />
+      <Where
+        openWhere={open}
+        setOpenWhere={setOpen}
+        currentAddress={currentAddress ?? 'Current Location'}
+      />
     </>
   );
 };

@@ -1,4 +1,10 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import AppText from '../../components/Utilities/AppText';
 import RowView from '../../components/RowView';
@@ -9,9 +15,12 @@ import {VoucherSVG} from '../../assets/SVGs/VoucherSVG';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 import Wrapper from '../../components/Wrapper';
 import useAppTheme from '../../components/Hooks/useAppTheme';
-import useCordinates, { DEFAULT_COORDS } from '../../components/Hooks/useCordinates';
+import useCordinates, {
+  DEFAULT_COORDS,
+} from '../../components/Hooks/useCordinates1';
 import Map from '../Home/Map';
-import AllData, { Type } from '../Activity/AllData';
+import AllData, {Type} from '../Activity/AllData';
+import AppImage from '../../components/Utilities/AppImage';
 
 const {RideTypes} = AllData;
 const BookRide = ({navigation, route}: any) => {
@@ -19,14 +28,12 @@ const BookRide = ({navigation, route}: any) => {
   const [pickup, setPickup] = useState(false);
   const [rideSelected, setRideSelected] = useState(0);
   const [openRide, setOpenRide] = useState(false);
+  const [searchStart, setSearchStart] = useState(false);
   const [destAddress, setDestAdress] = useState<any>();
 
-  const {APP_THEME, BACKGROUND_THEME, TEXT_THEME} = useAppTheme();
+  const {APP_THEME, BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
+    useAppTheme();
 
-  const {currentCoordinates, destCoordinates, region} = useCordinates({
-    destAddress: destAddress?.place_id,
-  });
-console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
   const destName = destAddress?.structured_formatting?.main_text;
 
   useEffect(() => {
@@ -34,19 +41,19 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
   }, [destName, openRide]);
   useEffect(() => {
     setDestAdress(destDetails);
-  }, []);
+  }, [destDetails]);
 
   const handleBack = () => {
     if (openRide) {
       setOpenRide(false);
-    }else{
-      navigation?.goBack()
+    } else {
+      navigation?.goBack();
     }
   };
 
   const Pickup = () => {
     return (
-      <View style={[styles.bottom]}>
+      <View style={[styles.bottom, {backgroundColor: BACKGROUND_THEME}]}>
         <AppText type="Heading" value={'Set Pickup Location'} />
         <View style={styles.border} />
         <RowView
@@ -72,7 +79,6 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
               name="pencil"
               size={20}
               type="MaterialCommunityIcons"
-              color="black"
               onPress={() => {
                 setPickup(false);
               }}
@@ -96,7 +102,11 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
       <View
         style={[
           styles.bottom,
-          {height: DIMENSIONS.SCREEN_HEIGHT * 0.7, paddingBottom: 50},
+          {
+            height: DIMENSIONS.SCREEN_HEIGHT * 0.6,
+            paddingBottom: 50,
+            backgroundColor: BACKGROUND_THEME,
+          },
         ]}>
         <View style={{height: '63%'}}>
           <ScrollView showsVerticalScrollIndicator={false}>
@@ -105,19 +115,16 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
               return (
                 <RowView
                   key={index}
-                  bgColor={isSelect ? COLORS.LIGHT_GREEN : COLORS.WHITE}
+                  bgColor={isSelect ? '#172726' : SECONDARY_BACKGROUND_THEME}
                   bColor={isSelect ? APP_THEME : COLORS.LIGHT_GREY}
                   mainText={item.name}
                   onPress={() => setRideSelected(item.id)}
                   textContainerW={'65%'}
-                  LeftComponent={
-                    <View>
-                      <VoucherSVG />
-                    </View>
-                  }
+                  LeftComponent={<AppImage source={item.image} />}
                   RightComponent={
                     <AppText type="SubHeading" value={'Rs. ' + item.price} />
                   }
+                  bW={isSelect ? 1 : 0.2}
                   bottomTextC={
                     <View
                       style={{
@@ -131,7 +138,6 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
                           name="clockcircleo"
                           size={10}
                           type="AntDesign"
-                          color={COLORS.LIGHT_GREY}
                           mR={5}
                         />
                         <AppText type="normal" value={item.time + ' mins'} />
@@ -141,7 +147,6 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
                           name="person"
                           size={12}
                           type="MaterialIcons"
-                          color={COLORS.LIGHT_GREY}
                           mR={5}
                         />
                         <AppText
@@ -152,7 +157,7 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
                     </View>
                   }
                   containerStyle={{
-                    borderWidth: 0.5,
+                    borderWidth: isSelect ? 1 : 0.2,
                     marginVertical: 5,
                     padding: 8,
                     borderRadius: 5,
@@ -186,10 +191,14 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
               size={15}
               type="AntDesign"
               color={TEXT_THEME}
+              mL={10}
             />
           </View>
         </View>
-        <View
+        <TouchableOpacity
+          onPress={() =>
+            navigation?.navigate('PaymentMethod', {screen: 'BookRide'})
+          }
           style={[
             PredefinedStyles.rowStyle,
             {marginVertical: 10, justifyContent: 'space-between'},
@@ -200,8 +209,9 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
             size={15}
             type="AntDesign"
             color={TEXT_THEME}
+            mL={10}
           />
-        </View>
+        </TouchableOpacity>
         <View style={styles.border} />
         <View style={PredefinedStyles.rowStyle}>
           <AppIcon
@@ -213,9 +223,10 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
             roundIcon
           />
           <AppButton
-            onPress={() => {}}
-            titleText={'Book GoRide ' + RideTypes[rideSelected]?.name}
+            onPress={() => setSearchStart(true)}
+            titleText={'Book GoRide ' + RideTypes[rideSelected - 1]?.name}
             w={'contain'}
+            padV={15}
           />
         </View>
       </View>
@@ -225,24 +236,22 @@ console.log(region,DEFAULT_COORDS,currentCoordinates,destCoordinates,"BOOKRDIE")
     <>
       <Wrapper
         translucent={true}
-        statusBackground={'transparent'}
-        barStyle="dark-content"
-        wrapperStyle={{backgroundColor: COLORS.GREY}}>
+        wrapperStyle={{backgroundColor: BACKGROUND_THEME}}>
         <View
           style={{
-            height: DIMENSIONS.SCREEN_HEIGHT * (pickup ? 0.65 : 0.3),
+            height: DIMENSIONS.SCREEN_HEIGHT * (pickup ? 0.65 : 0.4),
             width: DIMENSIONS.SCREEN_WIDTH,
           }}>
           <Map
-            dest={destCoordinates}
-            current={currentCoordinates}
-            region={region}
+            destinationID={destAddress?.place_id}
             showBack={pickup || openRide}
             rideDetails={{
               current: 'Current Location',
               destination: destName,
             }}
             handleBack={handleBack}
+            showLocationView={openRide}
+            driverImage={searchStart ? RideTypes[rideSelected].image : -1}
           />
         </View>
 
@@ -262,14 +271,13 @@ export default BookRide;
 const styles = StyleSheet.create({
   border: {
     borderRadius: 10,
-    borderWidth: 0.3,
+    borderWidth: 0.25,
     borderColor: COLORS.LIGHT_GREY,
     marginVertical: 10,
   },
   bottom: {
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    backgroundColor: COLORS.WHITE,
     height: DIMENSIONS.SCREEN_HEIGHT * 0.35,
     padding: 10,
   },

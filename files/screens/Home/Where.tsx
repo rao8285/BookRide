@@ -23,12 +23,19 @@ import {useNavigation} from '@react-navigation/native';
 type WhereProps = {
   openWhere: boolean;
   setOpenWhere: Function;
+  currentAddress: string
 };
 
-const Where = ({openWhere, setOpenWhere}: WhereProps) => {
+const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
   const navigation: any = useNavigation();
-  const {APP_THEME,BACKGROUND_THEME,TEXT_THEME} = useAppTheme();
-  const [currentLocation, setCurrentLocation] = useState('Current Location');
+  const {
+    APP_THEME,
+    BACKGROUND_THEME,
+    TEXT_THEME,
+    SECONDARY_BACKGROUND_THEME,
+    STATUSBAR_THEME,
+  } = useAppTheme();
+  const [currentLocation, setCurrentLocation] = useState('');
   const [locations, setLocations] = useState([{id: 1, value: ''}]);
   const [placesData, setPlacesData] = useState([]);
 
@@ -37,6 +44,7 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
   useEffect(() => {
     setPlacesData([]);
     setLocations([{id: 1, value: ''}]);
+    setCurrentLocation(currentAddress)
   }, []);
 
   const handleInputChange = (id: number, text: string) => {
@@ -45,7 +53,7 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
       prevLocations.map(loc => (loc.id === id ? {...loc, value: text} : loc)),
     );
   };
-
+  
   const placesAPI = (text: string) => {
     RequestAPI.makeRequest(
       'GET',
@@ -69,48 +77,40 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
     const newId = locations.length + 1;
     setLocations([...locations, {id: newId, value: ''}]);
   };
-  const nearbyLocations = [
-    {
-      name: 'Cyber Hub',
-      address: 'DLF Cyber City, Phase 2, Gurugram',
-      distance: '5.2',
+  const tempParams = {
+    description: 'Mumbai, Maharashtra, India',
+    matched_substrings: [{length: 6, offset: 0}],
+    place_id: 'ChIJwe1EZjDG5zsRaYxkjY_tpF0',
+    reference: 'ChIJwe1EZjDG5zsRaYxkjY_tpF0',
+    structured_formatting: {
+      main_text: 'Mumbai',
+      main_text_matched_substrings: [{length: 6, offset: 0}],
+      secondary_text: 'Maharashtra, India',
     },
-    {
-      name: 'Kingdom of Dreams',
-      address: 'Sector 29, Gurugram',
-      distance: '4.8',
-    },
-    {
-      name: 'Ambience Mall',
-      address: 'NH-8, Ambience Island, Gurugram',
-      distance: '6.5',
-    },
-    {
-      name: 'Aravalli Bio Diversity Park',
-      address: 'Mehrauli-Gurgaon Road, Gurugram',
-      distance: '7.1',
-    },
-    {
-      name: 'Leisure Valley Park',
-      address: 'Sector 29, Gurugram',
-      distance: '4.5',
-    },
-  ];
+    terms: [
+      {offset: 0, value: 'Mumbai'},
+
+      {offset: 8, value: 'Maharashtra'},
+
+      {offset: 21, value: 'India'},
+    ],
+    types: ['locality', 'political', 'geocode'],
+  };
   return (
     <Modal
       visible={openWhere}
       onRequestClose={closeModal}
       animationType="slide">
       <StatusBar
-        translucent={false}
-        barStyle={'dark-content'}
-        backgroundColor={COLORS.WHITE}
+        translucent={true}
+        barStyle={STATUSBAR_THEME}
+        backgroundColor={BACKGROUND_THEME}
       />
       <View
         style={[
           {
             flex: 1,
-            backgroundColor: COLORS.WHITE,
+            backgroundColor: BACKGROUND_THEME,
             padding: 10,
           },
         ]}>
@@ -142,7 +142,6 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
               mL: 15,
             }}
             w="80%"
-            bgColor={COLORS.GREY}
           />
           <View style={[styles.inputContainer, {padding: 0}]} />
 
@@ -168,7 +167,6 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
                   color: COLORS.RED,
                 }}
                 w="2/3"
-                bgColor={COLORS.GREY}
                 placeholderTextColor={COLORS.PLACEHOLDER}
               />
               <AppIcon
@@ -200,7 +198,6 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
                       color: COLORS.RED,
                     }}
                     w="2/3"
-                    bgColor={COLORS.GREY}
                     placeholderTextColor={COLORS.PLACEHOLDER}
                   />
                 );
@@ -233,18 +230,18 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
           />
         </View> */}
         <ScrollView showsVerticalScrollIndicator={false}>
-          {placesData?.length > 0 &&
-            placesData?.map((item: any, index) => (
-              //
-              // item?.description
+          {/* {placesData?.length > 0 &&
+            placesData?.map((item: any, index) => ( */}
+              {/* //
+              // item?.description */}
               <RowView
                 onPress={() => {
                   setOpenWhere(false);
-                  navigation?.navigate('BookRide', {destDetails: item});
+                  navigation?.navigate('BookRide', {destDetails: tempParams});
                 }}
-                key={index}
-                mainText={item?.structured_formatting?.main_text}
-                secondText={item?.description}
+                // key={index}
+                mainText={tempParams?.structured_formatting?.main_text}
+                secondText={tempParams?.description}
                 LeftIconDetails={{
                   name: 'location-pin',
                   type: 'MaterialIcons',
@@ -252,7 +249,7 @@ const Where = ({openWhere, setOpenWhere}: WhereProps) => {
                   color: TEXT_THEME,
                 }}
               />
-            ))}
+            {/* ))} */}
           {/* {nearbyLocations.map((item, index) => (
             <View
               key={index}
@@ -298,7 +295,7 @@ export default Where;
 const styles = StyleSheet.create({
   inputContainer: {
     borderRadius: 10,
-    borderWidth: 1,
+    borderWidth: 0.5,
     borderColor: COLORS.LIGHT_GREY,
     marginVertical: 10,
     padding: 10,

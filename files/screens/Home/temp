@@ -1,0 +1,155 @@
+// const Map = ({
+//   destinationID,
+//   rideDetails,
+//   showBack = false,
+//   showLocationView = false,
+//   handleBack,
+//   driverImage,
+// }: MapProps) => {
+//   const {BACKGROUND_THEME, TEXT_THEME} = useAppTheme();
+//   const {currentCoordinates, destCoordinates, region} = useCordinates({
+//     destAddress: destinationID,
+//   });
+
+//   const [coords, setCoords] = useState<Coords>(currentCoordinates);
+//   const [origin, setOrigin] = useState<any>('');
+//   const [destination, setDestination] = useState<any>('');
+//   const mapRef = useRef<MapView | null>(null);
+
+//   // console.log("REG",region,"CORDS ON MAP ORI",current,"DES",dest)
+//   useEffect(() => {
+//     if (coords && destCoordinates && mapRef.current) {
+//       mapRef.current.fitToCoordinates(
+//         [
+//           {latitude: coords.latitude, longitude: coords.longitude},
+//           {
+//             latitude: destCoordinates.latitude,
+//             longitude: destCoordinates.longitude,
+//           },
+//         ],
+//         {
+//           edgePadding: {
+//             top: showLocationView ? DIMENSIONS.SCREEN_HEIGHT * 0.2 : 50,
+//             right: 50,
+//             bottom: showLocationView ? 10 : 50,
+//             left: 50,
+//           }, // Padding to prevent markers from being obstructed
+//           animated: true,
+//         },
+//       );
+//     }
+//   }, [coords, destCoordinates]);
+//   useEffect(() => {
+//     setCoords(currentCoordinates);
+//   }, [currentCoordinates]);
+//   console.log(region, coords, destCoordinates);
+//   useEffect(() => {
+//     setOrigin(rideDetails?.current);
+//     setDestination(rideDetails?.destination);
+//   }, [rideDetails?.destination]);
+
+//   return (
+//     <>
+//       {showLocationView && (
+//         <View style={styles.rideContainer}>
+//           <LocationView
+//             currentName={rideDetails?.current ?? 'Home'}
+//             destinationName={destination}
+//             containerStyle={{width: DIMENSIONS.SCREEN_WIDTH * 0.8}}
+//           />
+//         </View>
+//       )}
+//       <MapView
+//         ref={mapRef}
+//         provider={PROVIDER_GOOGLE}
+//         style={[, StyleSheet.absoluteFill]}
+//         zoomControlEnabled={true}
+//         key={GOOGLE_API}
+//         initialRegion={region}
+//         showsUserLocation
+//         followsUserLocation
+//         region={region}>
+//         {coords && (
+//           <Marker
+//             coordinate={{
+//               latitude: coords.latitude,
+//               longitude: coords.longitude,
+//             }}
+//             title="Your Location"
+//             pinColor="blue"
+//             // image={driverImage}
+//           />
+//         )}
+//         {destCoordinates && (
+//           <Marker
+//             coordinate={{
+//               latitude: destCoordinates.latitude,
+//               longitude: destCoordinates.longitude,
+//             }}
+//             title="CAR Location"
+//             pinColor="RED"
+//           />
+//         )}
+//         {destCoordinates && (
+//           <Polyline
+//             coordinates={[
+//               {
+//                 latitude: coords.latitude,
+//                 longitude: coords.longitude,
+//               },
+//               {
+//                 latitude: destCoordinates.latitude,
+//                 longitude: destCoordinates.longitude,
+//               },
+//             ]}
+//             strokeColor="#0000FF" // Color of the polyline
+//             strokeWidth={3} // Width of the polyline
+//           />
+//         )}
+
+// {/* {destCoordinates && (
+//           <MapViewDirections
+//             origin={{
+//               latitude: coords.latitude,
+//               longitude: coords.longitude,
+//             }}
+//             destination={{
+//               latitude: destCoordinates.latitude,
+//               longitude: destCoordinates.longitude,
+//             }}
+//             apikey={GOOGLE_API}
+//           />
+//         )} */}
+//       </MapView>
+//       {showBack && (
+//         <View style={[styles.back, {backgroundColor: BACKGROUND_THEME}]}>
+//           <AppIcon
+//             name="left"
+//             size={15}
+//             type="AntDesign"
+//             color={TEXT_THEME}
+//             onPress={handleBack}
+//           />
+//         </View>
+//       )}
+//     </>
+//   );
+// };
+
+// export default Map;
+
+// const styles = StyleSheet.create({
+//   back: {
+//     position: 'absolute',
+//     borderRadius: 50,
+//     left: 20,
+//     bottom: 20,
+//     padding: 15,
+//   },
+//   rideContainer: {
+//     borderRadius: 5,
+//     top: 30,
+//     alignSelf: 'center',
+//     zIndex: 10,
+//   },
+// });
