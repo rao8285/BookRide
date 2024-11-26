@@ -16,18 +16,25 @@ export interface Coords {
 interface Props {
   destAddress?: string;
   getAgain?: boolean;
+  resetGetAgain?: any;
+  getCoordinates?: Region;
+  getCurrentCoordinates?: Region;
+  setCoordinates?: any;
 }
-const useCordinates = ({destAddress, getAgain = false}: Props) => {
+const useCordinates = ({
+  destAddress,
+  getAgain = false,
+  resetGetAgain,
+  getCoordinates = indiaIntialRegion,
+  getCurrentCoordinates = indiaIntialRegion,
+  setCoordinates,
+}: Props) => {
   const hasLocation = useSelector((state: any) => state.hasLocation);
-  const [currentCoordinates, setCurrentCoordinates] =
-    useState<Region>(indiaIntialRegion);
-  const [destCoordinates, setDestCoordinates] =
-    useState<Region>(indiaIntialRegion);
   const [region, setRegion] = useState<Region>(indiaIntialRegion);
 
   useEffect(() => {
-    if (hasLocation || getAgain) getCoordinates();
     if (destAddress) getDestinationCoords();
+    else if (hasLocation && getAgain) getCoordinatesFunction();
   }, [hasLocation, getAgain, destAddress]);
 
   const getBoundingRegion = useCallback((current: Coords, dest: Coords) => {
@@ -50,8 +57,7 @@ const useCordinates = ({destAddress, getAgain = false}: Props) => {
     };
   }, []);
   const getDestinationCoords = () => {
-
-    const {lat, lng} = {lat: 19.0759837, lng: 72.8776559};
+    const {lat, lng} = {lat: 28.472448902892932, lng: 77.07383691650715};
     const res = {
       latitude: lat,
       longitude: lng,
@@ -59,35 +65,37 @@ const useCordinates = ({destAddress, getAgain = false}: Props) => {
       longitudeDelta: 0.05,
     };
     // console.log(res,getBoundingRegion(currentCoordinates, res),destAddress)
-    setDestCoordinates(res);
-    setRegion(getBoundingRegion(currentCoordinates, res));
-    RequestAPI.makeRequest(
-      'GET',
-      API.GEO_CODE,
-      {
-        place_id: destAddress,
-      },
-      ({data, errors, status, message}) => {
-        if (status) {
-          console.log(data?.results[0]?.geometry?.location, 'ADDER COOR');
-        }
-      },
-    );
+    setCoordinates(res);
+    setRegion(getBoundingRegion(getCurrentCoordinates, res));
+    // RequestAPI.makeRequest(
+    //   'GET',
+    //   API.GEO_CODE,
+    //   {
+    //     place_id: destAddress,
+    //   },
+    //   ({data, errors, status, message}) => {
+    //     if (status) {
+    //       console.log(data?.results[0]?.geometry?.location, 'ADDER COOR');
+    //     }
+    //   },
+    // );
   };
-  const getCoordinates = async () => {
+  const getCoordinatesFunction = async () => {
     const {status} = await Location.requestForegroundPermissionsAsync();
     if (status == 'granted') {
       const location = await Location.getCurrentPositionAsync({});
       const {latitude, longitude} = location.coords;
-      setCurrentCoordinates({
+      setCoordinates({
         latitude,
         longitude,
         latitudeDelta: 0.05,
         longitudeDelta: 0.05,
       });
+      resetGetAgain(false);
     }
   };
-  return {currentCoordinates, destCoordinates, region};
+  console.log('RESET', getAgain, getCoordinates);
+  return {region};
 };
 
 export default useCordinates;

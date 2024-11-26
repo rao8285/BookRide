@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import MapView, {
+  Details,
   Marker,
   Polyline,
   PROVIDER_GOOGLE,
@@ -31,6 +32,7 @@ import IMAGES from '../../components/IMAGES';
 import AppImage from '../../components/Utilities/AppImage';
 import MapViewDirections from 'react-native-maps-directions';
 
+const {Riders} = AllData;
 interface MapProps {
   destinationID?: string;
   showBack?: boolean;
@@ -50,11 +52,10 @@ type Riders = {
   longitude: number;
   randomType: string;
   randomRotation: number;
-  visible: boolean;
 };
 
 const Map = ({
-  destinationID,
+  destinationID = '',
   rideDetails,
   showBack = false,
   showLocationView = false,
@@ -62,57 +63,82 @@ const Map = ({
   driverImage,
   setCurrentAddress,
 }: MapProps) => {
-  const [resetCurrent, setResetCurrent] = useState(false);
-  const [ridersData, setRidersData] = useState<Array<Riders>>([]);
-
+  const [resetCurrent, setResetCurrent] = useState(true);
+  const [ridersData, setRidersData] = useState<Array<Riders>>(
+    destinationID
+      ? []
+      : [
+          {
+            id: 1,
+            latitude: indiaIntialRegion.latitude,
+            longitude: indiaIntialRegion.longitude,
+            randomRotation: 120,
+            randomType: 'SUV',
+          },
+        ],
+  );
+  const mapRef = useRef<MapView>(null);
   const {BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
     useAppTheme();
 
-  const {currentCoordinates, destCoordinates, region} = useCordinates({
+  const [newCurrent, setNewCurrent] = useState<Region>(indiaIntialRegion);
+  const [destCoordinates, setDestCoordinates] =
+    useState<Region>(indiaIntialRegion);
+
+  const {region} = useCordinates({
     destAddress: destinationID,
     getAgain: resetCurrent,
+    resetGetAgain: setResetCurrent,
+    getCurrentCoordinates: newCurrent,
+    setCoordinates: destinationID != '' ? setDestCoordinates : setNewCurrent,
   });
-  const {Riders} = AllData;
-
-  const mapRef = useRef<MapView>(null);
 
   useEffect(() => {
-    if (currentCoordinates && destCoordinates) {
-      if (mapRef.current) {
-        mapRef.current.animateToRegion(
-          destinationID ? region : currentCoordinates,
-          1000,
-        );
-        handleRegionChangeComplete(destinationID ? region : currentCoordinates);
-      }
+    if (mapRef.current && !resetCurrent) {
+      console.log('WORKING', resetCurrent, newCurrent);
+      mapRef.current.animateToRegion(
+        destinationID != '' ? region : newCurrent,
+        1000,
+      );
+      handleRegionChangeComplete(destinationID != '' ? region : newCurrent, {
+        isGesture: false,
+      });
     }
-    if (currentCoordinates) {
-      setTimeout(() => {
-        getRiders();
-      }, 3000);
-    }
-  }, [currentCoordinates, showLocationView, destinationID, destCoordinates]);
+  }, [mapRef, resetCurrent]);
 
-  const handleRegionChangeComplete = async (newRegion: Region) => {
-    const address = await API_CALLS.reverseGeoCodeAPI(
-      newRegion.latitude,
-      newRegion.longitude,
-    );
-    setCurrentAddress(address);
-    setResetCurrent(false);
-  };
-  const handleGpsButton = () => {
-    setResetCurrent(true);
+  useEffect(() => {
+    setTimeout(() => {
+      getRiders();
+    }, 2000);
+  }, [newCurrent]);
+
+  const handleRegionChangeComplete = async (
+    newRegion: Region,
+    {isGesture}: Details,
+  ) => {
+    if (isGesture) {
+      setNewCurrent({
+        ...newCurrent,
+        latitude: newRegion.latitude,
+        longitude: newRegion.longitude,
+      });
+    }
+    // const address = await API_CALLS.reverseGeoCodeAPI(
+    //   newRegion.latitude,
+    //   newRegion.longitude,
+    // );
+    // console.log('first', newRegion, isGesture);
+    // setCurrentAddress(address);
+    // setResetCurrent(true);
   };
 
   const getRiders = useCallback(() => {
-    const markers: Array<any> = Array.from({length: 20}, (_, index) => {
+    if (newCurrent.latitude === indiaIntialRegion.latitude) return;
+    const markers: Array<any> = Array.from({length: 10}, (_, index) => {
       const randomType = Riders[Math.floor(Math.random() * Riders.length)];
       const randomRotation = Math.floor(Math.random() * 360);
-      const latitude =
-        currentCoordinates?.latitude + (Math.random() - 0.5) * 0.01;
-      const longitude =
-        currentCoordinates?.longitude + (Math.random() - 0.5) * 0.01;
+      const latitude = newCurrent?.latitude + (Math.random() - 0.5) * 0.05;
+      const longitude = newCurrent?.longitude + (Math.random() - 0.5) * 0.05;
 
       return {
         id: index,
@@ -120,29 +146,28 @@ const Map = ({
         longitude,
         randomType,
         randomRotation,
-        visible: true,
       };
     });
+    console.log('NEW LOCATIONS RIDER', markers[0]);
     setRidersData(markers);
-  }, []);
-  console.log(
-    'MARKERS',
-    ridersData.length,
-    currentCoordinates,
-    destCoordinates,
-  );
+  }, [newCurrent]);
+  //  const getRiders = useCallback(fun, [newCurrent]);
 
+  const handleGpsButton = () => {
+    setResetCurrent(true);
+  };
+  // console.log('MAP', newCurrent, resetCurrent, ridersData[0], destCoordinates);
   return (
     <>
-      {/* {showLocationView && (
+      {showLocationView && (
         <View style={styles.rideContainer}>
           <LocationView
             currentName={rideDetails?.current ?? 'Home'}
-            destinationName={destination}
+            destinationName={rideDetails?.destination ?? ''}
             containerStyle={{width: DIMENSIONS.SCREEN_WIDTH * 0.8}}
           />
         </View>
-      )} */}
+      )}
       <MapView
         ref={mapRef}
         provider={PROVIDER_GOOGLE}
@@ -165,51 +190,52 @@ const Map = ({
         // region={region}
       >
         {ridersData.length &&
-          ridersData.map(
-            (marker: Riders, index: number) =>
-              marker.visible && (
-                <Marker
-                  key={index}
-                  zIndex={index + 2}
-                  anchor={{x: 0.5, y: 0.5}}
-                  coordinate={{
-                    latitude: marker?.latitude,
-                    longitude: marker?.longitude,
+          ridersData.map((marker: Riders, index: number) => (
+            <Marker
+              key={index}
+              zIndex={index + 1}
+              anchor={{x: 0.5, y: 0.5}}
+              coordinate={{
+                latitude: marker?.latitude,
+                longitude: marker?.longitude,
+              }}>
+              <View
+                style={{
+                  transform: [{rotate: `${marker.randomRotation}deg`}],
+                }}>
+                <AppImage
+                  source={
+                    marker.randomType == 'Auto'
+                      ? IMAGES.AutoMap
+                      : marker.randomType == 'SUV'
+                      ? IMAGES.SUVMap
+                      : marker.randomType == 'Scooty'
+                      ? IMAGES.ScootyMap
+                      : marker.randomType == 'Sedan'
+                      ? IMAGES.SedanMap
+                      : IMAGES.HatchBackMap
+                  }
+                  style={{
+                    width: 40,
+                    height: 40,
                   }}
-                  flat>
-                  <View
-                    style={{
-                      transform: [{rotate: `${marker.randomRotation}deg`}],
-                    }}>
-                    <Image
-                      source={IMAGES.SUV}
-                      style={{
-                        width: 40,
-                        height: 40,
-                        backgroundColor: 'red',
-                      }}
-                      resizeMode="contain"
-                    />
-                  </View>
-                </Marker>
-              ),
-          )}
-        {destCoordinates && (
-          <Marker
-            coordinate={{
-              latitude: destCoordinates.latitude,
-              longitude: destCoordinates.longitude,
-            }}
-            title="CAR Location"
-            pinColor="RED"
-          />
-        )}
+                  resizeMode="contain"
+                />
+              </View>
+            </Marker>
+          ))}
+        <Marker
+          coordinate={{
+            latitude: destCoordinates.latitude,
+            longitude: destCoordinates.longitude,
+          }}
+        />
 
         {/* {destCoordinates && (
           <MapViewDirections
             origin={{
-              latitude: currentCoordinates.latitude,
-              longitude: currentCoordinates.longitude,
+              latitude: newCurrent.latitude,
+              longitude: newCurrent.longitude,
             }}
             destination={{
               latitude: destCoordinates.latitude,
@@ -235,7 +261,7 @@ const Map = ({
         <AppIcon
           name="location-pin"
           type="MaterialIcons"
-          size={20}
+          size={30}
           color={COLORS.GREEN}
           style={styles.marker}
         />
@@ -256,7 +282,7 @@ const Map = ({
     </>
   );
 };
-export default (Map);
+export default Map;
 
 const styles = StyleSheet.create({
   back: {

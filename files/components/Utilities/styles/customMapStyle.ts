@@ -56,6 +56,10 @@ export const customMapStyle = [
   export const indiaIntialRegion = {
     latitude: 28.6139,
     longitude: 77.2090,
+    // latitudeDelta: 0.2,
+    // longitudeDelta: 0.2,
+    // latitude: 0,
+    // longitude: 0,
     latitudeDelta: 0.2,
     longitudeDelta: 0.2,
   }

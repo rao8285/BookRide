@@ -21,15 +21,33 @@ import useCordinates, {
 import Map from '../Home/Map';
 import AllData, {Type} from '../Activity/AllData';
 import AppImage from '../../components/Utilities/AppImage';
+import ModalContainer from '../../components/ModalContainer';
+import {useSelector} from 'react-redux';
+import {THEME_TYPES} from '../../components/Hooks/useDefaultTheme';
+import AppPicker from '../../components/Utilities/AppPicker';
 
 const {RideTypes} = AllData;
+
+const Hours: any = [],
+  Minutes: any = [];
+for (let i = 0; i <= 23; i++) {
+  Hours.push(i);
+}
+for (let i = 0; i <= 59; i++) {
+  Minutes.push(i);
+}
 const BookRide = ({navigation, route}: any) => {
   const {destDetails} = route?.params;
   const [pickup, setPickup] = useState(false);
-  const [rideSelected, setRideSelected] = useState(0);
+  const [rideSelected, setRideSelected] = useState(1);
   const [openRide, setOpenRide] = useState(false);
   const [searchStart, setSearchStart] = useState(false);
+  const [openCal, setOpenCal] = useState(false);
   const [destAddress, setDestAdress] = useState<any>();
+  const [hourSelected, setHoursSelected] = useState(0);
+  const [minutesSelected, setMinutesSelected] = useState(40);
+
+  const appTheme = useSelector((state: any) => state.appTheme);
 
   const {APP_THEME, BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
     useAppTheme();
@@ -49,6 +67,69 @@ const BookRide = ({navigation, route}: any) => {
     } else {
       navigation?.goBack();
     }
+  };
+  const closeModal = () => setOpenCal(false);
+
+  const changeFunction = () => {};
+  const onHourChange = (index: number) => {
+    setHoursSelected(Hours[index]);
+  };
+  const Calendar = ({onHourChange}: any) => {
+    return (
+      <ModalContainer
+        handleModal={closeModal}
+        openModal={openCal}
+        heading="Schedule a Ride"
+        closeButton={false}
+        position="bottom"
+        mainViewStyle={{
+          width: DIMENSIONS.SCREEN_WIDTH,
+          height: DIMENSIONS.SCREEN_HEIGHT * 0.7,
+        }}>
+        <View style={{padding: 10}}>
+          <View
+            style={{
+              borderColor: COLORS.LIGHT_GREY,
+              borderTopWidth: 0.5,
+              borderBottomWidth: 0.5,
+              justifyContent: 'center',
+              paddingVertical: 10,
+            }}>
+            <AppPicker
+              items={Hours}
+              onIndexChange={onHourChange}
+              itemHeight={80}
+            />
+          </View>
+
+          <View
+            style={[
+              PredefinedStyles.rowStyle,
+              {justifyContent: 'center', marginTop: 20},
+            ]}>
+            <AppButton
+              onPress={closeModal}
+              titleText="Close"
+              w={'half'}
+              bgColor={
+                appTheme == THEME_TYPES.DARK
+                  ? SECONDARY_BACKGROUND_THEME
+                  : COLORS.LIGHT_GREEN
+              }
+              textColor={
+                appTheme == THEME_TYPES.DARK ? COLORS.WHITE : APP_THEME
+              }
+            />
+            <AppButton
+              onPress={changeFunction}
+              titleText="Set Schedule"
+              w={'half'}
+              textColor={COLORS.WHITE}
+            />
+          </View>
+        </View>
+      </ModalContainer>
+    );
   };
 
   const Pickup = () => {
@@ -220,6 +301,7 @@ const BookRide = ({navigation, route}: any) => {
             type="AntDesign"
             color={APP_THEME}
             bW={2}
+            onPress={() => setOpenCal(true)}
             roundIcon
           />
           <AppButton
@@ -262,6 +344,7 @@ const BookRide = ({navigation, route}: any) => {
           <OpenRide />
         )}
       </Wrapper>
+      <Calendar onHourChange={onHourChange} />
     </>
   );
 };
