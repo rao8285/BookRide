@@ -37,6 +37,7 @@ export type ButtonProps = {
   padH?: number;
   style?: ViewStyle;
   buttonProps?: TouchableOpacityProps
+  hasIcon?: boolean
 };
 
 const AppButton = ({
@@ -58,6 +59,7 @@ const AppButton = ({
   iconW,
   justifyContent,
   style,
+  hasIcon = false,
   buttonProps
 }: ButtonProps) => {
   const {APP_THEME, TEXT_THEME} = useAppTheme();
@@ -85,7 +87,7 @@ const AppButton = ({
           paddingHorizontal: padH,
         },
         shadow && PredefinedStyles.ShadowStyle,
-        PredefinedStyles.rowStyle,
+       hasIcon && PredefinedStyles.rowStyle,
         styles.container,
         style,
       ]}
@@ -100,6 +102,7 @@ const AppButton = ({
           type="SubHeading"
           value={titleText}
           color={textColor ?? TEXT_THEME}
+          textAlign={hasIcon ? 'justify': 'center'}
         />
       ) : (
         <AppText {...(titleText as AppTextProps)} />

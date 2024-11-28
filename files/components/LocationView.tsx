@@ -1,35 +1,47 @@
-import {StyleSheet, Text, View, ViewStyle} from 'react-native';
+import {
+  LayoutChangeEvent,
+  StyleSheet,
+  Text,
+  View,
+  ViewStyle,
+} from 'react-native';
 import React from 'react';
 import {COLORS} from '../constants';
 import AppIcon from './Utilities/AppIcon';
 import useAppTheme from './Hooks/useAppTheme';
 import AppText from './Utilities/AppText';
 import PredefinedStyles from './Utilities/styles/PredefinedStyles';
-import AppButton from './Utilities/AppButton';
 
 type LocationViewTypes = {
   currentName: string;
   destinationName: string;
   containerStyle?: ViewStyle;
+  setLayout?: any;
 };
 
 const LocationView = ({
   currentName,
   destinationName,
   containerStyle,
+  setLayout,
 }: LocationViewTypes) => {
-  const {APP_THEME,BACKGROUND_THEME,TEXT_THEME} = useAppTheme();
+  const {APP_THEME, BACKGROUND_THEME, TEXT_THEME} = useAppTheme();
   return (
     <View
+      onLayout={({nativeEvent}: LayoutChangeEvent) =>
+        // console.log('LAY', nativeEvent.layout)
+        setLayout(nativeEvent.layout.height)
+      }
       style={[
-        containerStyle,
         {
           borderWidth: 0.5,
           borderColor: COLORS.LIGHT_GREY,
           padding: 10,
           borderRadius: 10,
           backgroundColor: BACKGROUND_THEME,
+          alignSelf: 'center',
         },
+        containerStyle,
       ]}>
       <View style={PredefinedStyles.rowStyle}>
         <AppIcon

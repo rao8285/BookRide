@@ -20,6 +20,7 @@ const Common = {
   bColor: COLORS.LIGHT_GREY,
   bW: 0.5,
   padH: 20,
+  hasIcon: true
 };
   const groupData: Array<datyType | ButtonProps> = [
     {
@@ -52,7 +53,7 @@ const Common = {
     {
       id: 5,
       titleText: {
-        value: 'Faltu',
+        value: 'Other',
         type: 'normal',
         color: TEXT_THEME,
       },
@@ -61,7 +62,7 @@ const Common = {
     {
       id: 6,
       titleText: {
-        value: 'Faltu2',
+        value: 'Other2',
         type: 'normal',
         color: TEXT_THEME,
       },

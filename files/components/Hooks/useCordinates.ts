@@ -33,9 +33,8 @@ const useCordinates = ({
   const [region, setRegion] = useState<Region>(indiaIntialRegion);
 
   useEffect(() => {
-    if (destAddress) getDestinationCoords();
-    else if (hasLocation && getAgain) getCoordinatesFunction();
-  }, [hasLocation, getAgain, destAddress]);
+    if (hasLocation && getAgain) getCoordinatesFunction();
+  }, [hasLocation, getAgain]);
 
   const getBoundingRegion = useCallback((current: Coords, dest: Coords) => {
     const latMin = Math.min(current.latitude, dest.latitude);

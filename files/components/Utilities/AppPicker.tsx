@@ -1,4 +1,4 @@
-import React, {useRef} from 'react';
+import React, {memo, useRef} from 'react';
 import {
   Animated,
   Text,
@@ -47,7 +47,9 @@ const AppPicker = (props: Props) => {
         ]}>
         <Text
           style={[styles.pickerItem, {textAlign: 'center', color: APP_THEME}]}>
-          {item}
+          {item < 10 && index - 2 >= 0 && index < modifiedItems.length - 2
+            ? '0' + item
+            : item}
         </Text>
       </Animated.View>
     );
@@ -65,7 +67,7 @@ const AppPicker = (props: Props) => {
       style={{
         height: itemHeight * 5,
         justifyContent: 'center',
-        width: SCREEN_WIDTH,
+        width: SCREEN_WIDTH / 2,
         backgroundColor: BACKGROUND_THEME,
       }}>
       <Animated.FlatList
@@ -119,4 +121,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default AppPicker;
+export default memo(AppPicker);

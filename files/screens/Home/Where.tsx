@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {SetStateAction, useEffect, useState} from 'react';
+import React, {SetStateAction, useCallback, useEffect, useState} from 'react';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import AppIcon from '../../components/Utilities/AppIcon';
 import AppText from '../../components/Utilities/AppText';
@@ -19,11 +19,15 @@ import API from '../../api/API';
 import RowView from '../../components/RowView';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 import {useNavigation} from '@react-navigation/native';
+import {AddressTypes, RideAddressDetailsType} from './AddressTypes';
+import {LatLng, Region} from 'react-native-maps';
+import {indiaIntialRegion} from '../../components/Utilities/styles/customMapStyle';
+import API_CALLS from '../../api/apiCalls';
 
 type WhereProps = {
   openWhere: boolean;
   setOpenWhere: Function;
-  currentAddress: string
+  currentAddress: AddressTypes;
 };
 
 const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
@@ -44,33 +48,29 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
   useEffect(() => {
     setPlacesData([]);
     setLocations([{id: 1, value: ''}]);
-    setCurrentLocation(currentAddress)
-  }, []);
+    setCurrentLocation(currentAddress.address);
+  }, [currentAddress]);
 
   const handleInputChange = (id: number, text: string) => {
-    if (text.length > 3) placesAPI(text);
+    if (text.length > 3) {
+      placesAPI(text);
+    } else if (text.length == 0) setPlacesData([]);
     setLocations(prevLocations =>
       prevLocations.map(loc => (loc.id === id ? {...loc, value: text} : loc)),
     );
   };
-  
-  const placesAPI = (text: string) => {
-    RequestAPI.makeRequest(
-      'GET',
-      API.AUTO_COMPLETE,
-      {
-        input: text,
-        radius: 20,
-      },
-      ({data, errors, status, message}) => {
-        if (status) {
-          console.log(data?.predictions);
-          setPlacesData(data?.predictions);
-        } else {
-          setPlacesData([]);
-        }
-      },
-    );
+  const handleCurrentInputChange = (text: string) => {
+    if (text.length == 0) setPlacesData([]);
+    else if (text.length > 3) {
+      placesAPI(text);
+    }
+    setCurrentLocation(text);
+  };
+
+  const placesAPI = async (text: string) => {
+    const places: any = await API_CALLS.placesPredictionsAPI(text);
+    console.log('API RESult', places, text);
+    setPlacesData(places);
   };
 
   const addNewLocation = () => {
@@ -96,13 +96,101 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
     ],
     types: ['locality', 'political', 'geocode'],
   };
+
+  useEffect(() => {
+    setPlacesData([]);
+    setLocations([{id: 1, value: ''}]);
+  }, [openWhere]);
+
+  // const RideAddressDetails: RideAddressDetailsType = ;
+  const getBoundingRegion = useCallback((current: LatLng, dest: LatLng) => {
+    const latMin = Math.min(current.latitude, dest.latitude);
+    const latMax = Math.max(current.latitude, dest.latitude);
+    const lngMin = Math.min(current.longitude, dest.longitude);
+    const lngMax = Math.max(current.longitude, dest.longitude);
+
+    const latitudeDelta = (latMax - latMin) * 1.5;
+    const longitudeDelta = (lngMax - lngMin) * 1.5;
+
+    const centerLatitude = (latMax + latMin) / 2;
+    const centerLongitude = (lngMax + lngMin) / 2;
+    console.log('REGION CAL', {
+      latitude: centerLatitude,
+      longitude: centerLongitude,
+      latitudeDelta,
+      longitudeDelta,
+    });
+    return {
+      latitude: centerLatitude,
+      longitude: centerLongitude,
+      latitudeDelta,
+      longitudeDelta,
+    };
+  }, []);
+
+  const getReqData = async (location: any) => {
+    try {
+      const dest = await API_CALLS.geoCodeAPI(location?.place_id);
+      
+      const delta = getBoundingRegion(
+        {
+          latitude: currentAddress.latitude,
+          longitude: currentAddress.longitude,
+        },
+        {
+          latitude: dest.lat,
+          longitude: dest.lng,
+        },
+      );
+      const finalData: RideAddressDetailsType = {
+        current: {
+          latitude: currentAddress.latitude,
+          longitude: currentAddress.longitude,
+          latitudeDelta: delta.latitudeDelta,
+          longitudeDelta: delta.longitudeDelta,
+        },
+        region: delta,
+        currentAddress: currentLocation,
+        destination: {
+          latitude: dest.lat,
+          longitude: dest.lng,
+          latitudeDelta: delta.latitudeDelta,
+          longitudeDelta: delta.longitudeDelta,
+        },
+        destinationAddress: {
+          name: location?.structured_formatting?.main_text,
+          fullAddress: location?.structured_formatting?.secondary_text,
+        },
+      };
+      // console.log("FINAL",finalData)
+      setOpenWhere(false);
+      navigation?.navigate('BookRide', {
+        RideAddressDetails: finalData,
+      });
+    } catch (error) {
+      console.log('ERR', error);
+    }
+    // setRegion(
+    //   getBoundingRegion(
+    //     {
+    //       latitude: currentAddress.latitude,
+    //       longitude: currentAddress.longitude,
+    //     },
+    //     {
+    //       latitude: currentAddress.latitude,
+    //       longitude: currentAddress.longitude,
+    //     },
+    //   ),
+    // );
+  };
+
   return (
     <Modal
       visible={openWhere}
       onRequestClose={closeModal}
       animationType="slide">
       <StatusBar
-        translucent={true}
+        translucent={false}
         barStyle={STATUSBAR_THEME}
         backgroundColor={BACKGROUND_THEME}
       />
@@ -128,7 +216,7 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
         <View style={styles.inputContainer}>
           <AppInput
             onChangeText={t => {
-              setCurrentLocation(t);
+              handleCurrentInputChange(t);
             }}
             errors={undefined}
             touched
@@ -209,39 +297,14 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
           </View>
         </View>
 
-        {/* <View style={rowStyle}>
-          <AppButton
-            onPress={() => setIsRecent(true)}
-            titleText="Recent"
-            bR={5}
-            bgColor={isRecent ? APP_THEME : COLORS.GREY}
-            textColor={isRecent ? COLORS.WHITE : TEXT_THEME}
-            w={'half'}
-            mH={0}
-          />
-          <AppButton
-            onPress={() => setIsRecent(false)}
-            titleText="Suggested"
-            bR={5}
-            bgColor={!isRecent ? APP_THEME : COLORS.GREY}
-            textColor={!isRecent ? COLORS.WHITE : TEXT_THEME}
-            mH={0}
-            w={'half'}
-          />
-        </View> */}
         <ScrollView showsVerticalScrollIndicator={false}>
-          {/* {placesData?.length > 0 &&
-            placesData?.map((item: any, index) => ( */}
-              {/* //
-              // item?.description */}
+          {placesData?.length > 0 &&
+            placesData?.map((item: any, index) => (
               <RowView
-                onPress={() => {
-                  setOpenWhere(false);
-                  navigation?.navigate('BookRide', {destDetails: tempParams});
-                }}
-                // key={index}
-                mainText={tempParams?.structured_formatting?.main_text}
-                secondText={tempParams?.description}
+                onPress={() => getReqData(item)}
+                key={index}
+                mainText={item?.structured_formatting?.main_text}
+                secondText={item?.description}
                 LeftIconDetails={{
                   name: 'location-pin',
                   type: 'MaterialIcons',
@@ -249,7 +312,7 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
                   color: TEXT_THEME,
                 }}
               />
-            {/* ))} */}
+            ))}
           {/* {nearbyLocations.map((item, index) => (
             <View
               key={index}

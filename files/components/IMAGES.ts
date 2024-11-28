@@ -15,4 +15,5 @@ export default {
     CREDIT_CARD: require('../assets/CREDIT_CARD.jpeg'),
     UPI: require('../assets/UPI.jpeg'),
     CashOnDelivery: require('../assets/CashOnDelivery.png'),
+    Profile: require('../assets/Profile.webp'),
 }

@@ -15,18 +15,19 @@ import {VoucherSVG} from '../../assets/SVGs/VoucherSVG';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 import Wrapper from '../../components/Wrapper';
 import useAppTheme from '../../components/Hooks/useAppTheme';
-import useCordinates, {
-  DEFAULT_COORDS,
-} from '../../components/Hooks/useCordinates1';
-import Map from '../Home/Map';
+import LottieView from 'lottie-react-native';
 import AllData, {Type} from '../Activity/AllData';
 import AppImage from '../../components/Utilities/AppImage';
 import ModalContainer from '../../components/ModalContainer';
 import {useSelector} from 'react-redux';
 import {THEME_TYPES} from '../../components/Hooks/useDefaultTheme';
 import AppPicker from '../../components/Utilities/AppPicker';
+import moment from 'moment';
+import DestinationMap from '../Home/DestinationMap';
+import {RideAddressDetailsType} from '../Home/AddressTypes';
+import CancelRide from '../../components/CancelRide';
 
-const {RideTypes} = AllData;
+const {RideTypes, Booked} = AllData;
 
 const Hours: any = [],
   Minutes: any = [];
@@ -36,100 +37,143 @@ for (let i = 0; i <= 23; i++) {
 for (let i = 0; i <= 59; i++) {
   Minutes.push(i);
 }
+
+const {SCREEN_HEIGHT, SCREEN_WIDTH} = DIMENSIONS;
+
+const Calendar = ({
+  setTimeSelected,
+  openCal,
+  setOpenCal,
+  timeSelected,
+}: any) => {
+  const closeModal = () => setOpenCal(false);
+  const appTheme = useSelector((state: any) => state.appTheme);
+
+  const {APP_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
+  const days = ['Today', 'Tomorrow'];
+
+  return (
+    <ModalContainer
+      handleModal={closeModal}
+      openModal={openCal}
+      heading="Schedule a Ride"
+      closeButton={false}
+      position="bottom"
+      mainViewStyle={{
+        width: SCREEN_WIDTH,
+        height: SCREEN_HEIGHT * 0.75,
+      }}>
+      <View style={{padding: 10}}>
+        <View
+          style={{
+            borderColor: COLORS.LIGHT_GREY,
+            borderTopWidth: 0.5,
+            borderBottomWidth: 0.5,
+            justifyContent: 'center',
+            paddingVertical: 10,
+            alignItems: 'center',
+          }}>
+          <View style={[PredefinedStyles.rowStyle]}>
+            {days.map((item, index) => (
+              <AppButton
+                key={index}
+                titleText={item}
+                bgColor={
+                  item == timeSelected.day
+                    ? APP_THEME
+                    : SECONDARY_BACKGROUND_THEME
+                }
+                onPress={() =>
+                  setTimeSelected({
+                    ...timeSelected,
+                    day: item,
+                  })
+                }
+                w={'40%'}
+                mH={0}
+                bR={5}
+              />
+            ))}
+          </View>
+          <View style={[PredefinedStyles.rowStyle]}>
+            <AppPicker
+              items={Hours}
+              onIndexChange={(index: number) => {
+                setTimeSelected({
+                  ...timeSelected,
+                  hours: Hours[index],
+                });
+              }}
+              itemHeight={80}
+            />
+            <AppText type="Heading" value=":" />
+            <AppPicker
+              items={Minutes}
+              onIndexChange={(index: number) => {
+                setTimeSelected({
+                  ...timeSelected,
+                  min: Minutes[index],
+                });
+              }}
+              itemHeight={80}
+            />
+          </View>
+        </View>
+
+        <View
+          style={[
+            PredefinedStyles.rowStyle,
+            {justifyContent: 'center', marginTop: 20},
+          ]}>
+          <AppButton
+            onPress={closeModal}
+            titleText="Close"
+            w={'half'}
+            bgColor={
+              appTheme == THEME_TYPES.DARK
+                ? SECONDARY_BACKGROUND_THEME
+                : COLORS.LIGHT_GREEN
+            }
+            textColor={appTheme == THEME_TYPES.DARK ? COLORS.WHITE : APP_THEME}
+          />
+          <AppButton
+            onPress={closeModal}
+            titleText="Set Schedule"
+            w={'half'}
+            textColor={COLORS.WHITE}
+          />
+        </View>
+      </View>
+    </ModalContainer>
+  );
+};
 const BookRide = ({navigation, route}: any) => {
-  const {destDetails} = route?.params;
-  const [pickup, setPickup] = useState(false);
+  const RideAddressDetails: RideAddressDetailsType =
+    route?.params?.RideAddressDetails;
+  const [pickup, setPickup] = useState(true);
   const [rideSelected, setRideSelected] = useState(1);
   const [openRide, setOpenRide] = useState(false);
   const [searchStart, setSearchStart] = useState(false);
   const [openCal, setOpenCal] = useState(false);
-  const [destAddress, setDestAdress] = useState<any>();
-  const [hourSelected, setHoursSelected] = useState(0);
-  const [minutesSelected, setMinutesSelected] = useState(40);
-
-  const appTheme = useSelector((state: any) => state.appTheme);
+  const [timeSelected, setTimeSelected] = useState({
+    hours: 0,
+    min: 0,
+    day: 'Today',
+  });
+  const [reason, setReason] = useState('');
+  const [openCancel, setOpenCancel] = useState(false);
 
   const {APP_THEME, BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
     useAppTheme();
-
-  const destName = destAddress?.structured_formatting?.main_text;
-
-  useEffect(() => {
-    destName && !openRide && setPickup(true);
-  }, [destName, openRide]);
-  useEffect(() => {
-    setDestAdress(destDetails);
-  }, [destDetails]);
+  const {current, destinationAddress} = RideAddressDetails;
 
   const handleBack = () => {
     if (openRide) {
       setOpenRide(false);
+      setPickup(true);
     } else {
       navigation?.goBack();
     }
-  };
-  const closeModal = () => setOpenCal(false);
-
-  const changeFunction = () => {};
-  const onHourChange = (index: number) => {
-    setHoursSelected(Hours[index]);
-  };
-  const Calendar = ({onHourChange}: any) => {
-    return (
-      <ModalContainer
-        handleModal={closeModal}
-        openModal={openCal}
-        heading="Schedule a Ride"
-        closeButton={false}
-        position="bottom"
-        mainViewStyle={{
-          width: DIMENSIONS.SCREEN_WIDTH,
-          height: DIMENSIONS.SCREEN_HEIGHT * 0.7,
-        }}>
-        <View style={{padding: 10}}>
-          <View
-            style={{
-              borderColor: COLORS.LIGHT_GREY,
-              borderTopWidth: 0.5,
-              borderBottomWidth: 0.5,
-              justifyContent: 'center',
-              paddingVertical: 10,
-            }}>
-            <AppPicker
-              items={Hours}
-              onIndexChange={onHourChange}
-              itemHeight={80}
-            />
-          </View>
-
-          <View
-            style={[
-              PredefinedStyles.rowStyle,
-              {justifyContent: 'center', marginTop: 20},
-            ]}>
-            <AppButton
-              onPress={closeModal}
-              titleText="Close"
-              w={'half'}
-              bgColor={
-                appTheme == THEME_TYPES.DARK
-                  ? SECONDARY_BACKGROUND_THEME
-                  : COLORS.LIGHT_GREEN
-              }
-              textColor={
-                appTheme == THEME_TYPES.DARK ? COLORS.WHITE : APP_THEME
-              }
-            />
-            <AppButton
-              onPress={changeFunction}
-              titleText="Set Schedule"
-              w={'half'}
-              textColor={COLORS.WHITE}
-            />
-          </View>
-        </View>
-      </ModalContainer>
-    );
   };
 
   const Pickup = () => {
@@ -139,11 +183,11 @@ const BookRide = ({navigation, route}: any) => {
         <View style={styles.border} />
         <RowView
           onPress={() => {}}
-          mainText={destAddress?.structured_formatting?.main_text}
+          mainText={destinationAddress.name}
           bottomTextC={
             <AppText
               type="normal"
-              value={destAddress?.structured_formatting?.secondary_text}
+              value={destinationAddress.fullAddress}
               numberOfLines={1}
               ellipsizeMode="tail"
               w={'80%'}
@@ -179,12 +223,22 @@ const BookRide = ({navigation, route}: any) => {
   };
 
   const OpenRide = () => {
+    const {hours, day, min} = timeSelected;
+
+    const time = moment()
+      .add(day == 'Today' ? 0 : 1, 'day')
+      .format('MMM D');
+
+    const h = hours < 10 ? '0' + hours : hours;
+    const m = min < 10 ? '0' + min : min;
+
+    const time2 = h + ' : ' + m;
     return (
       <View
         style={[
           styles.bottom,
           {
-            height: DIMENSIONS.SCREEN_HEIGHT * 0.6,
+            height: SCREEN_HEIGHT * 0.6,
             paddingBottom: 50,
             backgroundColor: BACKGROUND_THEME,
           },
@@ -250,10 +304,7 @@ const BookRide = ({navigation, route}: any) => {
           </ScrollView>
         </View>
         <View
-          style={[
-            styles.border,
-            {width: DIMENSIONS.SCREEN_WIDTH * 1.5, marginLeft: -30},
-          ]}
+          style={[styles.border, {width: SCREEN_WIDTH * 1.5, marginLeft: -30}]}
         />
         <View
           style={[
@@ -295,15 +346,41 @@ const BookRide = ({navigation, route}: any) => {
         </TouchableOpacity>
         <View style={styles.border} />
         <View style={PredefinedStyles.rowStyle}>
-          <AppIcon
-            name="calendar"
-            size={25}
-            type="AntDesign"
-            color={APP_THEME}
-            bW={2}
-            onPress={() => setOpenCal(true)}
-            roundIcon
-          />
+          {timeSelected.hours == 0 && timeSelected.min == 0 ? (
+            <AppIcon
+              name="calendar"
+              size={25}
+              type="AntDesign"
+              color={APP_THEME}
+              bW={2}
+              onPress={() => setOpenCal(true)}
+              roundIcon
+            />
+          ) : (
+            <View
+              style={{
+                width: 55,
+                height: 55,
+                borderRadius: 50,
+                borderColor: APP_THEME,
+                padding: 5,
+                borderWidth: 2,
+              }}>
+              <AppText
+                type="normal"
+                value={time}
+                fontSize={10}
+                textAlign="center"
+                customStyle={{marginTop: 2}}
+              />
+              <AppText
+                type="normal"
+                value={time2}
+                fontSize={10}
+                textAlign="center"
+              />
+            </View>
+          )}
           <AppButton
             onPress={() => setSearchStart(true)}
             titleText={'Book GoRide ' + RideTypes[rideSelected - 1]?.name}
@@ -314,6 +391,242 @@ const BookRide = ({navigation, route}: any) => {
       </View>
     );
   };
+
+  const Searching = () => {
+    const [rideBooked, setRideBooked] = useState(false);
+
+    useEffect(() => {
+      const id = setTimeout(() => {
+        if (!openCancel) {
+          setRideBooked(true);
+        }
+      }, 5000);
+      return () => clearTimeout(id);
+    }, [openCancel]);
+
+    const randomNumer = Math.floor(Math.random() * Booked.length);
+    const {image, phoneNumber, rating, riderName, vehicle, vehicleType} =
+      Booked[randomNumer];
+    return (
+      <View
+        style={[
+          styles.bottom,
+          {
+            height: SCREEN_HEIGHT * 0.35,
+            paddingBottom: 50,
+            paddingTop: 40,
+            backgroundColor: BACKGROUND_THEME,
+            justifyContent: 'center',
+            alignItems: 'center',
+          },
+        ]}>
+        {rideBooked ? (
+          <View style={{padding: 10, alignItems: 'center'}}>
+            <AppText
+              type="Heading"
+              value={'Driver heading to your location.'}
+            />
+            <AppText
+              type="normal"
+              value="Driver will be arriving at your location shortly"
+              color={COLORS.LIGHT_GREY}
+              marginVertical={10}
+            />
+            <AppText
+              type="normal"
+              value={vehicle.vehicleName + ' - ' + vehicle.vehicleNumber}
+              color={COLORS.LIGHT_GREY}
+            />
+            <View
+              style={{
+                height: 0.5,
+                backgroundColor: COLORS.LIGHT_GREY,
+                width: SCREEN_WIDTH,
+                alignSelf: 'center',
+                marginVertical: 30,
+              }}
+            />
+            <View
+              style={[PredefinedStyles.rowStyle, {width: SCREEN_WIDTH * 0.8}]}>
+              <AppImage
+                source={{uri: image}}
+                style={{width: 40, height: 40, borderRadius: 40}}
+              />
+              <View style={{width: '80%', marginLeft: 20}}>
+                <AppText type="SubHeading" value={riderName} />
+                <View
+                  style={[
+                    PredefinedStyles.rowStyle,
+                    {justifyContent: 'flex-start'},
+                  ]}>
+                  <View
+                    style={[
+                      PredefinedStyles.rowStyle,
+                      {justifyContent: 'space-between', marginRight: 20},
+                    ]}>
+                    <AppIcon
+                      name="star-half-full"
+                      color={COLORS.LIGHT_GREY}
+                      size={12}
+                      mR={10}
+                      type="MaterialCommunityIcons"
+                    />
+                    <AppText
+                      type="normal"
+                      value={rating + ''}
+                      color={COLORS.LIGHT_GREY}
+                    />
+                  </View>
+                  <View
+                    style={[
+                      PredefinedStyles.rowStyle,
+                      {justifyContent: 'space-between'},
+                    ]}>
+                    <AppIcon
+                      name="phone"
+                      color={COLORS.LIGHT_GREY}
+                      size={12}
+                      mR={10}
+                      type="MaterialCommunityIcons"
+                    />
+                    <AppText
+                      type="normal"
+                      value={phoneNumber}
+                      color={COLORS.LIGHT_GREY}
+                    />
+                  </View>
+                </View>
+              </View>
+            </View>
+          </View>
+        ) : (
+          <View style={{padding: 10, alignItems: 'center'}}>
+            <AppText type="Heading" value={'Finding you a nearby driver...'} />
+            <AppText
+              type="normal"
+              value="Driver will pick you up as soon as your ride is confirmed"
+              color={COLORS.LIGHT_GREY}
+            />
+            <LottieView
+              source={require('../../assets/JSONs/searchRiders.json')}
+              style={{
+                width: SCREEN_WIDTH * 0.25,
+                height: SCREEN_WIDTH * 0.25,
+                marginTop: 0,
+              }}
+              loop
+              autoPlay
+            />
+            <View
+              style={{
+                height: 0.5,
+                backgroundColor: COLORS.LIGHT_GREY,
+                width: SCREEN_WIDTH,
+                alignSelf: 'center',
+                marginVertical: 10,
+              }}
+            />
+            <AppButton
+              onPress={() => setOpenCancel(true)}
+              titleText={'Cancel Ride'}
+              bColor={COLORS.RED}
+              bgColor={BACKGROUND_THEME}
+              textColor={COLORS.RED}
+              // w={'half'}
+              justifyContent="center"
+              bW={1}
+            />
+          </View>
+        )}
+      </View>
+    );
+  };
+  const Scheduling = () => {
+    const [rideBooked, setRideBooked] = useState(false);
+
+    useEffect(() => {
+      const id = setTimeout(() => {
+        setRideBooked(true);
+      }, 4000);
+    }, []);
+    const {hours, day, min} = timeSelected;
+
+    const time = moment()
+      .add(day == 'Today' ? 0 : 1, 'day')
+      .format('dddd, MMMM DD');
+
+    const h = hours < 10 ? '0' + hours : hours;
+    const m = min < 10 ? '0' + min : min;
+
+    const time2 = h + ' : ' + m;
+    return (
+      <View
+        style={[
+          styles.bottom,
+          {
+            height: SCREEN_HEIGHT * 0.35,
+            paddingBottom: 50,
+            paddingTop: 40,
+            backgroundColor: BACKGROUND_THEME,
+            justifyContent: 'center',
+            alignItems: 'center',
+          },
+        ]}>
+        <AppText
+          type="Heading"
+          value={rideBooked ? 'Ride Scheduled!' : 'Scheduling your ride...'}
+        />
+        {rideBooked ? (
+          <View style={{padding: 10}}>
+            <View
+              style={{
+                height: 0.5,
+                backgroundColor: COLORS.LIGHT_GREY,
+                width: SCREEN_WIDTH * 0.8,
+                alignSelf: 'center',
+                marginVertical: 10,
+              }}
+            />
+            <AppText
+              type="SubHeading"
+              value={time + ' - ' + time2}
+              textAlign="center"
+              marginTop={20}
+            />
+            <AppText
+              type="normal"
+              value="You can see scheduled rides in the activity menu"
+              textAlign="center"
+              marginTop={20}
+              color={COLORS.LIGHT_GREY}
+              fontWeight="400"
+            />
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={{
+                width: SCREEN_WIDTH * 0.8,
+                padding: 12,
+                borderRadius: 20,
+                backgroundColor: APP_THEME,
+                marginTop: 20,
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <AppText type="normal" value="Got it" />
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <LottieView
+            source={require('../../assets/JSONs/searchRiders.json')}
+            style={{width: '100%', height: '100%', marginTop: 20}}
+            loop
+            autoPlay
+          />
+        )}
+      </View>
+    );
+  };
+
   return (
     <>
       <Wrapper
@@ -321,30 +634,42 @@ const BookRide = ({navigation, route}: any) => {
         wrapperStyle={{backgroundColor: BACKGROUND_THEME}}>
         <View
           style={{
-            height: DIMENSIONS.SCREEN_HEIGHT * (pickup ? 0.65 : 0.4),
-            width: DIMENSIONS.SCREEN_WIDTH,
+            height: SCREEN_HEIGHT * (searchStart || pickup ? 0.65 : 0.4),
+            width: SCREEN_WIDTH,
           }}>
-          <Map
-            destinationID={destAddress?.place_id}
+          <DestinationMap
             showBack={pickup || openRide}
-            rideDetails={{
-              current: 'Current Location',
-              destination: destName,
-            }}
+            RideAddressDetails={RideAddressDetails}
             handleBack={handleBack}
             showLocationView={openRide}
-            driverImage={searchStart ? RideTypes[rideSelected].image : -1}
           />
         </View>
 
         {pickup ? (
           // <BottomSheet ref={BottomSheetRef}>
           <Pickup />
+        ) : searchStart ? (
+          timeSelected.day == 'Today' ? (
+            <Searching />
+          ) : (
+            <Scheduling />
+          )
         ) : (
           <OpenRide />
         )}
       </Wrapper>
-      <Calendar onHourChange={onHourChange} />
+      <Calendar
+        setTimeSelected={setTimeSelected}
+        openCal={openCal}
+        setOpenCal={setOpenCal}
+        timeSelected={timeSelected}
+      />
+      <CancelRide
+        handleClose={() => setOpenCancel(false)}
+        open={openCancel}
+        setReason={setReason}
+        reason={reason}
+      />
     </>
   );
 };
@@ -361,7 +686,7 @@ const styles = StyleSheet.create({
   bottom: {
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    height: DIMENSIONS.SCREEN_HEIGHT * 0.35,
+    height: SCREEN_HEIGHT * 0.35,
     padding: 10,
   },
 });

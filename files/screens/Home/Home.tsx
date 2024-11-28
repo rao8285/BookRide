@@ -3,17 +3,22 @@ import React, {useEffect, useRef, useState} from 'react';
 import Wrapper from '../../components/Wrapper';
 import AppText from '../../components/Utilities/AppText';
 import LocationModal from './LocationModal';
-import Map from './Map';
 import {COLORS, DIMENSIONS} from '../../constants';
 import AppButton from '../../components/Utilities/AppButton';
 import Where from './Where';
 import GroupButtonManager from './GroupButtonManager';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 import useAppTheme from '../../components/Hooks/useAppTheme';
+import CurrentMap from './CurrentMap';
+import {AddressTypes} from './AddressTypes';
 
 const Home = () => {
   const [open, setOpen] = useState(false);
-  const [currentAddress, setCurrentAddress] = useState('');
+  const [currentAddress, setCurrentAddress] = useState<AddressTypes>({
+    address: 'Current Location',
+    latitude: 0,
+    longitude: 0,
+  });
   const {BACKGROUND_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
 
   return (
@@ -29,7 +34,7 @@ const Home = () => {
             width: DIMENSIONS.SCREEN_WIDTH,
             // backgroundColor: 'lightblue',
           }}>
-          <Map setCurrentAddress={setCurrentAddress} />
+          <CurrentMap setCurrentAddress={setCurrentAddress} />
         </View>
         <View
           style={[
@@ -40,6 +45,7 @@ const Home = () => {
           <AppText type="Heading" value={'Where to ?'} />
 
           <AppButton
+            hasIcon
             onPress={() => setOpen(true)}
             titleText={'Enter location'}
             bR={5}
@@ -62,7 +68,7 @@ const Home = () => {
       <Where
         openWhere={open}
         setOpenWhere={setOpen}
-        currentAddress={currentAddress ?? 'Current Location'}
+        currentAddress={currentAddress}
       />
     </>
   );

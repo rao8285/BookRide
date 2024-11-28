@@ -1,4 +1,12 @@
-import React, {memo, useCallback, useEffect, useRef, useState} from 'react';
+import React, {
+  Dispatch,
+  memo,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   Image,
   ImageRequireSource,
@@ -31,19 +39,11 @@ import AllData from '../Activity/AllData';
 import IMAGES from '../../components/IMAGES';
 import AppImage from '../../components/Utilities/AppImage';
 import MapViewDirections from 'react-native-maps-directions';
+import {AddressTypes} from './AddressTypes';
 
 const {Riders} = AllData;
 interface MapProps {
-  destinationID?: string;
-  showBack?: boolean;
-  showLocationView?: boolean;
-  rideDetails?: {
-    current: string;
-    destination: string;
-  };
-  handleBack?: () => void;
-  driverImage?: ImageURISource | ImageRequireSource | number;
-  setCurrentAddress?: any;
+  setCurrentAddress: Dispatch<SetStateAction<AddressTypes>>;
 }
 
 type Riders = {
@@ -54,53 +54,35 @@ type Riders = {
   randomRotation: number;
 };
 
-const Map = ({
-  destinationID = '',
-  rideDetails,
-  showBack = false,
-  showLocationView = false,
-  handleBack,
-  driverImage,
-  setCurrentAddress,
-}: MapProps) => {
+const CurrentMap = ({setCurrentAddress}: MapProps) => {
   const [resetCurrent, setResetCurrent] = useState(true);
-  const [ridersData, setRidersData] = useState<Array<Riders>>(
-    destinationID
-      ? []
-      : [
-          {
-            id: 1,
-            latitude: indiaIntialRegion.latitude,
-            longitude: indiaIntialRegion.longitude,
-            randomRotation: 120,
-            randomType: 'SUV',
-          },
-        ],
-  );
+  const [ridersData, setRidersData] = useState<Array<Riders>>([
+    {
+      id: 1,
+      latitude: indiaIntialRegion.latitude,
+      longitude: indiaIntialRegion.longitude,
+      randomRotation: 120,
+      randomType: 'SUV',
+    },
+  ]);
   const mapRef = useRef<MapView>(null);
   const {BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
     useAppTheme();
 
   const [newCurrent, setNewCurrent] = useState<Region>(indiaIntialRegion);
-  const [destCoordinates, setDestCoordinates] =
-    useState<Region>(indiaIntialRegion);
 
   const {region} = useCordinates({
-    destAddress: destinationID,
     getAgain: resetCurrent,
     resetGetAgain: setResetCurrent,
     getCurrentCoordinates: newCurrent,
-    setCoordinates: destinationID != '' ? setDestCoordinates : setNewCurrent,
+    setCoordinates: setNewCurrent,
   });
 
   useEffect(() => {
     if (mapRef.current && !resetCurrent) {
       console.log('WORKING', resetCurrent, newCurrent);
-      mapRef.current.animateToRegion(
-        destinationID != '' ? region : newCurrent,
-        1000,
-      );
-      handleRegionChangeComplete(destinationID != '' ? region : newCurrent, {
+      mapRef.current.animateToRegion(newCurrent, 1000);
+      handleRegionChangeComplete(newCurrent, {
         isGesture: false,
       });
     }
@@ -123,12 +105,17 @@ const Map = ({
         longitude: newRegion.longitude,
       });
     }
-    // const address = await API_CALLS.reverseGeoCodeAPI(
-    //   newRegion.latitude,
-    //   newRegion.longitude,
-    // );
-    // console.log('first', newRegion, isGesture);
-    // setCurrentAddress(address);
+    const fullAddress = await API_CALLS.reverseGeoCodeAPI(
+      newRegion.latitude,
+      newRegion.longitude,
+    );
+    console.log('first', fullAddress);
+    const address: AddressTypes = {
+      address: fullAddress,
+      latitude: newRegion.latitude,
+      longitude: newRegion.longitude,
+    };
+    setCurrentAddress(address);
     // setResetCurrent(true);
   };
 
@@ -151,7 +138,6 @@ const Map = ({
     console.log('NEW LOCATIONS RIDER', markers[0]);
     setRidersData(markers);
   }, [newCurrent]);
-  //  const getRiders = useCallback(fun, [newCurrent]);
 
   const handleGpsButton = () => {
     setResetCurrent(true);
@@ -159,15 +145,6 @@ const Map = ({
   // console.log('MAP', newCurrent, resetCurrent, ridersData[0], destCoordinates);
   return (
     <>
-      {showLocationView && (
-        <View style={styles.rideContainer}>
-          <LocationView
-            currentName={rideDetails?.current ?? 'Home'}
-            destinationName={rideDetails?.destination ?? ''}
-            containerStyle={{width: DIMENSIONS.SCREEN_WIDTH * 0.8}}
-          />
-        </View>
-      )}
       <MapView
         ref={mapRef}
         provider={PROVIDER_GOOGLE}
@@ -186,9 +163,7 @@ const Map = ({
         showsIndoorLevelPicker={false}
         showsPointsOfInterest={false}
         showsUserLocation
-        followsUserLocation
-        // region={region}
-      >
+        followsUserLocation>
         {ridersData.length &&
           ridersData.map((marker: Riders, index: number) => (
             <Marker
@@ -224,39 +199,7 @@ const Map = ({
               </View>
             </Marker>
           ))}
-        <Marker
-          coordinate={{
-            latitude: destCoordinates.latitude,
-            longitude: destCoordinates.longitude,
-          }}
-        />
-
-        {/* {destCoordinates && (
-          <MapViewDirections
-            origin={{
-              latitude: newCurrent.latitude,
-              longitude: newCurrent.longitude,
-            }}
-            destination={{
-              latitude: destCoordinates.latitude,
-              longitude: destCoordinates.longitude,
-            }}
-            apikey={'AIzaSyDfZc2ud9lrHzmNRyKhLmY6Bpef7lYk8FE'}
-            onError={er => console.log('EDIRECT', er)}
-          />
-        )} */}
       </MapView>
-      {showBack && (
-        <View style={[styles.back, {backgroundColor: BACKGROUND_THEME}]}>
-          <AppIcon
-            name="left"
-            size={15}
-            type="AntDesign"
-            color={TEXT_THEME}
-            onPress={handleBack}
-          />
-        </View>
-      )}
       <View style={styles.centerMarkerContainer}>
         <AppIcon
           name="location-pin"
@@ -282,7 +225,7 @@ const Map = ({
     </>
   );
 };
-export default Map;
+export default memo(CurrentMap);
 
 const styles = StyleSheet.create({
   back: {
