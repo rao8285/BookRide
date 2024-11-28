@@ -24,8 +24,8 @@ import {THEME_TYPES} from '../../components/Hooks/useDefaultTheme';
 import AppPicker from '../../components/Utilities/AppPicker';
 import moment from 'moment';
 import DestinationMap from '../Home/DestinationMap';
-import {RideAddressDetailsType} from '../Home/AddressTypes';
 import CancelRide from '../../components/CancelRide';
+import { RideAddressDetailsType } from '../../components/Utilities/CommonTypes';
 
 const {RideTypes, Booked} = AllData;
 
@@ -190,7 +190,7 @@ const BookRide = ({navigation, route}: any) => {
               value={destinationAddress.fullAddress}
               numberOfLines={1}
               ellipsizeMode="tail"
-              w={'80%'}
+              w={'90%'}
             />
           }
           LeftIconDetails={{

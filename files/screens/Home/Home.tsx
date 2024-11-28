@@ -10,7 +10,8 @@ import GroupButtonManager from './GroupButtonManager';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import CurrentMap from './CurrentMap';
-import {AddressTypes} from './AddressTypes';
+import {AddressTypes} from '../../components/Utilities/CommonTypes';
+import AppButtonGroup from '../../components/Utilities/AppButtonGroup';
 
 const Home = () => {
   const [open, setOpen] = useState(false);
@@ -61,7 +62,16 @@ const Home = () => {
             textColor={COLORS.LIGHT_GREY}
             bgColor={SECONDARY_BACKGROUND_THEME}
           />
-          <GroupButtonManager />
+          <AppButtonGroup
+            propsData={{
+              bgColor: BACKGROUND_THEME,
+              bColor: COLORS.LIGHT_GREY,
+              bW: 0.5,
+              padH: 20,
+              hasIcon: true,
+            }}
+            currentLocation={currentAddress}
+          />
         </View>
       </Wrapper>
       <LocationModal />

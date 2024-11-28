@@ -7,39 +7,29 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {
-  Image,
-  ImageRequireSource,
-  ImageURISource,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import MapView, {
   Details,
   Marker,
-  Polyline,
   PROVIDER_GOOGLE,
   Region,
 } from 'react-native-maps';
 import {GOOGLE_API} from '../../api/urls';
-import {COLORS, DIMENSIONS} from '../../constants';
+import {COLORS} from '../../constants';
 import AppIcon from '../../components/Utilities/AppIcon';
 import useAppTheme from '../../components/Hooks/useAppTheme';
-import LocationView from '../../components/LocationView';
-// import useCordinates from '../../components/Hooks/useCordinates1';
 import useCordinates from '../../components/Hooks/useCordinates';
 import {
   customMapStyle,
   indiaIntialRegion,
 } from '../../components/Utilities/styles/customMapStyle';
 import API_CALLS from '../../api/apiCalls';
-import * as Location from 'expo-location';
 import AllData from '../Activity/AllData';
 import IMAGES from '../../components/IMAGES';
 import AppImage from '../../components/Utilities/AppImage';
 import MapViewDirections from 'react-native-maps-directions';
-import {AddressTypes} from './AddressTypes';
+import {CurrentMarker} from '../../assets/SVGs/CurrentMarker';
+import {AddressTypes} from '../../components/Utilities/CommonTypes';
 
 const {Riders} = AllData;
 interface MapProps {
@@ -71,10 +61,9 @@ const CurrentMap = ({setCurrentAddress}: MapProps) => {
 
   const [newCurrent, setNewCurrent] = useState<Region>(indiaIntialRegion);
 
-  const {region} = useCordinates({
+  useCordinates({
     getAgain: resetCurrent,
     resetGetAgain: setResetCurrent,
-    getCurrentCoordinates: newCurrent,
     setCoordinates: setNewCurrent,
   });
 
@@ -170,6 +159,7 @@ const CurrentMap = ({setCurrentAddress}: MapProps) => {
               key={index}
               zIndex={index + 1}
               anchor={{x: 0.5, y: 0.5}}
+              tracksViewChanges={false}
               coordinate={{
                 latitude: marker?.latitude,
                 longitude: marker?.longitude,
@@ -201,13 +191,7 @@ const CurrentMap = ({setCurrentAddress}: MapProps) => {
           ))}
       </MapView>
       <View style={styles.centerMarkerContainer}>
-        <AppIcon
-          name="location-pin"
-          type="MaterialIcons"
-          size={30}
-          color={COLORS.GREEN}
-          style={styles.marker}
-        />
+        <CurrentMarker />
       </View>
       <TouchableOpacity
         style={[

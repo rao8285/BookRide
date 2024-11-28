@@ -1,28 +1,23 @@
-import {
-  Modal,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import React, {SetStateAction, useCallback, useEffect, useState} from 'react';
+import {Modal, ScrollView, StatusBar, StyleSheet, View} from 'react-native';
+import React, {useCallback, useEffect, useState} from 'react';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import AppIcon from '../../components/Utilities/AppIcon';
 import AppText from '../../components/Utilities/AppText';
 import {COLORS} from '../../constants';
 import AppInput from '../../components/Utilities/AppInput';
 import GroupButtonManager from './GroupButtonManager';
-import {RequestAPI} from '../../api/RequestAPI';
-import API from '../../api/API';
 import RowView from '../../components/RowView';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
 import {useNavigation} from '@react-navigation/native';
-import {AddressTypes, RideAddressDetailsType} from './AddressTypes';
-import {LatLng, Region} from 'react-native-maps';
-import {indiaIntialRegion} from '../../components/Utilities/styles/customMapStyle';
+import {LatLng} from 'react-native-maps';
 import API_CALLS from '../../api/apiCalls';
+import {
+  AddressTypes,
+  RideAddressDetailsType,
+} from '../../components/Utilities/CommonTypes';
+import AppButton from '../../components/Utilities/AppButton';
+import AppButtonGroup from '../../components/Utilities/AppButtonGroup';
+import {useSelector} from 'react-redux';
 
 type WhereProps = {
   openWhere: boolean;
@@ -77,25 +72,6 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
     const newId = locations.length + 1;
     setLocations([...locations, {id: newId, value: ''}]);
   };
-  const tempParams = {
-    description: 'Mumbai, Maharashtra, India',
-    matched_substrings: [{length: 6, offset: 0}],
-    place_id: 'ChIJwe1EZjDG5zsRaYxkjY_tpF0',
-    reference: 'ChIJwe1EZjDG5zsRaYxkjY_tpF0',
-    structured_formatting: {
-      main_text: 'Mumbai',
-      main_text_matched_substrings: [{length: 6, offset: 0}],
-      secondary_text: 'Maharashtra, India',
-    },
-    terms: [
-      {offset: 0, value: 'Mumbai'},
-
-      {offset: 8, value: 'Maharashtra'},
-
-      {offset: 21, value: 'India'},
-    ],
-    types: ['locality', 'political', 'geocode'],
-  };
 
   useEffect(() => {
     setPlacesData([]);
@@ -114,12 +90,6 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
 
     const centerLatitude = (latMax + latMin) / 2;
     const centerLongitude = (lngMax + lngMin) / 2;
-    console.log('REGION CAL', {
-      latitude: centerLatitude,
-      longitude: centerLongitude,
-      latitudeDelta,
-      longitudeDelta,
-    });
     return {
       latitude: centerLatitude,
       longitude: centerLongitude,
@@ -131,7 +101,7 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
   const getReqData = async (location: any) => {
     try {
       const dest = await API_CALLS.geoCodeAPI(location?.place_id);
-      
+
       const delta = getBoundingRegion(
         {
           latitude: currentAddress.latitude,
@@ -170,18 +140,6 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
     } catch (error) {
       console.log('ERR', error);
     }
-    // setRegion(
-    //   getBoundingRegion(
-    //     {
-    //       latitude: currentAddress.latitude,
-    //       longitude: currentAddress.longitude,
-    //     },
-    //     {
-    //       latitude: currentAddress.latitude,
-    //       longitude: currentAddress.longitude,
-    //     },
-    //   ),
-    // );
   };
 
   return (
@@ -292,7 +250,52 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
               })}
             </View>
             {placesData?.length == 0 && (
-              <GroupButtonManager setOpenWhere={setOpenWhere} fromWhere />
+              <ScrollView
+                horizontal
+                nestedScrollEnabled
+                showsHorizontalScrollIndicator={false}
+                style={{paddingLeft: '30%'}}
+                contentContainerStyle={[
+                  PredefinedStyles.rowStyle,
+                  {justifyContent: 'center'},
+                ]}>
+                <AppButton
+                  {...{
+                    id: 1,
+                    titleText: {
+                      type: 'normal',
+                      value: 'Select From Map',
+                      marginHorizontal: 5,
+                    },
+                    IconLeft: {
+                      name: 'map-outline',
+                      size: 15,
+                      type: 'MaterialCommunityIcons',
+                      color: APP_THEME,
+                    },
+                    onPress: () => setOpenWhere(false),
+                    bgColor: BACKGROUND_THEME,
+                    bColor: COLORS.LIGHT_GREY,
+                    bW: 0.5,
+                    padH: 10,
+                    hasIcon: true,
+                    w: 'auto',
+                    mH: 0
+                  }}
+                />
+                <AppButtonGroup
+                  currentLocation={currentAddress}
+                  propsData={{
+                    bgColor: BACKGROUND_THEME,
+                    bColor: COLORS.LIGHT_GREY,
+                    bW: 0.5,
+                    padH: 20,
+                    hasIcon: true,
+                    w: 'auto',
+                  }}
+                  mR={50}
+                />
+              </ScrollView>
             )}
           </View>
         </View>
@@ -313,40 +316,6 @@ const Where = ({openWhere, setOpenWhere, currentAddress}: WhereProps) => {
                 }}
               />
             ))}
-          {/* {nearbyLocations.map((item, index) => (
-            <View
-              key={index}
-              style={{
-                ...rowStyle,
-                justifyContent: 'space-between',
-                borderBottomWidth: 0.5,
-                padding: 5,
-                borderColor: COLORS.LIGHT_GREY,
-              }}>
-              <View
-                style={{
-                  backgroundColor: COLORS.WHITE,
-                  borderRadius: 50,
-                  width: 45,
-                  height: 45,
-                  marginVertical: 10,
-                  borderWidth: 1,
-                  borderColor: COLORS.LIGHT_GREY,
-                  ...NormalCenter,
-                }}>
-                <AppIcon
-                  name="location-pin"
-                  type="MaterialIcons"
-                  size={25}
-                  color={TEXT_THEME}
-                />
-              </View>
-              <View style={{width: '80%'}}>
-                <AppText type="SubHeading" value={item.name} fontSize={18} />
-                <AppText type="normal" value={item.address} />
-              </View>
-            </View>
-          ))} */}
         </ScrollView>
       </View>
     </Modal>

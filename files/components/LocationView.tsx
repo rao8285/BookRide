@@ -5,7 +5,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import React from 'react';
+import React, {Dispatch, SetStateAction} from 'react';
 import {COLORS} from '../constants';
 import AppIcon from './Utilities/AppIcon';
 import useAppTheme from './Hooks/useAppTheme';
@@ -16,7 +16,7 @@ type LocationViewTypes = {
   currentName: string;
   destinationName: string;
   containerStyle?: ViewStyle;
-  setLayout?: any;
+  setLayout: Dispatch<SetStateAction<number>>;
 };
 
 const LocationView = ({
@@ -29,7 +29,6 @@ const LocationView = ({
   return (
     <View
       onLayout={({nativeEvent}: LayoutChangeEvent) =>
-        // console.log('LAY', nativeEvent.layout)
         setLayout(nativeEvent.layout.height)
       }
       style={[

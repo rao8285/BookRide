@@ -1,3 +1,4 @@
+import { SavedAddressType } from '../components/Utilities/CommonTypes';
 import types from './constants';
 
 const setUserLoginDATA = (data: Array<any>) => {
@@ -21,7 +22,7 @@ const setWalletAmount = (data: number) => {
 const setLanguage = (data: string) => {
   return {type: types.LANGUAGE, payload: data};
 };
-const setSavedLocation = (data: Array<any>) => {
+const setSavedLocation = (data: Array<SavedAddressType>) => {
   return {type: types.SAVED_LOCATION, payload: data};
 };
 

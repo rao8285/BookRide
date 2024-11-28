@@ -1,39 +1,17 @@
-import React, {memo, useCallback, useEffect, useRef, useState} from 'react';
-import {
-  ActivityIndicator,
-  Image,
-  ImageRequireSource,
-  ImageURISource,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import MapView, {
-  Details,
-  Marker,
-  Polyline,
-  PROVIDER_GOOGLE,
-  Region,
-} from 'react-native-maps';
+import React, {memo, useEffect, useRef, useState} from 'react';
+import {ActivityIndicator, StyleSheet, View} from 'react-native';
+import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import {GOOGLE_API} from '../../api/urls';
 import {COLORS, DIMENSIONS} from '../../constants';
 import AppIcon from '../../components/Utilities/AppIcon';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import LocationView from '../../components/LocationView';
-// import useCordinates from '../../components/Hooks/useCordinates1';
-import useCordinates from '../../components/Hooks/useCordinates';
-import {
-  customMapStyle,
-  indiaIntialRegion,
-} from '../../components/Utilities/styles/customMapStyle';
-import API_CALLS from '../../api/apiCalls';
-import * as Location from 'expo-location';
-import AllData from '../Activity/AllData';
-import IMAGES from '../../components/IMAGES';
-import AppImage from '../../components/Utilities/AppImage';
+import {customMapStyle} from '../../components/Utilities/styles/customMapStyle';
 import MapViewDirections from 'react-native-maps-directions';
-import {AddressTypes, RideAddressDetailsType} from './AddressTypes';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
+import {DestinationMarker} from '../../assets/SVGs/DestinationMarker';
+import {RideAddressDetailsType} from '../../components/Utilities/CommonTypes';
+import {CurrentMarker} from '../../assets/SVGs/CurrentMarker';
 
 interface MapProps {
   showBack?: boolean;
@@ -146,14 +124,7 @@ const DestinationMap = ({
                 latitude: current.latitude,
                 longitude: current.longitude,
               }}>
-              <AppImage
-                source={IMAGES.Profile}
-                style={{
-                  width: 40,
-                  height: 40,
-                }}
-                resizeMode="contain"
-              />
+              <CurrentMarker />
             </Marker>
           )}
 
@@ -218,6 +189,8 @@ const styles = StyleSheet.create({
     top: 30,
     alignSelf: 'center',
     zIndex: 10,
+    left: 15,
+    position: 'absolute',
   },
   container: {
     flex: 1,

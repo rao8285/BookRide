@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View} from 'react-native';
+import {FlatList, StyleSheet, Text, View} from 'react-native';
 import React, {useState} from 'react';
 import Wrapper from '../../components/Wrapper';
 import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles';
@@ -18,7 +18,8 @@ import AllData, {ScheduleType} from './AllData';
 const {DATA, Scheduled} = AllData;
 
 const Activity = ({navigation}: any) => {
-  const {APP_THEME,TEXT_THEME, BACKGROUND_THEME,SECONDARY_BACKGROUND_THEME} = useAppTheme();
+  const {APP_THEME, TEXT_THEME, BACKGROUND_THEME, SECONDARY_BACKGROUND_THEME} =
+    useAppTheme();
 
   const [currentItem, setCurrentItem] = useState('Ongoing');
   const today = moment().format('llll');
@@ -35,7 +36,28 @@ const Activity = ({navigation}: any) => {
         <AppText type="Heading" value="Activity" />
         <AppIcon name="more-vert" size={20} type="MaterialIcons" />
       </View>
-      <AppButtonGroup
+      <View>
+        <FlatList
+          data={DATA}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          renderItem={({item, index}: any) => {
+            const selected = item.titleText == currentItem;
+            return (
+              <AppButton
+                {...item}
+                key={index}
+                onPress={() => setCurrentItem(item.titleText)}
+                bgColor={!selected ? SECONDARY_BACKGROUND_THEME : APP_THEME}
+                textColor={!selected ? TEXT_THEME : COLORS.WHITE}
+                bColor={!selected ? COLORS.LIGHT_GREY : APP_THEME}
+                bW={1}
+              />
+            );
+          }}
+        />
+      </View>
+      {/* <AppButtonGroup
         data={DATA}
         containerW={DIMENSIONS.SCREEN_WIDTH}
         renderItem={({item, index}: any) => {
@@ -52,7 +74,7 @@ const Activity = ({navigation}: any) => {
             />
           );
         }}
-      />
+      /> */}
       {currentItem == 'Ongoing' && (
         <>
           <RowView
@@ -84,6 +106,7 @@ const Activity = ({navigation}: any) => {
           <LocationView
             currentName="India Gate"
             destinationName="Ambience Mall"
+            setLayout={() => {}}
           />
 
           <AppButton

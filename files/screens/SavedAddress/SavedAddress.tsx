@@ -13,23 +13,37 @@ import ACTIONS from '../../redux/actions';
 import Share, {ShareOptions} from 'react-native-share';
 import ModalContainer from '../../components/ModalContainer';
 import {THEME_TYPES} from '../../components/Hooks/useDefaultTheme';
+import { SavedAddressType } from '../../components/Utilities/CommonTypes';
 
-const tempLocation = [
+
+const tempLocation: Array<SavedAddressType> = [
   {
     id: 1,
     name: 'Ambience Mall',
     address:
       'NH- 8, Ambience Island, DLF Phase 3, Sector 24, Gurugram, Haryana 122002',
+    coords: {
+      latitude: 28.505836854626573,
+      longitude: 77.0968293134229,
+    },
   },
   {
     id: 2,
     name: 'India Gate',
     address: 'Kartavya Path, India Gate, New Delhi, Delhi 110001',
+    coords: {
+      latitude: 28.612446818517228,
+      longitude: 77.22985785213349,
+    },
   },
   {
     id: 3,
     name: 'Google Office Gurugram',
     address: 'DLF Cyber City, DLF Phase 2, Sector 24, Gurugram, Haryana 122022',
+    coords: {
+      latitude: 28.461917346044103,
+      longitude: 77.04876564040848,
+    },
   },
 ];
 
@@ -71,8 +85,8 @@ const SavedAddress = ({navigation}: any) => {
       (item: any) => item?.id != selectedData?.id,
     );
     dispatch(ACTIONS.setSavedLocation(newAddress));
-    setOpenModal(false)
-    setSelectedData({})
+    setOpenModal(false);
+    setSelectedData({});
   };
 
   return (
@@ -102,7 +116,7 @@ const SavedAddress = ({navigation}: any) => {
               navigation.goBack();
             }}
           />
-          <AppText type="Heading" value="Saved Address" textAlign="center" />
+          <AppText type="Heading" value="Saved Address" textAlign="center" w={'140%'} />
         </View>
         <ScrollView>
           {savedLocation.map((item: any, index: number) => {
@@ -245,6 +259,7 @@ const SavedAddress = ({navigation}: any) => {
             color: COLORS.WHITE,
           }}
           padV={13}
+          hasIcon
         />
       </View>
 

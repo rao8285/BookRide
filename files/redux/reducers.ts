@@ -1,4 +1,5 @@
 import { THEME_TYPES } from '../components/Hooks/useDefaultTheme';
+import { SavedAddressType } from '../components/Utilities/CommonTypes';
 import { LANGUAGE_TYPE } from '../language/LANGUAGE_TYPE';
 import types from './constants';
 
@@ -10,7 +11,7 @@ export const initialState = {
   hasLocation: false,
   walletAmount: 0,
   language: LANGUAGE_TYPE.EN,
-  savedLocation: []
+  savedLocation: Array<SavedAddressType>
 };
 
 const rootReducer = (
