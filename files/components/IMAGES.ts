@@ -16,4 +16,10 @@ export default {
     UPI: require('../assets/UPI.jpeg'),
     CashOnDelivery: require('../assets/CashOnDelivery.png'),
     Profile: require('../assets/Profile.webp'),
+    Intro1Light: require('../assets/Intro1Light.png'),
+    Intro2Light: require('../assets/Intro2Light.png'),
+    Intro3Light: require('../assets/Intro3Light.png'),
+    Intro1Dark: require('../assets/Intro1Dark.png'),
+    Intro2Dark: require('../assets/Intro2Dark.png'),
+    Intro3Dark: require('../assets/Intro3Dark.png'),
 }

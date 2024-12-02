@@ -9,6 +9,7 @@ import Payment from '../screens/Payment/Payment';
 import PaymentMethod from '../screens/Payment/PaymentMethod';
 import Appearance from '../screens/Appearance/Appearance';
 import SavedAddress from '../screens/SavedAddress/SavedAddress';
+import Introduction from '../screens/Introduction/Introduction';
 
 const Router = () => {
   const Stack = createStackNavigator();
@@ -17,6 +18,7 @@ const Router = () => {
       screenOptions={{
         headerShown: false,
       }}>
+      <Stack.Screen name="Introduction" component={Introduction} />
       <Stack.Screen name="SignUp" component={SignUp} />
       <Stack.Screen name="BottomTabs" component={BottomTabs} />
       <Stack.Screen name="BookRide" component={BookRide} />

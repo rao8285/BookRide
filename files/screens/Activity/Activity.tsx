@@ -22,6 +22,7 @@ const Activity = ({navigation}: any) => {
     useAppTheme();
 
   const [currentItem, setCurrentItem] = useState('Ongoing');
+  const [layout, setLayout] = useState(0);
   const today = moment().format('llll');
 
   return (
@@ -106,7 +107,7 @@ const Activity = ({navigation}: any) => {
           <LocationView
             currentName="India Gate"
             destinationName="Ambience Mall"
-            setLayout={() => {}}
+            setLayout={setLayout}
           />
 
           <AppButton

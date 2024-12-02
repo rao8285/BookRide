@@ -18,12 +18,15 @@ const {RideTypes} = AllData;
 
 const RideDetail = ({navigation, route}: any) => {
   const rideDetails: ScheduleType = route?.params?.rideDetails;
-  const {APP_THEME, BACKGROUND_THEME,TEXT_THEME} = useAppTheme();
+  const {APP_THEME, BACKGROUND_THEME, SECONDARY_BACKGROUND_THEME} =
+    useAppTheme();
 
   const COMPLETED = rideDetails.type == 'Completed';
   const CANCELLED = rideDetails.type == 'Cancelled';
   const SCHEDULED = rideDetails.type == 'Scheduled';
   const TOPUP = rideDetails.type == 'TopUp';
+
+  const [layout, setLayout] = useState(0);
 
   const [selectedCar, setSelectedCar] = useState<Type>({
     id: 1,
@@ -59,7 +62,12 @@ const RideDetail = ({navigation, route}: any) => {
 
   return (
     <Wrapper
-      wrapperStyle={{backgroundColor: BACKGROUND_THEME, flex: 1, padding: 10,paddingHorizontal: 15}}>
+      wrapperStyle={{
+        backgroundColor: BACKGROUND_THEME,
+        flex: 1,
+        padding: 10,
+        paddingHorizontal: 15,
+      }}>
       <View
         style={[
           PredefinedStyles.rowStyle,
@@ -69,7 +77,6 @@ const RideDetail = ({navigation, route}: any) => {
           name="left"
           size={20}
           type="AntDesign"
-          color={TEXT_THEME}
           onPress={() => {
             navigation.goBack();
           }}
@@ -78,7 +85,11 @@ const RideDetail = ({navigation, route}: any) => {
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
         {SCHEDULED && (
-          <View style={[styles.whiteContainer]}>
+          <View
+            style={[
+              styles.whiteContainer,
+              {backgroundColor: SECONDARY_BACKGROUND_THEME},
+            ]}>
             <AppText
               type="Heading"
               value="Your Scheduled Ride"
@@ -101,7 +112,6 @@ const RideDetail = ({navigation, route}: any) => {
               ]}>
               <View
                 style={{
-                  backgroundColor: COLORS.WHITE,
                   borderRadius: 5,
                   marginRight: 15,
                   ...PredefinedStyles.NormalCenter,
@@ -111,7 +121,6 @@ const RideDetail = ({navigation, route}: any) => {
               <AppText
                 type="normal"
                 value={`We'll notify you when a driver found`}
-                color={COLORS.WHITE}
               />
             </View>
           </View>
@@ -120,7 +129,11 @@ const RideDetail = ({navigation, route}: any) => {
           <View
             style={[
               styles.whiteContainer,
-              {alignItems: 'center', marginVertical: 20},
+              {
+                alignItems: 'center',
+                marginVertical: 20,
+                backgroundColor: SECONDARY_BACKGROUND_THEME,
+              },
             ]}>
             <AppIcon
               name="plus"
@@ -146,7 +159,6 @@ const RideDetail = ({navigation, route}: any) => {
         )}
         {!TOPUP && (
           <RowView
-            bgColor={COLORS.WHITE}
             bColor={COLORS.LIGHT_GREY}
             mainText={selectedCar.name}
             onPress={() => {}}
@@ -206,13 +218,13 @@ const RideDetail = ({navigation, route}: any) => {
             currentName="Home"
             destinationName={rideDetails.name}
             containerStyle={{marginBottom: 20}}
+            setLayout={setLayout}
           />
         )}
         {COMPLETED && (
           <RowView
             disabled
             mainText="Zoro"
-            bgColor={COLORS.WHITE}
             bColor={COLORS.LIGHT_GREY}
             onPress={() => {}}
             textContainerW={'90%'}
@@ -245,7 +257,11 @@ const RideDetail = ({navigation, route}: any) => {
           style={[
             styles.whiteContainer,
             PredefinedStyles.rowStyle,
-            {justifyContent: 'space-between', marginVertical: 20},
+            {
+              justifyContent: 'space-between',
+              marginVertical: 20,
+              backgroundColor: SECONDARY_BACKGROUND_THEME,
+            },
           ]}>
           <View>
             {dataStatus.map((val: string, index: number) => {
@@ -305,7 +321,11 @@ const RideDetail = ({navigation, route}: any) => {
             style={[
               styles.whiteContainer,
               PredefinedStyles.rowStyle,
-              {justifyContent: 'space-between', marginVertical: 20},
+              {
+                justifyContent: 'space-between',
+                marginVertical: 20,
+                backgroundColor: SECONDARY_BACKGROUND_THEME,
+              },
             ]}>
             <AppText type="normal" value="Trip Fare" />
             <AppText type="normal" value={'Rs ' + rideDetails.price} />
@@ -315,8 +335,6 @@ const RideDetail = ({navigation, route}: any) => {
           onPress={() => {}}
           titleText="Share Recipt"
           bColor={APP_THEME}
-          textColor={APP_THEME}
-          bgColor={COLORS.GREY}
           bW={1}
         />
         {SCHEDULED && (
@@ -340,6 +358,5 @@ const styles = StyleSheet.create({
   whiteContainer: {
     padding: 10,
     borderRadius: 10,
-    backgroundColor: COLORS.WHITE,
   },
 });
