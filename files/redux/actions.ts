@@ -25,6 +25,9 @@ const setLanguage = (data: string) => {
 const setSavedLocation = (data: Array<SavedAddressType>) => {
   return {type: types.SAVED_LOCATION, payload: data};
 };
+const setUserType = (data: string) => {
+  return {type: types.USER_TYPE, payload: data};
+};
 
 const ACTIONS = {
   setAppTheme,
@@ -34,7 +37,8 @@ const ACTIONS = {
   setUserLoginDATA,
   setWalletAmount,
   setLanguage,
-  setSavedLocation
+  setSavedLocation,
+  setUserType
 };
 
 export default ACTIONS;

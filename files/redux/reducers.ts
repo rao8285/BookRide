@@ -1,4 +1,5 @@
 import { THEME_TYPES } from '../components/Hooks/useDefaultTheme';
+import { USER_TYPES } from '../components/Usertype';
 import { SavedAddressType } from '../components/Utilities/CommonTypes';
 import { LANGUAGE_TYPE } from '../language/LANGUAGE_TYPE';
 import types from './constants';
@@ -11,7 +12,8 @@ export const initialState = {
   hasLocation: false,
   walletAmount: 0,
   language: LANGUAGE_TYPE.EN,
-  savedLocation: Array<SavedAddressType>
+  savedLocation: [],
+  userType: ''
 };
 
 const rootReducer = (
@@ -35,6 +37,8 @@ const rootReducer = (
       return {...state, language: action.payload};
     case types.SAVED_LOCATION:
       return {...state, savedLocation: action.payload};
+    case types.USER_TYPE:
+      return {...state, userType: action.payload};
     default:
       return state;
   }

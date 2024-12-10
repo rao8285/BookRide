@@ -25,7 +25,8 @@ import AppPicker from '../../components/Utilities/AppPicker';
 import moment from 'moment';
 import DestinationMap from '../Home/DestinationMap';
 import CancelRide from '../../components/CancelRide';
-import { RideAddressDetailsType } from '../../components/Utilities/CommonTypes';
+import {RideAddressDetailsType} from '../../components/Utilities/CommonTypes';
+import useQuery, {POSTDATA, TABLES} from '../../components/Hooks/useQuery';
 
 const {RideTypes, Booked} = AllData;
 
@@ -165,6 +166,7 @@ const BookRide = ({navigation, route}: any) => {
 
   const {APP_THEME, BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
     useAppTheme();
+  const {getDBdata, postDBdata} = useQuery();
   const {current, destinationAddress} = RideAddressDetails;
 
   const handleBack = () => {
@@ -174,6 +176,26 @@ const BookRide = ({navigation, route}: any) => {
     } else {
       navigation?.goBack();
     }
+  };
+
+  const handlePostData = () => {
+    const data: POSTDATA = {
+      customerAddress: RideAddressDetails.currentAddress,
+      customerCoordinates: {
+        latitude: RideAddressDetails.current.latitude,
+        longitude: RideAddressDetails.current.longitude,
+      },
+      destinationCoordinates: {
+        latitude: RideAddressDetails.destination.latitude,
+        longitude: RideAddressDetails.destination.longitude,
+      },
+      customerName: 'Cyber Vision Infotech',
+      destinationAddress: RideAddressDetails.destinationAddress.fullAddress,
+      price: RideTypes[rideSelected - 1].price,
+      vehicleType: RideTypes[rideSelected - 1].name,
+    };
+    // getDBdata(TABLES.BOOKINGS)
+    postDBdata(TABLES.BOOKINGS,data).then((res) => console.log(res))
   };
 
   const Pickup = () => {
@@ -382,7 +404,8 @@ const BookRide = ({navigation, route}: any) => {
             </View>
           )}
           <AppButton
-            onPress={() => setSearchStart(true)}
+            onPress={handlePostData}
+            // onPress={() => setSearchStart(true)}
             titleText={'Book GoRide ' + RideTypes[rideSelected - 1]?.name}
             w={'contain'}
             padV={15}

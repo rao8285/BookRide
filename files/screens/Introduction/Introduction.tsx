@@ -17,11 +17,14 @@ import {THEME_TYPES} from '../../components/Hooks/useDefaultTheme';
 import AppText from '../../components/Utilities/AppText';
 import {COLORS, DIMENSIONS} from '../../constants';
 import AppButton from '../../components/Utilities/AppButton';
+import {navigate} from '../../components/Utilities/Functions/NavigationUtil';
+import {USER_TYPES} from '../../components/Usertype';
 
-const Introduction = ({navigation}: any) => {
+const Introduction = () => {
   const {SECONDARY_BACKGROUND_THEME, BACKGROUND_THEME, APP_THEME} =
     useAppTheme();
   const appTheme = useSelector((state: any) => state.appTheme);
+  const userType = useSelector((state: any) => state.userType);
 
   const isDark =
     appTheme == THEME_TYPES.SYSTEM ? appTheme == THEME_TYPES.DARK : false;
@@ -56,6 +59,10 @@ const Introduction = ({navigation}: any) => {
       flatListRef.current &&
         flatListRef.current?.scrollToIndex({index: newIndex, animated: true});
     }
+  };
+
+  const navigation = () => {
+    navigate(userType == '' ? 'Usertype' : 'BottomTabs');
   };
 
   const renderItem = ({_, index}: any) => {
@@ -132,7 +139,7 @@ const Introduction = ({navigation}: any) => {
         ]}>
         {current <= 2 && (
           <AppButton
-            onPress={() => navigation?.navigate('SignUp')}
+            onPress={navigation}
             titleText="Skip"
             w={'half'}
             bgColor={
@@ -145,9 +152,7 @@ const Introduction = ({navigation}: any) => {
         )}
         <AppButton
           onPress={() =>
-            current == 3
-              ? navigation?.navigate('SignUp')
-              : setCurrent(current + 1)
+            current == 3 ? navigation() : setCurrent(current + 1)
           }
           titleText={current == 3 ? `Let's Get Started` : 'Continue'}
           w={current == 3 ? 'full' : 'half'}

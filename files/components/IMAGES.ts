@@ -22,4 +22,8 @@ export default {
     Intro1Dark: require('../assets/Intro1Dark.png'),
     Intro2Dark: require('../assets/Intro2Dark.png'),
     Intro3Dark: require('../assets/Intro3Dark.png'),
+    RiderTypeDark: require('../assets/RiderTypeDark.png'),
+    RiderTypeLight: require('../assets/RiderTypeLight.png'),
+    CustomerTypeDark: require('../assets/CustomerTypeDark.png'),
+    CustomerTypeLight: require('../assets/CustomerTypeLight.png'),
 }

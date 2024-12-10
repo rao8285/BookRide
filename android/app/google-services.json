@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "730774945097",
+    "firebase_url": "https://ride-booking-c4f2b-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "ride-booking-c4f2b",
+    "storage_bucket": "ride-booking-c4f2b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:730774945097:android:c8126d1ca3e94f8f89ee98",
+        "android_client_info": {
+          "package_name": "com.pickaride"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmC0plJVUsOdGYBeCoKiJiorY99EbVukU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

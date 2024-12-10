@@ -13,13 +13,13 @@ export default [
     title: 'Choose Your Ride - Tailored to Your Needs',
     desc: `Select your prefer mode of Transporatation and order a ride with just a few more taps`,
     light: IMAGES.Intro2Light,
-    dark: IMAGES.Intro1Dark,
+    dark: IMAGES.Intro2Dark,
   },
   {
     id: 2,
     title: 'Secure Payments & Seamless Transactions',
     desc: `Say hello to convinience payments. Pay for your rides securely using GoRide Wallet, Cards, UPI payment`,
     light: IMAGES.Intro3Light,
-    dark: IMAGES.Intro1Dark,
+    dark: IMAGES.Intro3Dark,
   },
 ];

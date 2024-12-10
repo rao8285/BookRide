@@ -1,14 +1,14 @@
 import React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
-import {NavigationRef} from './files/constants/DIMENSIONS';
 import Router from './files/navigation/Router';
 import useDefaultTheme from './files/components/Hooks/useDefaultTheme';
+import { navigationRef } from './files/components/Utilities/Functions/NavigationUtil';
 
 const App = () => {
   useDefaultTheme();
 
   return (
-    <NavigationContainer ref={NavigationRef}>
+    <NavigationContainer ref={navigationRef}>
       <Router />
     </NavigationContainer>
   );

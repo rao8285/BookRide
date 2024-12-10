@@ -1,15 +1,20 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Home from '../screens/Home/Home';
+import RiderHome from '../screens/RiderHome/Home';
 import Activity from '../screens/Activity/Activity';
 import Account from '../screens/Account/Account';
 import AppIcon from '../components/Utilities/AppIcon';
 import useAppTheme from '../components/Hooks/useAppTheme';
 import {COLORS} from '../constants';
 import AppText from '../components/Utilities/AppText';
+import {useSelector} from 'react-redux';
+import {USER_TYPES} from '../components/Usertype';
 
 const BottomTabs = () => {
   const Tab = createBottomTabNavigator();
   const {APP_THEME, BACKGROUND_THEME} = useAppTheme();
+
+  const userType = useSelector((state: any) => state.userType);
   // Reusable function to generate screen options
   const getScreenOptions = (iconName: string, iconType: any) => ({
     tabBarLabelStyle: {color: APP_THEME},
@@ -42,16 +47,26 @@ const BottomTabs = () => {
         },
         animation: 'shift',
       }}>
-      <Tab.Screen
-        name="Home"
-        component={Home}
-        options={getScreenOptions('home', 'fontAwesome5')}
-      />
-      <Tab.Screen
-        name="Activity"
-        component={Activity}
-        options={getScreenOptions('filetext1', 'AntDesign')}
-      />
+      {userType == USER_TYPES.CUSTOMER ? (
+        <>
+          <Tab.Screen
+            name="Home"
+            component={Home}
+            options={getScreenOptions('home', 'fontAwesome5')}
+          />
+          <Tab.Screen
+            name="Activity"
+            component={Activity}
+            options={getScreenOptions('filetext1', 'AntDesign')}
+          />
+        </>
+      ) : (
+        <Tab.Screen
+          name="RiderHome"
+          component={RiderHome}
+          options={getScreenOptions('home', 'fontAwesome5')}
+        />
+      )}
       <Tab.Screen
         name="Account"
         component={Account}

@@ -7,4 +7,5 @@ export default {
     LANGUAGE: 'LANGUAGE',
     SYSTEM_THEME: 'SYSTEM_THEME',
     SAVED_LOCATION: 'SAVED_LOCATION',
+    USER_TYPE: 'USER_TYPE',
   };

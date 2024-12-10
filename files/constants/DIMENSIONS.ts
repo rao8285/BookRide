@@ -12,7 +12,6 @@ export const DIMENSIONS = {
 
 export const PLATFORM_IOS = Platform.OS == 'ios';
 
-export const NavigationRef = createNavigationContainerRef();
 
 export const dispatch = store.dispatch;
 
