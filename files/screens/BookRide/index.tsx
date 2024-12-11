@@ -193,9 +193,11 @@ const BookRide = ({navigation, route}: any) => {
       destinationAddress: RideAddressDetails.destinationAddress.fullAddress,
       price: RideTypes[rideSelected - 1].price,
       vehicleType: RideTypes[rideSelected - 1].name,
+      status: 'not_booked',
+      customerNumber: 9876543210
     };
     // getDBdata(TABLES.BOOKINGS)
-    postDBdata(TABLES.BOOKINGS,data).then((res) => console.log(res))
+    postDBdata(TABLES.BOOKINGS,data)
   };
 
   const Pickup = () => {
