@@ -64,7 +64,19 @@ const BottomTabs = () => {
         <Tab.Screen
           name="RiderHome"
           component={RiderHome}
-          options={getScreenOptions('home', 'fontAwesome5')}
+          options={{
+            tabBarLabelStyle: {color: APP_THEME},
+            tabBarLabel: 'Home',
+            tabBarIcon: ({focused, size}: any) => (
+              <AppIcon
+                name={'home'}
+                size={size}
+                type={'FontAwesome5'}
+                color={focused ? APP_THEME : COLORS.LIGHT_GREY}
+                style={{marginTop: -5}}
+              />
+            ),
+          }}
         />
       )}
       <Tab.Screen

@@ -27,6 +27,8 @@ import DestinationMap from '../Home/DestinationMap';
 import CancelRide from '../../components/CancelRide';
 import {RideAddressDetailsType} from '../../components/Utilities/CommonTypes';
 import useQuery, {POSTDATA, TABLES} from '../../components/Hooks/useQuery';
+import IMAGES from '../../components/IMAGES';
+import {goBack} from '../../components/Utilities/Functions/NavigationUtil';
 
 const {RideTypes, Booked} = AllData;
 
@@ -156,6 +158,8 @@ const BookRide = ({navigation, route}: any) => {
   const [openRide, setOpenRide] = useState(false);
   const [searchStart, setSearchStart] = useState(false);
   const [openCal, setOpenCal] = useState(false);
+  const [rideDetails, setRideDetails] = useState<POSTDATA>();
+  const [rideBooked, setRideBooked] = useState(false);
   const [timeSelected, setTimeSelected] = useState({
     hours: 0,
     min: 0,
@@ -166,9 +170,24 @@ const BookRide = ({navigation, route}: any) => {
 
   const {APP_THEME, BACKGROUND_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} =
     useAppTheme();
-  const {getDBdata, postDBdata} = useQuery();
+  const {getConstantDBdata, postDBdata} = useQuery();
   const {current, destinationAddress} = RideAddressDetails;
 
+  useEffect(() => {
+    const unsubscribe = getConstantDBdata(TABLES.BOOKINGS, (snapshot: any) => {
+      if (snapshot.data().status == 'booked') {
+        setRideDetails(snapshot.data());
+        setRideBooked(true);
+      }
+    });
+
+    return () => {
+      // Ensure proper cleanup to avoid memory leaks
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
+  }, []);
   const handleBack = () => {
     if (openRide) {
       setOpenRide(false);
@@ -194,10 +213,13 @@ const BookRide = ({navigation, route}: any) => {
       price: RideTypes[rideSelected - 1].price,
       vehicleType: RideTypes[rideSelected - 1].name,
       status: 'not_booked',
-      customerNumber: 9876543210
+      customerNumber: 9876543210,
     };
     // getDBdata(TABLES.BOOKINGS)
-    postDBdata(TABLES.BOOKINGS,data)
+    postDBdata(TABLES.BOOKINGS, data).then(() => {
+      setOpenRide(false);
+      setSearchStart(true);
+    });
   };
 
   const Pickup = () => {
@@ -418,20 +440,21 @@ const BookRide = ({navigation, route}: any) => {
   };
 
   const Searching = () => {
-    const [rideBooked, setRideBooked] = useState(false);
+    // const [rideBooked, setRideBooked] = useState(false);
 
-    useEffect(() => {
-      const id = setTimeout(() => {
-        if (!openCancel) {
-          setRideBooked(true);
-        }
-      }, 5000);
-      return () => clearTimeout(id);
-    }, [openCancel]);
+    // useEffect(() => {
+    //   const id = setTimeout(() => {
+    //     if (!openCancel) {
+    //       setRideBooked(true);
+    //     }
+    //   }, 5000);
+    //   return () => clearTimeout(id);
+    // }, [openCancel]);
 
-    const randomNumer = Math.floor(Math.random() * Booked.length);
-    const {image, phoneNumber, rating, riderName, vehicle, vehicleType} =
-      Booked[randomNumer];
+    // const randomNumer = Math.floor(Math.random() * Booked.length);
+    // const {image, phoneNumber, rating, riderName, vehicle, vehicleType} =
+    //   Booked[randomNumer];
+
     return (
       <View
         style={[
@@ -459,7 +482,11 @@ const BookRide = ({navigation, route}: any) => {
             />
             <AppText
               type="normal"
-              value={vehicle.vehicleName + ' - ' + vehicle.vehicleNumber}
+              value={
+                rideDetails?.vehicle?.vehicleName +
+                ' - ' +
+                rideDetails?.vehicle?.vehicleNumber
+              }
               color={COLORS.LIGHT_GREY}
             />
             <View
@@ -474,11 +501,18 @@ const BookRide = ({navigation, route}: any) => {
             <View
               style={[PredefinedStyles.rowStyle, {width: SCREEN_WIDTH * 0.8}]}>
               <AppImage
-                source={{uri: image}}
+                source={
+                  rideDetails?.vehicle?.vehicleImage
+                    ? {uri: rideDetails?.vehicle?.vehicleImage}
+                    : IMAGES.HatchBack
+                }
                 style={{width: 40, height: 40, borderRadius: 40}}
               />
               <View style={{width: '80%', marginLeft: 20}}>
-                <AppText type="SubHeading" value={riderName} />
+                <AppText
+                  type="SubHeading"
+                  value={rideDetails?.riderName ?? 'Test'}
+                />
                 <View
                   style={[
                     PredefinedStyles.rowStyle,
@@ -498,7 +532,7 @@ const BookRide = ({navigation, route}: any) => {
                     />
                     <AppText
                       type="normal"
-                      value={rating + ''}
+                      value={rideDetails?.riderRating + ''}
                       color={COLORS.LIGHT_GREY}
                     />
                   </View>
@@ -516,7 +550,7 @@ const BookRide = ({navigation, route}: any) => {
                     />
                     <AppText
                       type="normal"
-                      value={phoneNumber}
+                      value={'91 ' + rideDetails?.riderNumber}
                       color={COLORS.LIGHT_GREY}
                     />
                   </View>
@@ -690,7 +724,16 @@ const BookRide = ({navigation, route}: any) => {
         timeSelected={timeSelected}
       />
       <CancelRide
-        handleClose={() => setOpenCancel(false)}
+        handleClose={() => {
+          const postData: POSTDATA | any = {
+            ...rideDetails,
+            status: 'user_cancelled',
+          };
+          postDBdata(TABLES.BOOKINGS, postData).then(() => {
+            setOpenCancel(false);
+            goBack();
+          });
+        }}
         open={openCancel}
         setReason={setReason}
         reason={reason}

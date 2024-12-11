@@ -1,7 +1,10 @@
 import {Image, StyleSheet, Text, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import Wrapper from '../../components/Wrapper';
-import {AddressTypes} from '../../components/Utilities/CommonTypes';
+import {
+  AddressTypes,
+  RideAddressDetailsType,
+} from '../../components/Utilities/CommonTypes';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import CurrentMap from '../Home/CurrentMap';
 import ModalContainer from '../../components/ModalContainer';
@@ -12,17 +15,23 @@ import PredefinedStyles from '../../components/Utilities/styles/PredefinedStyles
 import StoD from './StoD';
 import AppButton from '../../components/Utilities/AppButton';
 import useQuery, {POSTDATA, TABLES} from '../../components/Hooks/useQuery';
-import IMAGES from '../../components/IMAGES';
+
 import calculateDistance from '../../components/Utilities/Functions/calculateDistance';
 import AllData from '../Activity/AllData';
+
+import {LatLng} from 'react-native-maps';
+import {navigate} from '../../components/Utilities/Functions/NavigationUtil';
+import LocationModal from '../Home/LocationModal';
+import {useSelector} from 'react-redux';
 
 const Home = () => {
   const {APP_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
   const {postDBdata, getConstantDBdata} = useQuery();
 
+  const hasLocation = useSelector((state: any) => state.hasLocation);
   const [newRide, setNewRide] = useState(false);
-  const [rideAccepted, setRideAccepted] = useState(false);
-  const [rideDetails, setRideDetails] = useState<POSTDATA>();
+  const [rideDetails, setRideDetails] = useState<POSTDATA | any>();
+
   const [riderAddress, setriderAddress] = useState<AddressTypes>({
     address: 'Current Location',
     latitude: 0,
@@ -31,7 +40,7 @@ const Home = () => {
 
   useEffect(() => {
     const unsubscribe = getConstantDBdata(TABLES.BOOKINGS, (snapshot: any) => {
-      if (snapshot.data().status == 'not_booked') {
+      if (snapshot.data().status == 'not_booked' && hasLocation) {
         setRideDetails(snapshot.data());
         setNewRide(true);
       }
@@ -45,17 +54,74 @@ const Home = () => {
     };
   }, []);
 
+  const getBoundingRegion = useCallback((current: LatLng, dest: LatLng) => {
+    const latMin = Math.min(current.latitude, dest.latitude);
+    const latMax = Math.max(current.latitude, dest.latitude);
+    const lngMin = Math.min(current.longitude, dest.longitude);
+    const lngMax = Math.max(current.longitude, dest.longitude);
+
+    const latitudeDelta = (latMax - latMin) * 1.5;
+    const longitudeDelta = (lngMax - lngMin) * 1.5;
+
+    const centerLatitude = (latMax + latMin) / 2;
+    const centerLongitude = (lngMax + lngMin) / 2;
+    return {
+      latitude: centerLatitude,
+      longitude: centerLongitude,
+      latitudeDelta,
+      longitudeDelta,
+    };
+  }, []);
+
   const acceptPostData = () => {
     const riderDetails = AllData.Booked.filter(
       item => item.vehicleType == rideDetails?.vehicleType,
     );
-    const data: POSTDATA | any = {
+    const delta = getBoundingRegion(
+      {
+        latitude: riderAddress.latitude,
+        longitude: riderAddress.longitude,
+      },
+      rideDetails?.customerCoordinates,
+    );
+
+    const postData: POSTDATA = {
       ...rideDetails,
       ...riderDetails[0],
       status: 'booked',
+      vehicle: {
+        vehicleName: rideDetails[0]?.vehicle?.vehicleName,
+        vehicleNumber: rideDetails[0]?.vehicle?.vehicleNumber,
+        vehicleImage: rideDetails[0]?.vehicle?.image,
+      },
     };
-    console.log('FINAL', data,riderDetails);
-    // postDBdata(TABLES.BOOKINGS, data);
+    postDBdata(TABLES.BOOKINGS, postData).then(() => {
+      const finalData: any = {
+        destination: {
+          latitude: riderAddress.latitude,
+          longitude: riderAddress.longitude,
+          latitudeDelta: delta.latitudeDelta,
+          longitudeDelta: delta.longitudeDelta,
+        },
+        region: delta,
+        currentAddress: rideDetails?.customerAddress,
+        current: {
+          latitude: rideDetails.customerCoordinates.latitude,
+          longitude: rideDetails.customerCoordinates.longitude,
+          latitudeDelta: delta.latitudeDelta,
+          longitudeDelta: delta.longitudeDelta,
+        },
+        destinationAddress: {
+          name: '',
+          fullAddress: rideDetails?.destinationAddress,
+        },
+      };
+      navigate('RideBooked', {
+        rideDetails,
+        fullRideDetails: finalData,
+        riderDetails: riderAddress,
+      });
+    });
   };
   const rejectPostData = () => {
     const data: POSTDATA | any = {
@@ -201,63 +267,6 @@ const Home = () => {
     );
   };
 
-  const RideAccept = () => {
-    return (
-      <View style={{paddingHorizontal: 10}}>
-        <View
-          style={[
-            PredefinedStyles.rowStyle,
-            {justifyContent: 'space-between'},
-          ]}>
-          <View
-            style={[PredefinedStyles.rowStyle, {justifyContent: 'flex-start'}]}>
-            <Image
-              source={IMAGES.Profile}
-              style={{width: 30, height: 30, borderRadius: 20, marginRight: 10}}
-            />
-            <View style={{width: '70%'}}>
-              <AppText
-                type="SubHeading"
-                value={rideDetails?.customerName ?? 'Test'}
-              />
-              <View
-                style={[
-                  styles.contain,
-                  {backgroundColor: SECONDARY_BACKGROUND_THEME, width: '20%'},
-                ]}>
-                <AppIcon
-                  name="star"
-                  size={10}
-                  type="AntDesign"
-                  color={COLORS.GREEN}
-                  mR={5}
-                />
-                <AppText type="normal" value="4.0" />
-              </View>
-            </View>
-          </View>
-          <AppIcon
-            name="phone"
-            size={16}
-            type="MaterialCommunityIcons"
-            color={APP_THEME}
-            roundBackground="#34C75920"
-            bW={0}
-            roundIcon
-          />
-        </View>
-        <View
-          style={{
-            width: '100%',
-            height: 0.5,
-            backgroundColor: COLORS.LIGHT_GREY,
-            marginVertical: 10,
-          }}
-        />
-      </View>
-    );
-  };
-
   return (
     <Wrapper>
       <CurrentMap setCurrentAddress={setriderAddress} />
@@ -269,15 +278,7 @@ const Home = () => {
         position="bottom">
         <RideContainer />
       </ModalContainer>
-      <ModalContainer
-        handleModal={() => setRideAccepted(false)}
-        backDropStyle={{backgroundColor: '#00000029'}}
-        mainViewStyle={{width: '100%', height: 'auto'}}
-        openModal={rideAccepted}
-        closeButton={false}
-        position="bottom">
-        <RideAccept />
-      </ModalContainer>
+      <LocationModal />
     </Wrapper>
   );
 };

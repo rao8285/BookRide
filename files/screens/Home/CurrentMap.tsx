@@ -98,7 +98,7 @@ const CurrentMap = ({setCurrentAddress}: MapProps) => {
       newRegion.latitude,
       newRegion.longitude,
     );
-    console.log('first', fullAddress);
+    console.log('first', fullAddress,newRegion);
     const address: AddressTypes = {
       address: fullAddress,
       latitude: newRegion.latitude,

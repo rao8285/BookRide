@@ -18,6 +18,7 @@ interface MapProps {
   showLocationView?: boolean;
   RideAddressDetails: RideAddressDetailsType;
   handleBack?: () => void;
+  bottomViewHeight?: number;
 }
 
 type Riders = {
@@ -33,6 +34,7 @@ const DestinationMap = ({
   showBack = false,
   showLocationView = false,
   handleBack,
+  bottomViewHeight = 0,
 }: MapProps) => {
   const [resetCurrent, setResetCurrent] = useState(true);
   const [locationViewHeight, setLocViewHeight] = useState(50);
@@ -60,13 +62,19 @@ const DestinationMap = ({
             top: locationViewHeight + 70,
             bottom: 50,
             left: 50,
-            right: 50,
+            right: bottomViewHeight + 50,
           },
           animated: true,
         },
       );
     }
-  }, [mapRef, rideData, showLocationView, locationViewHeight]);
+  }, [
+    mapRef,
+    rideData,
+    showLocationView,
+    locationViewHeight,
+    bottomViewHeight,
+  ]);
   useEffect(() => {
     setRideData(RideAddressDetails);
     setTimeout(() => {

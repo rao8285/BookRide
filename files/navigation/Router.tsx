@@ -12,6 +12,7 @@ import SavedAddress from '../screens/SavedAddress/SavedAddress';
 import Introduction from '../screens/Introduction/Introduction';
 import Usertype from '../components/Usertype';
 import RiderSignUp from '../screens/Onboarding/RiderSignUp';
+import RideBooked from '../screens/RiderHome/RideBooked';
 
 const Router = () => {
   const Stack = createStackNavigator();
@@ -31,6 +32,7 @@ const Router = () => {
       <Stack.Screen name="Payment" component={Payment} />
       <Stack.Screen name="PaymentMethod" component={PaymentMethod} />
       <Stack.Screen name="Appearance" component={Appearance} />
+      <Stack.Screen name="RideBooked" component={RideBooked} />
       <Stack.Screen name="SavedAddress" component={SavedAddress} />
     </Stack.Navigator>
   );
