@@ -28,7 +28,7 @@ export type Type = {
 const RideTypes: Array<Type> = [
   {
     id: 1,
-    name: 'Hatchback',
+    name: 'HatchBack',
     time: 4,
     Passengers: 4,
     price: 500,

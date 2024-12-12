@@ -28,7 +28,12 @@ import CancelRide from '../../components/CancelRide';
 import {RideAddressDetailsType} from '../../components/Utilities/CommonTypes';
 import useQuery, {POSTDATA, TABLES} from '../../components/Hooks/useQuery';
 import IMAGES from '../../components/IMAGES';
-import {goBack} from '../../components/Utilities/Functions/NavigationUtil';
+import {
+  goBack,
+  navigate,
+} from '../../components/Utilities/Functions/NavigationUtil';
+import calculateDistance from '../../components/Utilities/Functions/calculateDistance';
+import formatTime from '../../components/Utilities/Functions/formatTime';
 
 const {RideTypes, Booked} = AllData;
 
@@ -160,6 +165,7 @@ const BookRide = ({navigation, route}: any) => {
   const [openCal, setOpenCal] = useState(false);
   const [rideDetails, setRideDetails] = useState<POSTDATA>();
   const [rideBooked, setRideBooked] = useState(false);
+  const [rideCompleted, setRideCompleted] = useState(false);
   const [timeSelected, setTimeSelected] = useState({
     hours: 0,
     min: 0,
@@ -178,6 +184,9 @@ const BookRide = ({navigation, route}: any) => {
       if (snapshot.data().status == 'booked') {
         setRideDetails(snapshot.data());
         setRideBooked(true);
+      }
+      if (snapshot.data().status == 'ride_completed') {
+        setRideCompleted(true);
       }
     });
 
@@ -686,6 +695,103 @@ const BookRide = ({navigation, route}: any) => {
     );
   };
 
+  const Completed = () => {
+    const destinationDistance = calculateDistance(
+      rideDetails?.customerCoordinates.latitude ?? 0,
+      rideDetails?.customerCoordinates.longitude ?? 0,
+      rideDetails?.destinationCoordinates.latitude ?? 0,
+      rideDetails?.destinationCoordinates.longitude ?? 0,
+    );
+
+    const destinationTime = formatTime(destinationDistance / 40);
+    return (
+      <View
+        style={[
+          styles.bottom,
+          {
+            height: SCREEN_HEIGHT * 0.4,
+            paddingBottom: 50,
+            backgroundColor: BACKGROUND_THEME,
+          },
+        ]}>
+        <View
+          style={{
+            position: 'absolute',
+            left: '45%',
+            width: '15%',
+            top: -DIMENSIONS.SCREEN_WIDTH * 0.1,
+          }}>
+          <AppIcon
+            name="location-pin"
+            type="MaterialIcons"
+            size={35}
+            color={COLORS.WHITE}
+            roundBackground={COLORS.RED}
+            roundIcon
+          />
+        </View>
+        <AppText
+          type="Heading"
+          value="You have arrived"
+          textAlign="center"
+          marginTop={20}
+        />
+        <View
+          style={{
+            width: '100%',
+            height: 0.5,
+            backgroundColor: COLORS.LIGHT_GREY,
+            marginVertical: 5,
+          }}
+        />
+        <View style={{width: '80%', alignSelf: 'center'}}>
+          <AppText
+            type="SubHeading"
+            value={destinationAddress.name}
+            textAlign="center"
+          />
+          <AppText
+            type="normal"
+            value={destinationAddress.fullAddress}
+            textAlign="center"
+            color={COLORS.LIGHT_GREY}
+          />
+        </View>
+        <View
+          style={{
+            justifyContent: 'space-between',
+            ...PredefinedStyles.rowStyle,
+            marginVertical: 10,
+          }}>
+          <View>
+            <AppText type="normal" value="Distance" color={COLORS.LIGHT_GREY} />
+            <AppText type="normal" value="Duration" color={COLORS.LIGHT_GREY} />
+            <AppText
+              type="normal"
+              value="Amount to Pay"
+              color={COLORS.LIGHT_GREY}
+            />
+          </View>
+          <View>
+            <AppText type="normal" value={destinationDistance + ' km'} />
+            <AppText type="normal" value={destinationTime} />
+            <AppText type="normal" value={'Rs ' + rideDetails?.price} />
+          </View>
+        </View>
+        <AppButton
+          onPress={() =>
+            navigate('Payment', {
+              amount: rideDetails?.price,
+              screen: 'RideCompleted',
+              rideDetails,
+            })
+          }
+          titleText="Make Payment"
+        />
+      </View>
+    );
+  };
+
   return (
     <>
       <Wrapper
@@ -713,6 +819,8 @@ const BookRide = ({navigation, route}: any) => {
           ) : (
             <Scheduling />
           )
+        ) : rideCompleted ? (
+          <Completed />
         ) : (
           <OpenRide />
         )}
@@ -729,6 +837,7 @@ const BookRide = ({navigation, route}: any) => {
             ...rideDetails,
             status: 'user_cancelled',
           };
+          console.log(postData);
           postDBdata(TABLES.BOOKINGS, postData).then(() => {
             setOpenCancel(false);
             goBack();

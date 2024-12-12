@@ -20,6 +20,7 @@ import ModalContainer from '../../components/ModalContainer';
 import {dispatch} from '../../constants/DIMENSIONS';
 import ACTIONS from '../../redux/actions';
 import {useSelector} from 'react-redux';
+import useQuery, {POSTDATA, TABLES} from '../../components/Hooks/useQuery';
 
 type TypesType = {
   id: number;
@@ -51,11 +52,25 @@ const Types: Array<TypesType> = [
 ];
 
 const Payment = ({navigation, route}: any) => {
-  const {amount, screen} = route?.params;
+  const {amount, screen, rideDetails} = route?.params;
   const {APP_THEME, SECONDARY_BACKGROUND_THEME, TEXT_THEME} = useAppTheme();
   const walletAmount = useSelector((state: any) => state.walletAmount);
   const [selected, setSelected] = useState(-1);
   const [open, setOpen] = useState(false);
+
+  const {postDBdata} = useQuery();
+
+  const handleFinal = () => {
+    const postData: POSTDATA = {
+      ...rideDetails,
+      status: 'payment_completed',
+    };
+    postDBdata(TABLES.BOOKINGS, postData)
+      .then(() => {
+        navigation?.navigate('BottomTabs', {screen: 'Home'});
+      })
+      .catch(er => console.log(er, 'ER ON POST'));
+  };
 
   return (
     <Wrapper
@@ -115,7 +130,13 @@ const Payment = ({navigation, route}: any) => {
         buttonProps={{
           disabled: selected == -1,
         }}
-        onPress={() => setOpen(true)}
+        onPress={() => {
+          screen == 'TopUp'
+            ? setOpen(true)
+            : screen == 'RideCompleted'
+            ? handleFinal()
+            : navigation?.navigate('BottomTabs', {screen: 'Account'});
+        }}
         titleText={
           'Confirm ' +
           (screen == 'TopUp' ? 'Top Up - Rs ' : 'Payment - Rs ') +

@@ -87,41 +87,47 @@ const Home = () => {
 
     const postData: POSTDATA = {
       ...rideDetails,
-      ...riderDetails[0],
       status: 'booked',
+      riderName: riderDetails[0]?.riderName,
+      riderNumber: riderDetails[0]?.phoneNumber,
+      riderRating: riderDetails[0]?.rating,
       vehicle: {
-        vehicleName: rideDetails[0]?.vehicle?.vehicleName,
-        vehicleNumber: rideDetails[0]?.vehicle?.vehicleNumber,
-        vehicleImage: rideDetails[0]?.vehicle?.image,
+        vehicleName: riderDetails[0]?.vehicle?.vehicleName,
+        vehicleNumber: riderDetails[0]?.vehicle?.vehicleNumber,
+        vehicleImage: riderDetails[0]?.image,
       },
     };
-    postDBdata(TABLES.BOOKINGS, postData).then(() => {
-      const finalData: any = {
-        destination: {
-          latitude: riderAddress.latitude,
-          longitude: riderAddress.longitude,
-          latitudeDelta: delta.latitudeDelta,
-          longitudeDelta: delta.longitudeDelta,
-        },
-        region: delta,
-        currentAddress: rideDetails?.customerAddress,
-        current: {
-          latitude: rideDetails.customerCoordinates.latitude,
-          longitude: rideDetails.customerCoordinates.longitude,
-          latitudeDelta: delta.latitudeDelta,
-          longitudeDelta: delta.longitudeDelta,
-        },
-        destinationAddress: {
-          name: '',
-          fullAddress: rideDetails?.destinationAddress,
-        },
-      };
-      navigate('RideBooked', {
-        rideDetails,
-        fullRideDetails: finalData,
-        riderDetails: riderAddress,
-      });
-    });
+    console.log(postData);
+    postDBdata(TABLES.BOOKINGS, postData)
+      .then(() => {
+        const finalData: any = {
+          destination: {
+            latitude: rideDetails.customerCoordinates.latitude,
+            longitude: rideDetails.customerCoordinates.longitude,
+            latitudeDelta: delta.latitudeDelta,
+            longitudeDelta: delta.longitudeDelta,
+          },
+          region: delta,
+          currentAddress: rideDetails?.customerAddress,
+          current: {
+            latitude: riderAddress.latitude,
+            longitude: riderAddress.longitude,
+            latitudeDelta: delta.latitudeDelta,
+            longitudeDelta: delta.longitudeDelta,
+          },
+          destinationAddress: {
+            name: '',
+            fullAddress: rideDetails?.destinationAddress,
+          },
+        };
+        setNewRide(false)
+        navigate('RideBooked', {
+          rideDetails,
+          fullRideDetails: finalData,
+          riderDetails: riderAddress,
+        });
+      })
+      .catch(er => console.log(er, 'ER ON POST'));
   };
   const rejectPostData = () => {
     const data: POSTDATA | any = {
@@ -269,12 +275,15 @@ const Home = () => {
 
   return (
     <Wrapper>
-      <CurrentMap setCurrentAddress={setriderAddress} />
+      <View style={StyleSheet.absoluteFill}>
+        <CurrentMap setCurrentAddress={setriderAddress} />
+      </View>
       <ModalContainer
-        handleModal={() => setNewRide(false)}
+        handleModal={rejectPostData}
         backDropStyle={{backgroundColor: '#00000029'}}
         mainViewStyle={{width: '90%', bottom: 25, height: 'auto'}}
         openModal={newRide}
+        closeButton={false}
         position="bottom">
         <RideContainer />
       </ModalContainer>

@@ -91,7 +91,7 @@ const TopUp = ({navigation, route}: any) => {
       </View>
       <AppButton
         onPress={() =>
-          navigation.navigate('Payment', {amount: input, screen: 'TopUp'})
+          navigation.navigate('Payment', {amount: input, screen: 'TopUp', rideDetails: {}})
         }
         titleText="Continue"
         mV={20}

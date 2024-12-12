@@ -1,4 +1,4 @@
-import {ColorValue, TextStyle, View} from 'react-native';
+import {ColorValue, TextStyle, View, ViewStyle} from 'react-native';
 import React, {FC} from 'react';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -25,6 +25,7 @@ export type AppIconTypes = {
   bC?: ColorValue;
   roundBackground?: ColorValue;
   bW?: number;
+  roundStyle?: ViewStyle
 };
 
 const AppIcon: FC<AppIconTypes> = ({
@@ -41,6 +42,7 @@ const AppIcon: FC<AppIconTypes> = ({
   bW,
   roundIcon = false,
   roundBackground,
+  roundStyle
 }) => {
   const {TEXT_THEME,BACKGROUND_THEME} = useAppTheme();
   return (
@@ -52,6 +54,7 @@ const AppIcon: FC<AppIconTypes> = ({
           borderWidth: bW ?? 1,
           borderColor: bC ?? color,
           backgroundColor: roundBackground ?? BACKGROUND_THEME,
+          ...roundStyle
         },
       ]}>
       {type == 'AntDesign' ? (

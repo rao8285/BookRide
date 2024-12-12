@@ -18,7 +18,7 @@ export type POSTDATA = {
   destinationAddress: string;
   price: number;
   vehicleType: string;
-  status: 'booked' | 'not_booked' | 'rider_cancelled' | 'user_cancelled';
+  status: 'booked' | 'not_booked' | 'rider_cancelled' | 'user_cancelled' | 'ride_completed' | 'payment_completed';
   customerNumber: number
   riderName?: string,
   riderRating?: number,

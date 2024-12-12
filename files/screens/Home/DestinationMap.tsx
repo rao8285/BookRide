@@ -34,7 +34,7 @@ const DestinationMap = ({
   showBack = false,
   showLocationView = false,
   handleBack,
-  bottomViewHeight = 0,
+  bottomViewHeight = 50,
 }: MapProps) => {
   const [resetCurrent, setResetCurrent] = useState(true);
   const [locationViewHeight, setLocViewHeight] = useState(50);

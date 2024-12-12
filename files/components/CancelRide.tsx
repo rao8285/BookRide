@@ -34,7 +34,7 @@ const CancelRide = ({handleClose, open, setReason, reason}: Props) => {
   const {APP_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
 
   const handlePress = () => {
-    cancelled ? handleClose : setCancelled(true);
+    cancelled ? handleClose() : setCancelled(true);
   };
 
   return (
