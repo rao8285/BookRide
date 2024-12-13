@@ -46,7 +46,7 @@ const Types: Array<TypesType> = [
   },
   {
     id: 4,
-    name: 'Cash On Delivery',
+    name: 'Cash',
     image: IMAGES.CashOnDelivery,
   },
 ];

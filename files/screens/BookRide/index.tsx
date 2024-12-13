@@ -184,8 +184,9 @@ const BookRide = ({navigation, route}: any) => {
       if (snapshot.data().status == 'booked') {
         setRideDetails(snapshot.data());
         setRideBooked(true);
-      }
-      if (snapshot.data().status == 'ride_completed') {
+      } else if (snapshot.data().status == 'ride_completed') {
+        setRideBooked(false);
+        setSearchStart(false);
         setRideCompleted(true);
       }
     });
@@ -799,7 +800,9 @@ const BookRide = ({navigation, route}: any) => {
         wrapperStyle={{backgroundColor: BACKGROUND_THEME}}>
         <View
           style={{
-            height: SCREEN_HEIGHT * (searchStart || pickup ? 0.65 : 0.4),
+            height:
+              SCREEN_HEIGHT *
+              (searchStart || pickup || rideCompleted ? 0.65 : 0.4),
             width: SCREEN_WIDTH,
           }}>
           <DestinationMap
