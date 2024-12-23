@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {Linking, ScrollView, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import {COLORS} from '../../constants';
 import Wrapper from '../../components/Wrapper';
@@ -10,7 +10,11 @@ import AppImage from '../../components/Utilities/AppImage';
 import IMAGES from '../../components/IMAGES';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import {AccountOptions, Options} from './AccountOptions';
-import { useSelector } from 'react-redux';
+import {useSelector} from 'react-redux';
+import {navigationRef} from '../../components/Utilities/Functions/NavigationUtil';
+import {CommonActions} from '@react-navigation/native';
+import {dispatch} from '../../constants/DIMENSIONS';
+import ACTIONS from '../../redux/actions';
 
 const Account = ({navigation}: any) => {
   const {APP_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
@@ -18,7 +22,25 @@ const Account = ({navigation}: any) => {
   const walletAmount = useSelector((state: any) => state.walletAmount);
 
   const navigateTO = (name: string) => {
-    navigation.navigate(name, {screen: 'Account'});
+    name == 'Privacy Policy'
+      ? Linking.openURL('https://cybervision-picka.netlify.app/')
+      : name == 'Logout'
+      ? Logout()
+      : navigation.navigate(name, {screen: 'Account'});
+  };
+  const Logout = async () => {
+    dispatch(ACTIONS.setLogout());
+    // await persistor.purge();
+    navigationRef.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [
+          {
+            name: 'Introduction',
+          },
+        ],
+      }),
+    );
   };
 
   return (

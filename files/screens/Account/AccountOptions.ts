@@ -35,16 +35,16 @@ export const AccountOptions: Array<Options> = [
     id: 4,
     iconName: 'filetext1',
     iconType: 'AntDesign',
-    title: 'Help & Support',
+    title: 'Privacy Policy',
     navigateTo: 'Support'
   },
-  {
-    id: 5,
-    iconName: 'staro',
-    iconType: 'AntDesign',
-    title: 'Rate us',
-    navigateTo: 'RateUs'
-  },
+  // {
+  //   id: 5,
+  //   iconName: 'staro',
+  //   iconType: 'AntDesign',
+  //   title: 'Rate us',
+  //   navigateTo: 'RateUs'
+  // },
   {
     id: 6,
     iconName: 'logout',

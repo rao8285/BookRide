@@ -37,7 +37,7 @@ const Usertype = ({navigation}: any) => {
       <TouchableOpacity
         onPress={() => {
           dispatch(ACTIONS.setUserType(USER_TYPES.RIDER));
-          navigation.navigate('RiderSignUp');
+          navigation.navigate('BottomTabs');
         }}
         style={[
           PredefinedStyles.rowStyle,
@@ -66,7 +66,7 @@ const Usertype = ({navigation}: any) => {
       <TouchableOpacity
         onPress={() => {
           dispatch(ACTIONS.setUserType(USER_TYPES.CUSTOMER));
-          navigation.navigate('SignUp');
+          navigation.navigate('BottomTabs');
         }}
         style={[
           PredefinedStyles.rowStyle,

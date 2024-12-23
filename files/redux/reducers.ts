@@ -39,6 +39,8 @@ const rootReducer = (
       return {...state, savedLocation: action.payload};
     case types.USER_TYPE:
       return {...state, userType: action.payload};
+    case types.LOGOUT:
+      return {...initialState};
     default:
       return state;
   }
