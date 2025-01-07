@@ -47,7 +47,7 @@ const CancelRide = ({handleClose, open, setReason, reason}: Props) => {
         ...PredefinedStyles.FlexCenter,
       }}
       heading={cancelled ? '' : 'Cancel Ride'}
-      closeButton={!cancelled}
+      closeButton={false}
       headerContainerStyle={{
         width: '100%',
         marginVertical: 20,
@@ -114,7 +114,7 @@ const CancelRide = ({handleClose, open, setReason, reason}: Props) => {
                       }}
                     />
                   </TouchableOpacity>
-                  <AppText type="normal" value={item} />
+                  <AppText type="normal" value={item} fontWeight="400" />
                 </View>
               ))}
             </View>

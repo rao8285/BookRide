@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {ScrollView, StyleSheet, Text, ToastAndroid, View} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import useAppTheme from '../../components/Hooks/useAppTheme';
 import Wrapper from '../../components/Wrapper';
@@ -159,13 +159,23 @@ const RideDetail = ({navigation, route}: any) => {
         )}
         {!TOPUP && (
           <RowView
-            bColor={COLORS.LIGHT_GREY}
+            bColor={COLORS.LIGHT_GREY2}
             mainText={selectedCar.name}
+            disabled
             onPress={() => {}}
-            textContainerW={'65%'}
-            LeftComponent={<AppImage source={selectedCar.image} />}
+            textContainerW={'60%'}
+            LeftComponent={
+              <AppImage
+                source={selectedCar.image}
+                customStyle={{marginLeft: 5}}
+              />
+            }
             RightComponent={
-              <AppText type="SubHeading" value={'Rs. ' + selectedCar.price} />
+              <AppText
+                type="SubHeading"
+                value={'Rs. ' + rideDetails.price}
+                marginHorizontal={5}
+              />
             }
             bottomTextC={
               <View
@@ -207,7 +217,7 @@ const RideDetail = ({navigation, route}: any) => {
             containerStyle={{
               borderWidth: 0.5,
               marginVertical: 20,
-              padding: 8,
+              padding: 12,
               borderRadius: 5,
               borderColor: COLORS.LIGHT_GREY,
             }}
@@ -217,7 +227,7 @@ const RideDetail = ({navigation, route}: any) => {
           <LocationView
             currentName="Home"
             destinationName={rideDetails.name}
-            containerStyle={{marginBottom: 20}}
+            containerStyle={{marginBottom: 20, width: '100%'}}
             setLayout={setLayout}
           />
         )}
@@ -292,6 +302,7 @@ const RideDetail = ({navigation, route}: any) => {
                       borderWidth: 1,
                       borderColor: Color,
                       padding: 5,
+                      alignItems: 'center',
                     }}>
                     <AppText
                       type="normal"
@@ -332,18 +343,18 @@ const RideDetail = ({navigation, route}: any) => {
           </View>
         )}
         <AppButton
-          onPress={() => {}}
+          onPress={() => ToastAndroid.show('Ride Shared', ToastAndroid.SHORT)}
           titleText="Share Recipt"
           bColor={APP_THEME}
           bW={1}
         />
         {SCHEDULED && (
           <AppButton
-            onPress={() => {}}
+            onPress={() => ToastAndroid.show('Ride Cancelled', ToastAndroid.SHORT)}
             titleText="Cancel Trip"
             bColor={COLORS.RED}
             textColor={COLORS.RED}
-            bgColor={COLORS.GREY}
+            bgColor={BACKGROUND_THEME}
             bW={1}
           />
         )}

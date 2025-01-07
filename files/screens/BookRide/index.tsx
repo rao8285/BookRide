@@ -255,16 +255,6 @@ const BookRide = ({navigation, route}: any) => {
             size: 25,
             color: TEXT_THEME,
           }}
-          RightComponent={
-            <AppIcon
-              name="pencil"
-              size={20}
-              type="MaterialCommunityIcons"
-              onPress={() => {
-                setPickup(false);
-              }}
-            />
-          }
         />
         <AppButton
           onPress={() => {
@@ -362,7 +352,10 @@ const BookRide = ({navigation, route}: any) => {
         <View
           style={[styles.border, {width: SCREEN_WIDTH * 1.5, marginLeft: -30}]}
         />
-        <View
+        <TouchableOpacity
+          onPress={() =>
+            navigation?.navigate('PaymentMethod', {screen: 'BookRide'})
+          }
           style={[
             PredefinedStyles.rowStyle,
             {marginBottom: 10, justifyContent: 'space-between'},
@@ -382,25 +375,7 @@ const BookRide = ({navigation, route}: any) => {
               mL={10}
             />
           </View>
-        </View>
-        <TouchableOpacity
-          onPress={() =>
-            navigation?.navigate('PaymentMethod', {screen: 'BookRide'})
-          }
-          style={[
-            PredefinedStyles.rowStyle,
-            {marginVertical: 10, justifyContent: 'space-between'},
-          ]}>
-          <AppText type="SubHeading" value="Promos / Vouchers" />
-          <AppIcon
-            name="right"
-            size={15}
-            type="AntDesign"
-            color={TEXT_THEME}
-            mL={10}
-          />
         </TouchableOpacity>
-        <View style={styles.border} />
         <View style={PredefinedStyles.rowStyle}>
           {timeSelected.hours == 0 && timeSelected.min == 0 ? (
             <AppIcon
@@ -860,7 +835,7 @@ const styles = StyleSheet.create({
   border: {
     borderRadius: 10,
     borderWidth: 0.25,
-    borderColor: COLORS.LIGHT_GREY,
+    borderColor: COLORS.LIGHT_GREY2,
     marginVertical: 10,
   },
   bottom: {

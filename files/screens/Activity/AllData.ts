@@ -68,7 +68,7 @@ export type ScheduleType = {
   arrivalDate: string;
   arrivalTime: string;
   price: number;
-  paymentType: 'UPI' | 'GoRideWallet' | 'Card';
+  paymentType: 'UPI' | 'Wallet' | 'Card';
   iconDetails: AppIconTypes;
   type: 'TopUp' | 'Scheduled' | 'Completed' | 'Cancelled';
   transactionID: number;
@@ -133,7 +133,7 @@ const Scheduled: Array<ScheduleType> = [
     pickup: moment().format('llll'),
     arrivalTime: moment().add(1, 'hour').format('hh:mm a'),
     arrivalDate: moment().format('MMM DD'),
-    paymentType: 'GoRideWallet',
+    paymentType: 'Wallet',
     price: 250,
     iconDetails: {
       name: 'bike',
@@ -184,7 +184,7 @@ const Scheduled: Array<ScheduleType> = [
     pickup: moment().format('llll'),
     arrivalTime: moment().add(1, 'hour').format('hh:mm a'),
     arrivalDate: moment().format('MMM DD'),
-    paymentType: 'GoRideWallet',
+    paymentType: 'Wallet',
     price: 250,
     iconDetails: {
       name: 'bike',
@@ -235,7 +235,7 @@ const Scheduled: Array<ScheduleType> = [
     pickup: moment().format('llll'),
     arrivalTime: moment().add(1, 'hour').format('hh:mm a'),
     arrivalDate: moment().format('MMM DD'),
-    paymentType: 'GoRideWallet',
+    paymentType: 'Wallet',
     price: 250,
     iconDetails: {
       name: 'bike',

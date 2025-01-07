@@ -34,7 +34,7 @@ const LocationView = ({
       style={[
         {
           borderWidth: 0.5,
-          borderColor: COLORS.LIGHT_GREY,
+          borderColor: COLORS.LIGHT_GREY2,
           padding: 10,
           borderRadius: 10,
           backgroundColor: BACKGROUND_THEME,
@@ -89,7 +89,7 @@ export default LocationView;
 const styles = StyleSheet.create({
   border: {
     height: 1,
-    backgroundColor: COLORS.LIGHT_BLACK,
+    backgroundColor: COLORS.LIGHT_GREY2,
     width: '90%',
   },
 });

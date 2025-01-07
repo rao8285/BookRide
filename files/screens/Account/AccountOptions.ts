@@ -5,9 +5,10 @@ export type Options = {
     | 'MaterialCommunityIcons'
     | 'AntDesign'
     | 'MaterialIcons'
+    | 'Ionicons'
     | 'FontAwesome5';
   title: string;
-  navigateTo: string
+  navigateTo: string;
 };
 export const AccountOptions: Array<Options> = [
   {
@@ -15,28 +16,28 @@ export const AccountOptions: Array<Options> = [
     iconName: 'location-pin',
     iconType: 'MaterialIcons',
     title: 'Saved Address',
-    navigateTo: 'SavedAddress'
+    navigateTo: 'SavedAddress',
   },
   {
     id: 2,
     iconName: 'wallet',
     iconType: 'MaterialCommunityIcons',
     title: 'Payment Methods',
-    navigateTo: 'PaymentMethod'
+    navigateTo: 'PaymentMethod',
   },
   {
     id: 3,
-    iconName: 'eyeo',
+    iconName: 'eye',
     iconType: 'AntDesign',
     title: 'App Appearance',
-    navigateTo: 'Appearance'
+    navigateTo: 'Appearance',
   },
   {
     id: 4,
-    iconName: 'filetext1',
-    iconType: 'AntDesign',
+    iconName: 'shield-checkmark-sharp',
+    iconType: 'Ionicons',
     title: 'Privacy Policy',
-    navigateTo: 'Support'
+    navigateTo: 'Privacy Policy',
   },
   // {
   //   id: 5,
@@ -45,11 +46,11 @@ export const AccountOptions: Array<Options> = [
   //   title: 'Rate us',
   //   navigateTo: 'RateUs'
   // },
-  {
-    id: 6,
-    iconName: 'logout',
-    iconType: 'MaterialIcons',
-    title: 'Logout',
-    navigateTo: ''
-  },
+  // {
+  //   id: 6,
+  //   iconName: 'logout',
+  //   iconType: 'MaterialIcons',
+  //   title: 'Logout',
+  //   navigateTo: ''
+  // },
 ];

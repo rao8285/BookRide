@@ -17,7 +17,8 @@ import {dispatch} from '../../constants/DIMENSIONS';
 import ACTIONS from '../../redux/actions';
 
 const Account = ({navigation}: any) => {
-  const {APP_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME} = useAppTheme();
+  const {APP_THEME, TEXT_THEME, SECONDARY_BACKGROUND_THEME, BACKGROUND_THEME} =
+    useAppTheme();
 
   const walletAmount = useSelector((state: any) => state.walletAmount);
 
@@ -57,17 +58,13 @@ const Account = ({navigation}: any) => {
           bgColor={SECONDARY_BACKGROUND_THEME}
           bColor={COLORS.LIGHT_GREY}
           mainText={'Cyber Vision Infotech'}
+          disabled
           onPress={() => {}}
           textContainerW={'65%'}
           LeftComponent={
-            <AppImage
-              source={IMAGES.APP_ICON}
-              tintColor={'red'}
-              w={30}
-              h={30}
-            />
+            <AppImage source={IMAGES.CyberVisionLogo} w={30} h={30} />
           }
-          RightComponent={<AppIcon type="AntDesign" name="right" size={20} />}
+          RightComponent={<View style={{width: 40}} />}
           bottomTextC={
             <View style={[PredefinedStyles.rowStyle, {marginRight: 10}]}>
               <AppIcon
@@ -158,17 +155,14 @@ const Account = ({navigation}: any) => {
               onPress={() => navigateTO(item.navigateTo)}
               textContainerW={'70%'}
               mainTextDetails={{
-                color:
-                  index == AccountOptions.length - 1 ? COLORS.RED : TEXT_THEME,
+                color: TEXT_THEME,
               }}
               LeftComponent={
                 <AppIcon
                   name={item.iconName}
                   size={25}
                   type={item.iconType}
-                  color={
-                    index == AccountOptions.length - 1 ? COLORS.RED : TEXT_THEME
-                  }
+                  color={TEXT_THEME}
                 />
               }
               RightComponent={

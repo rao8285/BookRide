@@ -64,7 +64,8 @@ const RowView = ({
           justifyContent: 'space-between',
           borderBottomWidth: bW ?? 0.5,
           padding: 5,
-          borderColor: bColor ?? COLORS.LIGHT_GREY,
+          paddingBottom: 10,
+          borderColor: bColor ?? COLORS.LIGHT_GREY2,
           backgroundColor: bgColor ?? BACKGROUND_THEME,
         },
       ]}>

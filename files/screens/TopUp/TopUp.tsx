@@ -51,8 +51,8 @@ const TopUp = ({navigation, route}: any) => {
             backgroundColor: BACKGROUND_THEME,
           },
         ]}>
-        <View style={[PredefinedStyles.rowStyle, {justifyContent: 'center'}]}>
-          <AppText type="Heading" value="Rs " />
+        <View style={[PredefinedStyles.rowStyle, {justifyContent: 'center',marginLeft: 80}]}>
+          <AppText type="Heading" value="Rs" />
           <AppInput
             errors={undefined}
             value={input + ''}
@@ -79,7 +79,7 @@ const TopUp = ({navigation, route}: any) => {
               onPress={() => setInput(input + item)}
               titleText={'Rs ' + item}
               w={DIMENSIONS.SCREEN_WIDTH / 3.5}
-              bColor={COLORS.LIGHT_GREY}
+              bColor={COLORS.LIGHT_GREY2}
               bgColor={BACKGROUND_THEME}
               padH={20}
               mV={7}
@@ -107,6 +107,6 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     borderWidth: 0.5,
-    borderColor: COLORS.LIGHT_BLACK,
+    borderColor: COLORS.LIGHT_GREY2,
   },
 });

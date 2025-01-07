@@ -21,7 +21,7 @@ const BottomTabs = () => {
     tabBarIcon: ({focused, size}: any) => (
       <AppIcon
         name={iconName}
-        size={size}
+        size={size-2}
         type={iconType}
         color={focused ? APP_THEME : COLORS.LIGHT_GREY}
         style={{marginTop: -5}}
@@ -52,7 +52,7 @@ const BottomTabs = () => {
           <Tab.Screen
             name="Home"
             component={Home}
-            options={getScreenOptions('home', 'fontAwesome5')}
+            options={getScreenOptions('home-outline', 'Ionicons')}
           />
           <Tab.Screen
             name="Activity"
@@ -69,9 +69,9 @@ const BottomTabs = () => {
             tabBarLabel: 'Home',
             tabBarIcon: ({focused, size}: any) => (
               <AppIcon
-                name={'home'}
+                name={'home-outline'}
                 size={size}
-                type={'FontAwesome5'}
+                type={'Ionicons'}
                 color={focused ? APP_THEME : COLORS.LIGHT_GREY}
                 style={{marginTop: -5}}
               />

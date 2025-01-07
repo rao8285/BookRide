@@ -39,11 +39,11 @@ const Types: Array<TypesType> = [
     name: 'Card',
     image: IMAGES.CREDIT_CARD,
   },
-  {
-    id: 3,
-    name: 'Apple pay',
-    image: IMAGES.Apple_Pay,
-  },
+  // {
+  //   id: 3,
+  //   name: 'Apple pay',
+  //   image: IMAGES.Apple_Pay,
+  // },
   {
     id: 4,
     name: 'Cash',
@@ -110,7 +110,7 @@ const Payment = ({navigation, route}: any) => {
               PredefinedStyles.rowStyle,
               {
                 borderWidth: 1,
-                borderColor: isSelected ? APP_THEME : COLORS.WHITE,
+                borderColor: isSelected ? APP_THEME : COLORS.LIGHT_GREY2,
                 backgroundColor: SECONDARY_BACKGROUND_THEME,
               },
             ]}>

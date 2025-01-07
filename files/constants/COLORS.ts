@@ -7,6 +7,7 @@ export const COLORS = {
   DARK_GREEN: '#0a9b4c',
   GREEN: '#0fc25f',
   LIGHT_GREY: '#a8a8a8',
+  LIGHT_GREY2: '#363636',
   GREY: '#fafafa',
   MODAL_BACKGROUND: '#00000099',
   PLACEHOLDER: '#a4a4a4',

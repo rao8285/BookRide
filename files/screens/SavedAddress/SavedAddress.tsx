@@ -102,7 +102,7 @@ const SavedAddress = ({navigation}: any) => {
           style={[
             PredefinedStyles.rowStyle,
             {
-              width: '60%',
+              width: '65%',
               justifyContent: 'space-between',
               marginVertical: 10,
             },
@@ -154,7 +154,7 @@ const SavedAddress = ({navigation}: any) => {
                         name="sharealt"
                         type="AntDesign"
                         size={20}
-                        mR={10}
+                        mR={20}
                         color={TEXT_THEME}
                         onPress={() => share(item)}
                       />
@@ -235,7 +235,7 @@ const SavedAddress = ({navigation}: any) => {
           })}
         </ScrollView>
       </Wrapper>
-      <View
+      {/* <View
         style={[
           styles.border,
           {
@@ -259,9 +259,9 @@ const SavedAddress = ({navigation}: any) => {
             color: COLORS.WHITE,
           }}
           padV={13}
-          hasIcon
+          hasIcona
         />
-      </View>
+      </View> */}
 
       <ModalContainer
         openModal={openModal}

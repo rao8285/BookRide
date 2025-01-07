@@ -35,11 +35,11 @@ const Types: Array<TypesType> = [
     name: 'Card',
     image: IMAGES.CREDIT_CARD,
   },
-  {
-    id: 3,
-    name: 'Apple pay',
-    image: IMAGES.Apple_Pay,
-  },
+  // {
+  //   id: 3,
+  //   name: 'Apple pay',
+  //   image: IMAGES.Apple_Pay,
+  // },
   {
     id: 4,
     name: 'Cash',
@@ -84,12 +84,7 @@ const PaymentMethod = ({navigation, route}: any) => {
           }
           textAlign="center"
         />
-        <AppIcon
-          name={'plus'}
-          size={20}
-          type={'AntDesign'}
-          color={TEXT_THEME}
-        />
+        <View style={{width: 40}} />
       </View>
       {Types.map((item: TypesType, index: number) => {
         const isSelected = item.id == selected;
@@ -102,7 +97,7 @@ const PaymentMethod = ({navigation, route}: any) => {
               PredefinedStyles.rowStyle,
               {
                 borderWidth: 1,
-                borderColor: isSelected ? APP_THEME : COLORS.WHITE,
+                borderColor: isSelected ? APP_THEME : COLORS.LIGHT_GREY2,
                 backgroundColor: SECONDARY_BACKGROUND_THEME,
               },
             ]}>
@@ -118,7 +113,7 @@ const PaymentMethod = ({navigation, route}: any) => {
         );
       })}
 
-      <AppButton
+      {/* <AppButton
         onPress={() => (screen == 'BookRide' ? navigation.goBack() : {})}
         IconLeft={{
           name: 'plus',
@@ -129,7 +124,8 @@ const PaymentMethod = ({navigation, route}: any) => {
         textColor={COLORS.WHITE}
         titleText={screen == 'BookRide' ? 'OK' : 'Add New Payment'}
         style={{bottom: 10, position: 'absolute'}}
-      />
+        hasIcon
+      /> */}
     </Wrapper>
   );
 };

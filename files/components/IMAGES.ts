@@ -26,4 +26,5 @@ export default {
     RiderTypeLight: require('../assets/RiderTypeLight.png'),
     CustomerTypeDark: require('../assets/CustomerTypeDark.png'),
     CustomerTypeLight: require('../assets/CustomerTypeLight.png'),
+    CyberVisionLogo: require('../assets/CyberVisionLogo.png'),
 }

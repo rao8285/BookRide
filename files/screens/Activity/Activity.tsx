@@ -28,20 +28,18 @@ const Activity = ({navigation}: any) => {
   return (
     <Wrapper
       wrapperStyle={{backgroundColor: BACKGROUND_THEME, flex: 1, padding: 10}}>
-      <View
-        style={[
-          PredefinedStyles.rowStyle,
-          {justifyContent: 'space-between', marginBottom: 10},
-        ]}>
-        <AppImage source={IMAGES.APP_ICON} w={30} h={30} />
-        <AppText type="Heading" value="Activity" />
-        <AppIcon name="more-vert" size={20} type="MaterialIcons" />
-      </View>
+      <AppText
+        type="Heading"
+        value="Activity"
+        textAlign="center"
+        marginVertical={10}
+      />
       <View>
         <FlatList
           data={DATA}
           horizontal
           showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{marginBottom: 10}}
           renderItem={({item, index}: any) => {
             const selected = item.titleText == currentItem;
             return (
@@ -87,7 +85,7 @@ const Activity = ({navigation}: any) => {
               type: 'AntDesign',
               color: APP_THEME,
             }}
-            containerStyle={{borderBottomWidth: 0}}
+            containerStyle={{borderBottomWidth: 0, marginBottom: 20}}
             bottomTextC={
               <AppText type="normal" value={today} color={COLORS.LIGHT_BLACK} />
             }
@@ -110,7 +108,7 @@ const Activity = ({navigation}: any) => {
             setLayout={setLayout}
           />
 
-          <AppButton
+          {/* <AppButton
             onPress={() => {}}
             titleText={'Track Route'}
             bR={20}
@@ -120,7 +118,7 @@ const Activity = ({navigation}: any) => {
             bW={1}
             padV={10}
             mV={20}
-          />
+          /> */}
         </>
       )}
       {Scheduled.map((item: ScheduleType, index: number) => {
@@ -145,9 +143,10 @@ const Activity = ({navigation}: any) => {
                 color={COLORS.LIGHT_BLACK}
               />
             }
-            textContainerW={'60%'}
+            containerStyle={{marginVertical: 5}}
+            textContainerW={'70%'}
             RightComponent={
-              <View style={{alignItems: 'flex-end'}}>
+              <View style={{alignItems: 'flex-end',}}>
                 <AppText
                   type="SubHeading"
                   value={
