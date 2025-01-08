@@ -148,7 +148,7 @@ const RideDetail = ({navigation, route}: any) => {
               value={'Rs ' + `${Math.floor(Math.random() * 1000)}.00`}
               marginVertical={10}
             />
-            <AppText type="SubHeading" value="GoRide Wallet" />
+            <AppText type="SubHeading" value="PickaRide Wallet" />
             <AppText
               type="normal"
               value={'From ' + rideDetails.paymentType}

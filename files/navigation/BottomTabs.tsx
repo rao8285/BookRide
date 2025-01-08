@@ -24,7 +24,7 @@ const BottomTabs = () => {
         size={size-2}
         type={iconType}
         color={focused ? APP_THEME : COLORS.LIGHT_GREY}
-        style={{marginTop: -5}}
+        style={{marginTop: -2}}
       />
     ),
   });
@@ -65,8 +65,17 @@ const BottomTabs = () => {
           name="RiderHome"
           component={RiderHome}
           options={{
-            tabBarLabelStyle: {color: APP_THEME},
-            tabBarLabel: 'Home',
+            tabBarLabel({children, color, focused}) {
+              return (
+                <AppText
+                  type="normal"
+                  value={'Home'}
+                  color={focused ? APP_THEME : COLORS.LIGHT_GREY}
+                  fontSize={12}
+                  marginTop={-5}
+                />
+              );
+            },
             tabBarIcon: ({focused, size}: any) => (
               <AppIcon
                 name={'home-outline'}

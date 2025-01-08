@@ -3,7 +3,7 @@ import IMAGES from "../../components/IMAGES";
 export default [
   {
     id: 1,
-    title: 'Welcome to GoRide - Your Journey, Your Way',
+    title: 'Welcome to PickaRide - Your Journey, Your Way',
     desc: `Get ready to experience hassle-free transportation. We got everything you need to travel with ease. Let's get started`,
     light: IMAGES.Intro1Light,
     dark: IMAGES.Intro1Dark,
@@ -18,7 +18,7 @@ export default [
   {
     id: 2,
     title: 'Secure Payments & Seamless Transactions',
-    desc: `Say hello to convinience payments. Pay for your rides securely using GoRide Wallet, Cards, UPI payment`,
+    desc: `Say hello to convinience payments. Pay for your rides securely using PickaRide Wallet, Cards, UPI payment`,
     light: IMAGES.Intro3Light,
     dark: IMAGES.Intro3Dark,
   },

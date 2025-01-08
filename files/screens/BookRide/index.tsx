@@ -415,7 +415,7 @@ const BookRide = ({navigation, route}: any) => {
           <AppButton
             onPress={handlePostData}
             // onPress={() => setSearchStart(true)}
-            titleText={'Book GoRide ' + RideTypes[rideSelected - 1]?.name}
+            titleText={'Book PickaRide ' + RideTypes[rideSelected - 1]?.name}
             w={'contain'}
             padV={15}
           />

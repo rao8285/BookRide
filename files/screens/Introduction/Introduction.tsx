@@ -127,7 +127,7 @@ const Introduction = () => {
               height: 10,
               borderRadius: 10,
               backgroundColor:
-                item == current ? APP_THEME : SECONDARY_BACKGROUND_THEME,
+                item == current ? APP_THEME : COLORS.LIGHT_GREY2,
             }}
           />
         ))}

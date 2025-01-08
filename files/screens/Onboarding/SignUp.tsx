@@ -23,10 +23,10 @@ const SignUp = ({navigation}: any) => {
   };
   return (
     <Wrapper wrapperStyle={{justifyContent: 'center'}}>
-      <AppText type="Heading" value="Join GoRide Today" />
+      <AppText type="Heading" value="Join PickaRide Today" />
       <AppText
         type="SubHeading"
-        value={`Let's get started! Enter your phone number to create your GoRide account`}
+        value={`Let's get started! Enter your phone number to create your PickaRide account`}
         color={COLORS.LIGHT_GREY}
       />
       <AppInput
@@ -60,7 +60,7 @@ const SignUp = ({navigation}: any) => {
           setChecked={() => setChecked(!checked)}
           text={{
             type: 'SubHeading',
-            value: 'I agree to GoRide ',
+            value: 'I agree to PickaRide ',
           }}
           bW={2}
         />

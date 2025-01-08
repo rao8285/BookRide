@@ -84,7 +84,7 @@ const PaymentMethod = ({navigation, route}: any) => {
           }
           textAlign="center"
         />
-        <View style={{width: 40}} />
+        <View style={{width: 10}} />
       </View>
       {Types.map((item: TypesType, index: number) => {
         const isSelected = item.id == selected;

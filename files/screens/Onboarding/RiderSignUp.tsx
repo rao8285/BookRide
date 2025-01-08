@@ -23,7 +23,7 @@ const RiderSignUp = ({navigation}: any) => {
   };
   return (
     <Wrapper wrapperStyle={{justifyContent: 'center'}}>
-      <AppText type="Heading" value="Login GoRide" />
+      <AppText type="Heading" value="Login PickaRide" />
       <AppInput
         errors={undefined}
         touched={false}

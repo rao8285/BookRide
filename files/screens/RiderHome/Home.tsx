@@ -281,7 +281,7 @@ const Home = () => {
       <ModalContainer
         handleModal={rejectPostData}
         backDropStyle={{backgroundColor: '#00000029'}}
-        mainViewStyle={{width: '90%', bottom: 25, height: 'auto'}}
+        mainViewStyle={{width: '90%', bottom: 45, height: 'auto'}}
         openModal={newRide}
         closeButton={false}
         position="bottom">

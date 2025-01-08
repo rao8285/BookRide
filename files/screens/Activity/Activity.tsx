@@ -95,7 +95,7 @@ const Activity = ({navigation}: any) => {
                 <AppText type="SubHeading" value="Rs 200" />
                 <AppText
                   type="normal"
-                  value="GoRide Wallet"
+                  value="PickaRide Wallet"
                   fontWeight="400"
                   color={COLORS.LIGHT_BLACK}
                 />
@@ -144,9 +144,13 @@ const Activity = ({navigation}: any) => {
               />
             }
             containerStyle={{marginVertical: 5}}
-            textContainerW={'70%'}
+            textContainerW={'60%'}
             RightComponent={
-              <View style={{alignItems: 'flex-end',}}>
+              <View
+                style={{
+                  alignItems: 'flex-end',
+                  width: '20%',
+                }}>
                 <AppText
                   type="SubHeading"
                   value={

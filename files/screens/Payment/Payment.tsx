@@ -169,7 +169,7 @@ const Payment = ({navigation, route}: any) => {
             value={
               'You have successfully added Rs' +
               amount +
-              ' in your GoRide Wallet'
+              ' in your PickaRide Wallet'
             }
             color={COLORS.LIGHT_GREY}
             w={'60%'}
